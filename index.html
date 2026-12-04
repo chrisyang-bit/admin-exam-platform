@@ -2108,7 +2108,11 @@ var APP = (function () {
     h += '<p class="mini" style="text-align:center;margin-top:8px">소문항별 키워드·조문 매칭으로 점수를 계산하고, 직전 답안이 있으면 점수 증감·새 키워드·여전히 빠진 키워드·분량·시간을 비교합니다.</p>';
     box.innerHTML = h;
     updateEssayCounters();
+    /* 첫 풀이는 여는 순간부터 제한시간이 흐르고, 재풀이는 직전 답안을 읽을 수 있게 시작 버튼을 둔다 */
+    if (!state.essay.t.start && !state.essay.retry) { state.essay.t = { start: Date.now(), acc: 0, pause: 0 }; }
     ensureTick();
+    var tbtn = $("essay-timer-btn");
+    if (tbtn) { tbtn.textContent = state.essay.t.pause ? "계속" : "일시정지"; }
   }
 
   function updateEssayCounters() {
