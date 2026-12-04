@@ -16,3 +16,4 @@
 
 - `index.html` — 앱 본체 (스타일·스크립트·문제 데이터 모두 포함)
 - `manifest.webmanifest`, `icons/` — 홈 화면 아이콘과 앱 이름 설정
+
