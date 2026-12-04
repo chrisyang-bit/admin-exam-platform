@@ -2124,7 +2124,7 @@ var APP = (function () {
     if (!state.essay.t.start && !state.essay.retry) { state.essay.t = { start: Date.now(), acc: 0, pause: 0 }; }
     ensureTick();
     var tbtn = $("essay-timer-btn");
-    if (tbtn) { tbtn.textContent = state.essay.t.pause ? "계속" : "일시정지"; }
+    if (tbtn && state.essay.t.start) { tbtn.textContent = state.essay.t.pause ? "계속" : "일시정지"; }
   }
 
   function updateEssayCounters() {
