@@ -905,7 +905,7 @@ var APP = (function () {
           var att = (r.c || 0) + (r.w || 0);
           return 1 + (r.w || 0) / att;                       /* 오답률 높을수록 앞 */
         }
-        var sa = sc(ra), sb = sc(rb);
+        var sa = sc(ra) + (a.varOf ? 0.3 : 0), sb = sc(rb) + (b.varOf ? 0.3 : 0);
         if (sa !== sb) { return sa - sb; }
         return rand() - 0.5;
       });
