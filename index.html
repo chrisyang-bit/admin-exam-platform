@@ -492,6 +492,8 @@ textarea.answer.sub{min-height:120px;font-size:13.5px}
   .segmented{grid-template-columns:1fr}
   .pairline .pk{flex:0 0 70px}
 }
+.pairnote{font-size:10px;color:#8a94ab}
+.pairhint{font-size:11.5px;color:#5a6784;line-height:1.6;margin:0}
 
 </style>
 </head>
@@ -1283,17 +1285,27 @@ var APP = (function () {
   function pairStripHtml(it) {
     var rows = pairChain(it), h = '<div class="pairstrip">';
     h += '<span class="pairab">호응</span>';
+    if (rows.length === 1 && rows[0].k === "문장") { rows = []; }
     for (var i = 0; i < rows.length; i++) {
       h += '<span class="pairchip"><i class="' + rows[i].c + '"></i>' + esc(rows[i].k) + " " + esc(rows[i].v.length > 22 ? rows[i].v.slice(0, 22) + "…" : rows[i].v) + "</span>";
       if (i < rows.length - 1) { h += '<span class="pairarrow">↔</span>'; }
+    }
+    if (!rows.length) {
+      pairKindsOf(it).slice(0, 2).forEach(function (k) { h += '<span class="pairchip">' + esc(k) + "</span>"; });
+      h += '<span class="pairnote">변형 문항 · 주체 → 요건 → 서술어 순서로 확인</span>';
     }
     h += "</div>";
     return h;
   }
   function pairBoxHtml(it) {
     var rows = pairChain(it), h = '<div class="pairbox"><div class="pairbox-lab">핵심 호응 쌍 — 이 연결이 바뀌면 정답이 뒤집힙니다</div>';
-    for (var i = 0; i < rows.length; i++) {
-      h += '<div class="pairline"><span class="pk">' + esc(rows[i].k) + '</span><span class="pv ' + rows[i].c + '">' + esc(rows[i].v) + "</span></div>";
+    var variantOnly = rows.length === 1 && rows[0].k === "문장";
+    if (variantOnly) {
+      h += '<p class="pairhint">변형 문항입니다. 원문에서 [주체·상대방] · [요건·기간] · [서술어·효과] 중 어느 자리가 바뀌었는지 찾아보세요.</p>';
+    } else {
+      for (var i = 0; i < rows.length; i++) {
+        h += '<div class="pairline"><span class="pk">' + esc(rows[i].k) + '</span><span class="pv ' + rows[i].c + '">' + esc(rows[i].v) + "</span></div>";
+      }
     }
     var kinds = pairKindsOf(it);
     h += '<div class="kwrow"><span class="kwlabel">호응 구조</span>';
@@ -2222,7 +2234,7 @@ var APP = (function () {
     var prevSubs = (prev && prev.subs) || [];
     curSubs.forEach(function (s, i) {
       var ps2 = prevSubs[i];
-      subDelta.push({ n: s.n, d: s.score - (ps2 ? ps2.score : 0), cur: s.score, prev: ps2 ? ps2.score : 0, pts: s.points });
+      subDelta.push({ n: s.n, d: s.score - (ps2 ? ps2.score : 0), cur: s.score, prev: ps2 ? ps2.score : 0, pts: s.pts || (ps2 && ps2.pts) || 0 });
     });
     return {
       dScore: Math.round((cur.score - (prev ? prev.score : 0)) * 2) / 2,
@@ -2234,6 +2246,7 @@ var APP = (function () {
       pRate: prev ? prev.rate : 0, cRate: cur.rate
     };
   }
+  function timeText(sec) { return sec ? fmtClock(sec) : "측정 전"; }
   function compareCoach(q, cmp, prev, cur) {
     var out = [];
     if (!prev) {
@@ -2264,7 +2277,8 @@ var APP = (function () {
     if (cmp.dChars > 0) { out.push("분량: " + (cmp.dChars >= 0 ? "+" : "") + cmp.dChars + "자 늘었습니다(" + (cur.chars || 0) + "자)."); }
     else if (cmp.dChars < 0) { out.push("분량: " + cmp.dChars + "자 줄었습니다(" + (cur.chars || 0) + "자). 권장 " + GUIDE[q.points][0] + "~" + GUIDE[q.points][1] + "자를 채웠는지 보세요."); }
     else { out.push("분량: 직전과 같습니다(" + (cur.chars || 0) + "자)."); }
-    if (cmp.dSec < 0) { out.push("시간: " + dMin + "분 단축했습니다(직전 " + fmtClock(prev.seconds || 0) + " → 이번 " + fmtClock(cur.seconds || 0) + ")." + (cmp.dScore >= 0 ? " 더 짧은 시간에 같은 이상의 답안을 쓴 것은 실전에서 유리합니다." : " 속도만 올리고 내용이 줄지 않았는지 점검하세요.")); }
+    if (!prev.seconds || !cur.seconds) { out.push("시간: 타이머를 시작하지 않아 이번 소요 시간은 측정되지 않았습니다. 다음 재풀이에서는 시작을 눌러 실전 시간을 재세요."); }
+    else if (cmp.dSec < 0) { out.push("시간: " + dMin + "분 단축했습니다(직전 " + fmtClock(prev.seconds || 0) + " → 이번 " + fmtClock(cur.seconds || 0) + ")." + (cmp.dScore >= 0 ? " 더 짧은 시간에 같은 이상의 답안을 쓴 것은 실전에서 유리합니다." : " 속도만 올리고 내용이 줄지 않았는지 점검하세요.")); }
     else if (cmp.dSec > 0) { out.push("시간: " + dMin + "분 더 걸렸습니다(직전 " + fmtClock(prev.seconds || 0) + " → 이번 " + fmtClock(cur.seconds || 0) + "). 제한 " + (LIMIT_SEC[q.points] / 60) + "분 안에 들어왔는지 확인하세요."); }
     return out;
   }
@@ -2294,7 +2308,7 @@ var APP = (function () {
     h += '<div class="slabel">예상 점수</div>';
     h += '<div class="sbig">' + fmtPts(total) + "<small> / " + q.points + "</small></div></div>";
     h += '<div class="rate-box"><b>' + rate + "%</b><span>등급 " + gradeOf(rate) + "</span></div></div>";
-    h += '<div class="snote">작성 ' + r.analysis.chars + "자 · 소요 " + fmtClock(r.attempt.seconds || 0) + " / 제한 " + (LIMIT_SEC[q.points] / 60) + "분 · 권장 " + GUIDE[q.points][0] + "~" + GUIDE[q.points][1] + "자</div></div>";
+    h += '<div class="snote">작성 ' + r.analysis.chars + "자 · 소요 " + timeText(r.attempt.seconds) + " / 제한 " + (LIMIT_SEC[q.points] / 60) + "분 · 권장 " + GUIDE[q.points][0] + "~" + GUIDE[q.points][1] + "자</div></div>";
 
     /* 비교 패널 */
     if (r.prev) {
@@ -2305,7 +2319,7 @@ var APP = (function () {
       h += '<div class="cmpitem"><span>점수</span><b>' + fmtPts(cmp.pScore) + " → " + fmtPts(cmp.cScore) + "</b><em class='" + (up ? "up" : (down ? "down" : "")) + "'>" + (up ? "+" : "") + fmtPts(cmp.dScore) + "점</em></div>";
       h += '<div class="cmpitem"><span>득점률</span><b>' + cmp.pRate + "% → " + cmp.cRate + "%</b><em class='" + (cmp.dRate > 0 ? "up" : (cmp.dRate < 0 ? "down" : "")) + "'>" + (cmp.dRate > 0 ? "+" : "") + cmp.dRate + "%p</em></div>";
       h += '<div class="cmpitem"><span>분량</span><b>' + (r.prev.chars || 0) + " → " + (r.attempt.chars || 0) + "자</b><em class='" + (cmp.dChars > 0 ? "up" : (cmp.dChars < 0 ? "down" : "")) + "'>" + (cmp.dChars > 0 ? "+" : "") + cmp.dChars + "</em></div>";
-      h += '<div class="cmpitem"><span>소요 시간</span><b>' + fmtClock(r.prev.seconds || 0) + " → " + fmtClock(r.attempt.seconds || 0) + "</b><em class='" + (cmp.dSec < 0 ? "up" : (cmp.dSec > 0 ? "down" : "")) + "'>" + (cmp.dSec > 0 ? "+" : "-") + Math.round(Math.abs(cmp.dSec) / 60 * 10) / 10 + "분</em></div>";
+      h += '<div class="cmpitem"><span>소요 시간</span><b>' + timeText(r.prev.seconds) + " → " + timeText(r.attempt.seconds) + "</b><em class='" + (cmp.dSec < 0 ? "up" : (cmp.dSec > 0 ? "down" : "")) + "'>" + (!r.prev.seconds || !r.attempt.seconds ? "—" : ((cmp.dSec > 0 ? "+" : "-") + Math.round(Math.abs(cmp.dSec) / 60 * 10) / 10 + "분")) + "</em></div>";
       h += "</div>";
       h += '<div class="cmpkws"><div class="cmpkw"><span class="kwlabel">새로 맞힌 키워드 ' + cmp.newly.length + "</span>";
       if (cmp.newly.length) { cmp.newly.slice(0, 12).forEach(function (k) { h += '<span class="kw hit">' + esc(k) + "</span>"; }); }
