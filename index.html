@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="행정사 1차 실전 25문항·20분, 2차 소문항 1)·2) 주관식·재풀이 비교 코칭을 담은 오프라인 올인원 수험 플랫폼">
-<title>행정사 올인원 수험 플랫폼 · v8.8</title>
+<title>행정사 올인원 수험 플랫폼 · v8.9</title>
 <meta name="apple-mobile-web-app-title" content="행정사 수험">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -1398,6 +1398,126 @@ span.hl-kw{background:#E0E7FF;color:#1e2a6e;font-weight:700;padding:0 2px;border
 .cd-mapnote{margin-top:7px;font-size:11px;color:#7a6a45;line-height:1.45;border-top:1px dashed #eed9a0;padding-top:6px}
 .cd-none{display:flex;align-items:center;gap:6px;margin:10px 0 12px;border:1px dashed #c8cddb;border-radius:10px;background:#f7f8fb;padding:9px 11px;font-size:12px;color:#5b6478;font-weight:700;line-height:1.45}
 
+/* ================== v8.9 — ⏱️ 5분 망각곡선 복습 (에빙하우스 자동 반복 엔진) ================== */
+.eb-card{position:relative;margin-top:12px;padding:14px 13px 12px 15px;border:1px solid #cfdcf8;border-radius:18px;
+  background:linear-gradient(180deg,#f7faff 0%,#ffffff 48%);box-shadow:0 6px 18px rgba(47,107,237,.10);overflow:hidden}
+.eb-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#2f6bed,#6a44c8)}
+.eb-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.eb-title{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;font-size:15px;font-weight:900;color:#1b2b55;letter-spacing:-.3px;line-height:1.3}
+.eb-ico{font-size:17px;flex:0 0 auto}
+.eb-badge{font-size:9.5px;font-weight:800;color:#4a5b9a;background:#e8eeff;border:1px solid #cfdcf8;border-radius:999px;padding:1px 6px;white-space:nowrap;flex:0 0 auto}
+.eb-preset{display:inline-flex;flex-direction:column;align-items:flex-end;gap:1px;background:#fff;border:1.5px solid #c9d7f7;border-radius:12px;padding:5px 9px;line-height:1.25;color:#23407e;cursor:pointer;min-height:40px;flex:0 0 auto;margin-left:auto}
+.eb-preset .ebp-top{display:flex;align-items:center;gap:4px}
+.eb-preset b{font-size:11.5px;font-weight:900;color:#2f5be0;white-space:nowrap}
+.eb-preset i{font-style:normal;font-size:9.5px;color:#8394bf}
+.eb-preset .ebp-int{font-size:8.5px;color:#6a7aa6;white-space:nowrap}
+.eb-stats{display:flex;gap:6px;margin-top:10px}
+.eb-stat{flex:1 1 0;min-width:0;background:#fff;border:1px solid #e1e8f7;border-radius:12px;padding:8px 5px;text-align:center}
+.eb-stat b{display:block;font-size:16px;font-weight:900;color:#1f3a78;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eb-stat span{display:block;font-size:9.5px;color:#6b7a9e;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eb-line{margin-top:8px;font-size:11.5px;color:#42527a;line-height:1.5;font-weight:600;overflow-wrap:anywhere}
+.eb-line b{color:#2f5be0}
+.eb-stages{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.eb-stage{font-size:10.5px;font-weight:700;color:#7b88a8;background:#f3f6fc;border:1px solid #e3e9f5;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.eb-stage b{font-weight:900}
+.eb-stage.on{color:#22408c;background:#e7efff;border-color:#b9cdf8}
+.eb-stage.cur{color:#fff;background:linear-gradient(135deg,#2f6bed,#6a44c8);border-color:#2f6bed}
+.eb-stage.cur b{color:#fff}
+.eb-curve{margin:10px 0 4px;background:linear-gradient(180deg,#fbfcff,#f4f7fe);border:1px solid #e4eaf7;border-radius:12px;padding:6px 4px 2px;overflow:hidden}
+.eb-svg{display:block;width:100%;height:auto;max-width:100%}
+.eb-nat{stroke:#b7c2d8;stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+.eb-rev{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.eb-axis{stroke:#d9e0ef;stroke-width:1}
+.eb-grid{stroke:#edf1f9;stroke-width:1}
+.eb-ylab{font-size:8px;fill:#93a0bd;font-weight:700}
+.eb-ylab2{font-size:8.5px;fill:#5d6c8f;font-weight:800}
+.eb-xlab{font-size:8.5px;fill:#7b88a8;font-weight:700}
+.eb-xlab.on{fill:#2f5be0;font-weight:900}
+.eb-pt{fill:#fff;stroke:#4a7bf0;stroke-width:2}
+.eb-pt.due{fill:#ffd66b;stroke:#c78a0a}
+.eb-pt-hi{fill:#2f6bed;stroke:#fff;stroke-width:2}
+.eb-hi-ring{fill:none;stroke:#2f6bed;stroke-opacity:.32;stroke-width:6}
+.eb-hi-txt{font-size:9px;font-weight:900;fill:#23408c;paint-order:stroke;stroke:#fff;stroke-width:3;stroke-linejoin:round}
+.eb-legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10px;color:#5e6d92;margin:4px 2px 0;align-items:center}
+.eb-legend .lg{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.lg.nat{background:#b7c2d8}
+.lg.rev{background:linear-gradient(90deg,#2f6bed,#6a44c8)}
+.eb-legend .eb-avg{margin-left:auto;font-weight:800;color:#2f5be0;background:#e9f0ff;border:1px solid #c9d9fb;border-radius:999px;padding:1px 7px;font-size:10px;white-space:nowrap}
+.eb-cta{margin-top:9px}
+.eb-start{min-height:48px;font-size:15px;font-weight:900;letter-spacing:-.2px}
+.eb-hint{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;background:#f4f7fe;border:1px dashed #c3d2f4;border-radius:10px;padding:6px 8px}
+.eb-hint .mini{flex:1;min-width:0;font-size:10.5px}
+.eb-hint .btn{flex:0 0 auto;white-space:nowrap}
+.eb-note{margin-top:8px;font-size:10.5px}
+.eb-note b{color:#3b4d7c}
+
+/* ---------- #eb-session 5분 복습 오버레이 ---------- */
+body.eb-open{overflow:hidden}
+.eb-overlay{position:fixed;inset:0;z-index:70;background:rgba(13,20,38,.62);display:flex;align-items:stretch;justify-content:center;overflow-y:auto;overscroll-behavior:contain}
+.eb-overlay.hidden{display:none !important}
+.eb-modal{width:100%;max-width:620px;margin:0 auto;background:#f4f6fb;min-height:100%;display:flex;flex-direction:column;padding:0 0 calc(18px + env(safe-area-inset-bottom))}
+.eb-sbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:linear-gradient(135deg,#172340,#2c3f6b);color:#fff}
+.eb-stitle{flex:1;min-width:0;font-size:13.5px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eb-pause{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:7px 10px;font-size:11.5px;font-weight:700;min-height:36px;white-space:nowrap;flex:0 0 auto}
+.eb-x{width:36px;height:36px;flex:0 0 auto;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:14px;font-weight:800}
+.eb-tbar{display:flex;align-items:center;gap:8px;padding:10px 14px 6px;flex-wrap:wrap}
+.eb-timer{font-size:26px;font-weight:900;color:#1f3a78;font-variant-numeric:tabular-nums;letter-spacing:-.5px;line-height:1}
+.eb-timer.warn{color:#c9820a}
+.eb-timer.over{color:#c9362f}
+.eb-prog{font-size:12px;font-weight:800;color:#42527a;margin-left:auto}
+.eb-presetmini{font-size:10px;font-weight:800;color:#2f5be0;background:#e9f0ff;border:1px solid #c9d9fb;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.eb-progbar{margin:0 14px 8px}
+.eb-banner{margin:0 14px 8px;background:#eef3ff;border:1px solid #c9d9fb;border-radius:10px;padding:8px 10px;font-size:12px;color:#23407e;font-weight:600;line-height:1.5}
+.eb-banner.warn{background:#fff6df;border-color:#f0d08a;color:#6b4a00}
+.eb-banner .btnrow{margin-top:6px}
+.eb-body{flex:1;padding:4px 14px 16px}
+.eb-badge{display:inline-block;font-size:10.5px;font-weight:800;color:#2f45b0;background:#e7edff;border:1px solid #c4d4fb;border-radius:999px;padding:3px 9px;margin-bottom:8px;line-height:1.45}
+.eb-prompt{background:#fff;border:1px solid #e0e7f5;border-radius:14px;padding:12px 13px;box-shadow:0 2px 8px rgba(24,32,52,.05)}
+.eb-pt-label{font-size:10.5px;font-weight:800;color:#7a88a8;letter-spacing:.2px;margin-bottom:5px;line-height:1.45}
+.eb-stmt{font-size:16px;font-weight:800;color:#182034;line-height:1.55;letter-spacing:-.2px;overflow-wrap:anywhere}
+.eb-topic{font-size:18px;font-weight:900;color:#1b2b55;line-height:1.4;letter-spacing:-.4px;overflow-wrap:anywhere}
+.eb-hintq{margin-top:8px;font-size:12.5px;color:#41527c;line-height:1.55;background:#f5f8ff;border:1px solid #e1e9f8;border-radius:10px;padding:7px 9px;overflow-wrap:anywhere}
+.eb-reveal{margin-top:12px;min-height:52px;font-size:15.5px;font-weight:900}
+.eb-answer{margin-top:10px;background:#fff;border:1px solid #d9e2f6;border-radius:14px;padding:12px 13px;box-shadow:0 2px 8px rgba(24,32,52,.05);max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.eb-ans-main{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14.5px;font-weight:800;color:#182034;margin-bottom:6px;line-height:1.45}
+.eb-fix{font-size:13px;line-height:1.6;color:#22304f;background:#f7faff;border:1px solid #e3ebf8;border-radius:10px;padding:8px 9px;margin-top:6px;overflow-wrap:anywhere}
+.eb-trap{font-size:12px;line-height:1.55;color:#8a3b00;background:#fff7ea;border-left:3px solid #e09b00;border-radius:8px;padding:7px 9px;margin-top:6px;overflow-wrap:anywhere}
+.eb-note2{font-size:12px;line-height:1.55;color:#5d6c8f;margin-top:6px;overflow-wrap:anywhere}
+.eb-sec-t{font-size:11px;font-weight:900;color:#2f45b0;margin:9px 0 4px;letter-spacing:-.1px}
+.eb-points{margin:0;padding-left:17px}
+.eb-points li{font-size:12.5px;line-height:1.55;color:#2a3858;margin-bottom:3px;overflow-wrap:anywhere}
+.eb-kws{display:flex;flex-wrap:wrap;gap:4px}
+.eb-kw{font-size:11px;font-weight:700;color:#234a9a;background:#eaf1ff;border:1px solid #c9dafd;border-radius:999px;padding:2px 7px;line-height:1.4}
+.eb-cond{font-size:12.5px;line-height:1.62;color:#2a2108;background:#fffaf0;border:1px solid #f1e2bb;border-radius:10px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.eb-case-text{font-size:13px;line-height:1.65;color:#22304f;overflow-wrap:anywhere}
+.eb-judge{display:flex;gap:7px;margin-top:12px}
+.eb-j{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:58px;border-radius:14px;font-size:13.5px;font-weight:900;border:1.5px solid;line-height:1.25;padding:4px 2px}
+.eb-j small{font-size:9px;font-weight:700;opacity:.8;white-space:nowrap}
+.eb-j.forgot{background:#fff1f0;border-color:#f1c3bf;color:#a52a24}
+.eb-j.fuzzy{background:#fff8e6;border-color:#efd28c;color:#7a5200}
+.eb-j.know{background:#e9f8f1;border-color:#a9e0c8;color:#0b6e4f}
+.eb-j:active{transform:translateY(1px)}
+.eb-sum{padding:20px 16px 16px;text-align:center}
+.eb-sum-ico{font-size:38px;line-height:1}
+.eb-sum-t{font-size:19px;font-weight:900;color:#1b2b55;margin-top:6px;letter-spacing:-.3px}
+.eb-sum-stats{display:flex;gap:7px;margin-top:14px}
+.eb-sum-stat{flex:1 1 0;min-width:0;background:#fff;border:1px solid #e0e7f5;border-radius:13px;padding:10px 4px}
+.eb-sum-stat b{display:block;font-size:17px;font-weight:900;color:#1f3a78;line-height:1.2}
+.eb-sum-stat span{display:block;font-size:10px;color:#6b7a9e;margin-top:2px}
+.eb-judge3{display:flex;gap:7px;margin-top:8px}
+.eb-j3{flex:1 1 0;min-width:0;border-radius:12px;padding:8px 4px;border:1px solid #e0e7f5;background:#fff}
+.eb-j3 b{display:block;font-size:19px;font-weight:900;line-height:1.2}
+.eb-j3 span{display:block;font-size:10px;font-weight:700;color:#5d6c8f;margin-top:1px}
+.eb-j3.know b{color:#0b6e4f}
+.eb-j3.fuzzy b{color:#a9690a}
+.eb-j3.forgot b{color:#c9362f}
+.eb-next{margin-top:12px;background:#fff;border:1px solid #e0e7f5;border-radius:13px;padding:10px 12px;text-align:left}
+.eb-next-t{font-size:11px;font-weight:900;color:#2f45b0;margin-bottom:3px}
+.eb-next-line{font-size:13.5px;font-weight:800;color:#1f315e;line-height:1.55}
+.eb-next-line b{color:#2f5be0;font-weight:900}
+.eb-sum-btn{margin-top:14px;padding:0 2px}
+.eb-sum-btn .btn{min-height:46px}
+
 </style>
 </head>
 <body>
@@ -1450,6 +1570,8 @@ span.hl-kw{background:#E0E7FF;color:#1e2a6e;font-weight:700;padding:0 2px;border
     <button class="tab" type="button" data-act="go" data-view="bank"><span class="ic">🗂️</span>보관함</button>
   </div>
 </nav>
+
+<div id="eb-session" class="eb-overlay hidden" role="region" aria-label="5분 망각곡선 복습"></div>
 
 <div id="toast"></div>
 
@@ -1685,6 +1807,7 @@ var APP = (function () {
       ps.graded[q.id] = { choice: choice, ok: ok, unanswered: false, conf: metaI.conf, confAuto: metaI.confAuto, quad: metaI.quad, marks: metaI.marks, tri: metaI.tri, elim: metaI.elim };
       recordPastStat(q, ok);
       recordPastMeta(q, metaI);
+      ebOnPast(q, ok);
       save();
       renderPast();
       try {
@@ -1693,6 +1816,8 @@ var APP = (function () {
       } catch (e) { }
     } else {
       ps.answers[q.id] = choice;
+      ebOnPast(q, null);
+      save();
       var sy = 0; try { sy = window.scrollY || 0; } catch (e0) { }
       renderPast();
       try { window.scrollTo(0, sy); } catch (e1) { }
@@ -1752,7 +1877,7 @@ var APP = (function () {
       } else {
         ok = choice ? pastCorrect(q, choice) : false; did = !!choice;
         meta = pastAttemptMeta(ps, q, choice, ok, !did);
-        if (did) { recordPastStat(q, ok); }
+        if (did) { recordPastStat(q, ok); ebOnPast(q, ok); }
         recordPastMeta(q, meta);
         ps.graded[q.id] = { choice: choice, ok: ok, unanswered: !did, conf: meta.conf, confAuto: meta.confAuto, quad: meta.quad, marks: meta.marks, tri: meta.tri, elim: meta.elim };
       }
@@ -3688,7 +3813,8 @@ var APP = (function () {
       pastExamHistory: [],
       mn: { pins: {}, own: {} },
       customOutline: {},
-      customKeyword: {}
+      customKeyword: {},
+      ebbinghaus: { v: 1, preset: "five", items: {}, history: [], sessionCount: 0, lastSession: null }
     };
   }
   var store = blankStore();
@@ -3783,6 +3909,22 @@ var APP = (function () {
           }
         }
       });
+      if (o.ebbinghaus && typeof o.ebbinghaus === "object") {
+        var ebo = o.ebbinghaus;
+        s.ebbinghaus.preset = (ebo.preset === "three") ? "three" : "five";
+        if (ebo.items && typeof ebo.items === "object") {
+          for (var ebk in ebo.items) {
+            if (!ebo.items.hasOwnProperty(ebk)) { continue; }
+            var ebi = ebNormItem(ebo.items[ebk], ebk);
+            if (ebi) { s.ebbinghaus.items[ebk] = ebi; }
+          }
+        }
+        if (Array.isArray(ebo.history)) {
+          s.ebbinghaus.history = ebo.history.filter(function (x) { return x && typeof x === "object"; }).slice(-50);
+        }
+        if (typeof ebo.sessionCount === "number") { s.ebbinghaus.sessionCount = ebo.sessionCount; }
+        if (ebo.lastSession && typeof ebo.lastSession === "object") { s.ebbinghaus.lastSession = ebo.lastSession; }
+      }
       store = s;
     } catch (e) { /* 손상된 저장값은 무시 */ }
   }
@@ -3792,6 +3934,7 @@ var APP = (function () {
       if (store.ox.log.length > 4000) { store.ox.log = store.ox.log.slice(-4000); }
       if (store.mockHistory && store.mockHistory.length > 60) { store.mockHistory = store.mockHistory.slice(-60); }
       if (store.pastExamHistory && store.pastExamHistory.length > 50) { store.pastExamHistory = store.pastExamHistory.slice(-50); }
+      if (store.ebbinghaus && Array.isArray(store.ebbinghaus.history) && store.ebbinghaus.history.length > 50) { store.ebbinghaus.history = store.ebbinghaus.history.slice(-50); }
       if (window.localStorage) { window.localStorage.setItem(KEY, JSON.stringify(store)); }
       return true;
     } catch (e) { return false; }
@@ -4013,6 +4156,7 @@ var APP = (function () {
   function pauseT(t) { if (t && t.start && !t.pause) { t.pause = Date.now(); } }
   function resumeT(t) { if (t && t.pause) { t.acc += Date.now() - t.pause; t.pause = 0; } }
   function tick() {
+    ebTick();
     var s = state.sess;
     if (s && !s.done && state.oxView === "quiz") {
       var el = $("ox-timer");
@@ -4065,7 +4209,8 @@ var APP = (function () {
     }
     var busy = (state.sess && !state.sess.done && state.oxView === "quiz") ||
       (state.pastSess && !state.pastSess.done && state.oxView === "past-quiz") ||
-      (state.essay.qid && state.essay.t.start && !state.essay.t.pause && !state.essay.report);
+      (state.essay.qid && state.essay.t.start && !state.essay.t.pause && !state.essay.report) ||
+      (state.eb && state.eb.open && state.eb.phase === "session" && state.eb.t && state.eb.t.start && !state.eb.paused && !state.eb.timeUp && !state.eb.t.pause);
     if (!busy) { stopTick(); }
   }
 
@@ -4106,7 +4251,8 @@ var APP = (function () {
     mind: { chip: "all", focusId: null, kw: true, open: {}, sel: "", view: { tx: 8, ty: 8, s: 1 }, bounds: null, _needFit: true },
     tts: { rate: 1, chain: false, speaking: false, token: 0, timer: 0, gapFront: 1100, gapBack: 1300 },
     mn: { type: "story", form: null, edit: null, qid: "", tempo: "normal", hasIDB: null, casesOpen: false, audioRate: 1, audioLoop: false, audioEdit: "", cueOpen: false },
-    cdOpen: {}
+    cdOpen: {},
+    eb: null
   };
 
   /* ---------------- 공통 조각 ---------------- */
@@ -4207,6 +4353,8 @@ var APP = (function () {
     h += "</div>";
 
     h += "</div></section>";
+
+    h += ebHomeCardHtml();
 
     h += vizEntryHtml("routine");
 
@@ -4557,6 +4705,7 @@ var APP = (function () {
     var iso = state.recordIso || todayISO();
     var d = dayRec(iso);
     if (d.ox.indexOf(it.id) < 0) { d.ox.push(it.id); }
+    ebOnOx(it, ok);
     save();
     renderOxQuiz();
     var fb = $("ox-fb");
@@ -5317,6 +5466,8 @@ var APP = (function () {
     state.essay.showIll = false;
     state.essay.showPrev = ctx === "retry" && prevs.length > 0;
     state.essay.retry = prevs.length > 0;
+    ebOnEssay(q);
+    save();
     go("essay");
   }
 
@@ -5346,6 +5497,7 @@ var APP = (function () {
     var iso = state.recordIso || todayISO();
     var d = dayRec(iso);
     if (d.essay.indexOf(q.id) < 0) { d.essay.push(q.id); }
+    ebOnEssay(q);
     save();
     state.essay.report = { q: q, analysis: a, adj: a.adj.slice(), attemptId: attempt.id, answers: attempt.answers, prev: prev, attempt: attempt };
     go("essay");
@@ -6130,6 +6282,29 @@ var APP = (function () {
       store.pastExamHistory.sort(function (a, b) { return String(a.at) < String(b.at) ? -1 : (String(a.at) > String(b.at) ? 1 : 0); });
       if (store.pastExamHistory.length > 50) { store.pastExamHistory = store.pastExamHistory.slice(-50); }
     }
+    if (data.ebbinghaus && typeof data.ebbinghaus === "object") {
+      var ebIn = data.ebbinghaus, ebCur = ebStore();
+      if (ebIn.preset === "five" || ebIn.preset === "three") { ebCur.preset = ebIn.preset; }
+      if (ebIn.items && typeof ebIn.items === "object") {
+        for (var ebk2 in ebIn.items) {
+          if (!ebIn.items.hasOwnProperty(ebk2)) { continue; }
+          var nIt = ebNormItem(ebIn.items[ebk2], ebk2);
+          if (!nIt) { continue; }
+          var curIt = ebCur.items[ebk2];
+          if (!curIt) { ebCur.items[ebk2] = nIt; continue; }
+          var nNewer = String(nIt.lastReviewed || "") > String(curIt.lastReviewed || "");
+          var keepIt = (nIt.stage > curIt.stage || (nIt.stage === curIt.stage && nNewer)) ? nIt : curIt;
+          keepIt.history = (curIt.history || []).concat(nIt.history || []).sort(function (a, b) { return (a.at || 0) - (b.at || 0); }).slice(-10);
+          ebCur.items[ebk2] = keepIt;
+        }
+      }
+      if (Array.isArray(ebIn.history)) {
+        ebIn.history.forEach(function (h) { if (h && typeof h === "object") { ebCur.history.push(h); } });
+        ebCur.history = ebCur.history.slice(-50);
+      }
+      if (typeof ebIn.sessionCount === "number" && ebIn.sessionCount > (ebCur.sessionCount || 0)) { ebCur.sessionCount = ebIn.sessionCount; }
+      if (ebIn.lastSession && typeof ebIn.lastSession === "object" && !ebCur.lastSession) { ebCur.lastSession = ebIn.lastSession; }
+    }
     save();
   }
   function importJSON() {
@@ -6190,6 +6365,9 @@ var APP = (function () {
     state.tts = freshTtsState();
     state.mn = freshMnState();
     mnStopAudio();
+    state.eb = ebFreshState();
+    try { document.body.classList.remove("eb-open"); } catch (eEb) { }
+    var ebEl = $("eb-session"); if (ebEl) { ebEl.classList.add("hidden"); ebEl.innerHTML = ""; }
     mnLightClose();
     toast("모든 기록을 초기화했습니다.");
     go("routine");
@@ -6389,6 +6567,16 @@ var APP = (function () {
       save(); renderRoutine(); return;
     }
     if (act === "ics") { downloadICS(); return; }
+
+    /* v8.9 — ⏱️ 5분 망각곡선 복습 */
+    if (act === "eb-start") { ebStartSession(); return; }
+    if (act === "eb-add5") { ebAddRecommended(5); return; }
+    if (act === "eb-preset") { ebSetPreset(); return; }
+    if (act === "eb-reveal") { ebReveal(); return; }
+    if (act === "eb-result") { ebResult(el.getAttribute("data-r")); return; }
+    if (act === "eb-pause") { ebPauseToggle(); return; }
+    if (act === "eb-finish") { ebFinish(); return; }
+    if (act === "eb-close") { ebClose(); return; }
 
     /* 1차 — v4 모의고사 · 매트릭스 */
     if (act === "mock-mini") { startMock("mini"); return; }
@@ -7946,6 +8134,8 @@ var APP = (function () {
     for (var i = 0; i < deck.length; i++) { ids.push(deck[i].id); }
     if (!F.order || !F.order.length) { F.order = ids.slice(); }
     var rec = srsApply(c.id, v);
+    ebOnFlashCard(c, v);
+    save();
     F.rev = {};
     F.idx = "";
     if (v === "again") {
@@ -9934,6 +10124,7 @@ var APP = (function () {
     }
     p[type] = id;
     if (!p.primary) { p.primary = key; }
+    ebOnCase(qid);
     save(); render(); toast("★ 내 기억법으로 고정했습니다 — 이 기기에 저장됩니다.");
   }
   function mnPrimary(qid, type, id) {
@@ -9954,6 +10145,7 @@ var APP = (function () {
     if (!store.mn) { store.mn = { pins: {}, own: {} }; }
     if (!store.mn.own) { store.mn.own = {}; }
     store.mn.own[qid] = { text: v, at: Date.now() };
+    ebOnCase(qid);
     save(); render(); toast("내 기억법을 저장했습니다.");
   }
   function mnOwnDel(qid) {
@@ -11222,6 +11414,7 @@ var APP = (function () {
     F.mnFrom = "essay";
     state.mind.sel = "";
     state.bankTab = "flash";
+    if (qid) { ebOnCase(qid); save(); }
     go("bank");
     if (qid) { toast("🧠 이 문항 기억법으로 이동했습니다."); }
     else { toast("🧠 2차 기억법을 열었습니다."); }
@@ -11273,6 +11466,769 @@ var APP = (function () {
     node.innerHTML = h;
     if (state.bankTab === "flash") { fitFlipCard(); syncTtsUi(); mnAfterRender(); }
     else if (state.bankTab === "mind") { afterMindRender(); }
+  }
+
+  /* ============================================================
+     v8.9 — ⏱️ 5분 망각곡선 복습 (에빙하우스 자동 반복 엔진)
+       · store.ebbinghaus: { v, preset, items{}, history[], sessionCount, lastSession }
+       · 5단계 완주(기본): D+1 → D+3 → D+7 → D+14 → D+30 → 장기기억 졸업
+       · 3단계 집중:       D+1 → D+3 → D+7 → 집중 졸업
+       · 학습하면 자동 등록(1차 OX·기출·모의고사·2차 약술·🧠 기억법·플래시 카드)
+       · 오늘의 루틴 상단 카드(망각곡선 SVG) → #eb-session (05:00 · 최대 10장)
+     ============================================================ */
+  var EB_PRESETS = {
+    five: { id: "five", name: "5단계 완주", graduation: "장기기억 졸업", intervals: [1, 3, 7, 14, 30], maxStage: 5 },
+    three: { id: "three", name: "3단계 집중", graduation: "집중 졸업", intervals: [1, 3, 7], maxStage: 3 }
+  };
+  var EB_SESSION_SEC = 300;   /* 5분 */
+  var EB_SESSION_MAX = 10;    /* 한 세션 최대 10장 */
+  var EB_EST_PER_CARD = 0.5;  /* 카드당 약 30초 → 예상 시간 */
+  var EB_KIND_LABEL = { ox: "1차", past: "기출", essay: "2차", case: "기억법" };
+  var EB_RESULT_LABEL = { know: "기억남", fuzzy: "가물가물", forgot: "까먹음" };
+
+  function ebStore() {
+    if (!store.ebbinghaus || typeof store.ebbinghaus !== "object") {
+      store.ebbinghaus = { v: 1, preset: "five", items: {}, history: [], sessionCount: 0, lastSession: null };
+    }
+    var E = store.ebbinghaus;
+    if (!E.items || typeof E.items !== "object") { E.items = {}; }
+    if (!Array.isArray(E.history)) { E.history = []; }
+    if (E.preset !== "five" && E.preset !== "three") { E.preset = "five"; }
+    if (typeof E.sessionCount !== "number") { E.sessionCount = 0; }
+    return E;
+  }
+  function ebPreset() { return EB_PRESETS[ebStore().preset] || EB_PRESETS.five; }
+  function ebIntervals() { return ebPreset().intervals; }
+  function ebMaxStage() { return ebPreset().maxStage; }
+  function ebFreshState() {
+    return {
+      open: false, phase: "session", queue: [], i: 0, revealed: false,
+      t: { start: 0, acc: 0, pause: 0 }, paused: false, timeUp: false,
+      stats: { know: 0, fuzzy: 0, forgot: 0, grad: 0, reviewed: 0 }, startedAt: 0
+    };
+  }
+  function ebState() { if (!state.eb) { state.eb = ebFreshState(); } return state.eb; }
+
+  /* ---------- 항목 정규화(저장·가져오기·내보내기 공용) ---------- */
+  function ebNormItem(o, key) {
+    if (!o || typeof o !== "object") { return null; }
+    var kind = (o.kind === "ox" || o.kind === "past" || o.kind === "essay" || o.kind === "case") ? o.kind : "";
+    if (!kind || !o.refId) { return null; }
+    var hist = [];
+    if (Array.isArray(o.history)) {
+      o.history.forEach(function (h) {
+        if (!h || (h.result !== "know" && h.result !== "fuzzy" && h.result !== "forgot")) { return; }
+        var at = (typeof h.at === "number") ? h.at : (Date.parse(h.at) || 0);
+        hist.push({ at: at, result: h.result });
+      });
+      hist = hist.slice(-10);
+    }
+    var stage = Math.max(0, Math.min(5, parseInt(o.stage, 10) || 0));
+    var nextDue = (typeof o.nextDue === "string" && /^\d{4}-\d{2}-\d{2}$/.test(o.nextDue)) ? o.nextDue : null;
+    return {
+      key: key || o.key, kind: kind, refId: String(o.refId), subj: String(o.subj || ""),
+      title: String(o.title || "").slice(0, 80), stage: stage,
+      enrolledAt: (typeof o.enrolledAt === "string" && /^\d{4}-\d{2}-\d{2}$/.test(o.enrolledAt)) ? o.enrolledAt : todayISO(),
+      lastReviewed: (typeof o.lastReviewed === "string") ? o.lastReviewed : "",
+      nextDue: nextDue, history: hist
+    };
+  }
+  function ebKey(kind, refId) { return kind + ":" + refId; }
+  function ebGet(key) { return ebStore().items[key] || null; }
+  function ebIsGraduated(it) { return !!it && ((it.stage || 0) >= ebMaxStage()); }
+
+  function ebItemMeta(kind, refId) {
+    if (kind === "ox") {
+      var it = oxById(refId);
+      if (!it) { return null; }
+      var sb = oxSubj(it.s);
+      return { subj: it.s, subjName: sb.name, title: (topicOf(it) + " · " + oxStmt(it)).slice(0, 78) };
+    }
+    if (kind === "past") {
+      var q = pastById(refId);
+      if (!q) { return null; }
+      var ps = pastSubj(q);
+      return { subj: ps.k, subjName: ps.name, title: (q.year + "년 " + q.num + "번 · " + String(q.q || "").slice(0, 50)).slice(0, 78) };
+    }
+    if (kind === "essay") {
+      var eq = essayById(refId);
+      if (!eq) { return null; }
+      return { subj: eq.subj, subjName: essaySubjName(eq.subj, true), title: String(eq.topic || eq.id).slice(0, 78) };
+    }
+    if (kind === "case") {
+      if (String(refId).indexOf("jfc:") === 0) {
+        var cid = String(refId).slice(4), jc = null;
+        var JXC = (window.JEOL_EXTRA && window.JEOL_EXTRA.cards) ? window.JEOL_EXTRA.cards : [];
+        for (var i = 0; i < JXC.length; i++) { if (JXC[i].id === cid) { jc = JXC[i]; break; } }
+        if (!jc) { return null; }
+        return { subj: "jeolcha", subjName: "행정절차", title: ("암기 · " + jc.ti).slice(0, 78) };
+      }
+      var cq = essayById(refId);
+      if (!cq) { return null; }
+      return { subj: cq.subj, subjName: essaySubjName(cq.subj, true), title: ("기억법 · " + (cq.topic || cq.id)).slice(0, 78) };
+    }
+    return null;
+  }
+
+  /* ---------- 자동 등록 ---------- */
+  function ebEnroll(kind, refId, opt) {
+    opt = opt || {};
+    var meta = ebItemMeta(kind, refId);
+    if (!meta) { return null; }
+    var E = ebStore();
+    var key = ebKey(kind, refId);
+    var it = E.items[key];
+    var today = todayISO();
+    var iv = ebIntervals();
+    if (!it) {
+      it = {
+        key: key, kind: kind, refId: String(refId), subj: meta.subj, title: meta.title, stage: 0,
+        enrolledAt: today, lastReviewed: today, nextDue: opt.dueToday ? today : addDays(today, iv[0]), history: []
+      };
+      E.items[key] = it;
+      return it;
+    }
+    it.subj = meta.subj; it.title = meta.title;
+    if (ebIsGraduated(it)) { return it; } /* 졸업한 항목은 다시 부르지 않는다 */
+    if (opt.dueToday) { it.lastReviewed = today; it.nextDue = today; }
+    else if (!opt.keepDue) { it.lastReviewed = today; it.nextDue = addDays(today, iv[0]); }
+    return it;
+  }
+
+  /* ---------- 복습 결과 반영 ---------- */
+  function ebApplyResult(key, result, opt) {
+    opt = opt || {};
+    var it = ebGet(key);
+    if (!it) { return null; }
+    var today = todayISO();
+    var iv = ebIntervals();
+    var P = ebPreset();
+    var out = { key: key, result: result, advanced: false, graduated: false, reset: false, hold: false, nextDue: it.nextDue, stage: it.stage };
+    it.lastReviewed = today;
+    if (result === "know") {
+      it.stage = Math.min(P.maxStage, (it.stage || 0) + 1);
+      if (it.stage >= P.maxStage) { it.nextDue = null; out.graduated = true; }
+      else { it.nextDue = addDays(today, iv[it.stage]); }
+      out.advanced = true;
+    } else if (result === "fuzzy") {
+      /* 현재 회차 유지 — 1회차는 +1일, 2회차 이상은 +2일 */
+      var gap = ((it.stage || 0) >= 1) ? 2 : 1;
+      it.nextDue = addDays(today, gap);
+      out.hold = true;
+    } else if (result === "forgot") {
+      it.stage = 0;
+      it.nextDue = addDays(today, 1);
+      out.reset = true;
+    } else {
+      return null;
+    }
+    it.history = (it.history || []).concat([{ at: Date.now(), result: result }]).slice(-10);
+    out.stage = it.stage;
+    out.nextDue = it.nextDue;
+    return out;
+  }
+
+  /* ---------- 조회 ---------- */
+  function ebActiveItems() {
+    var E = ebStore(), out = [];
+    for (var k in E.items) {
+      if (!E.items.hasOwnProperty(k)) { continue; }
+      var it = E.items[k];
+      if (it && !ebIsGraduated(it)) { out.push(it); }
+    }
+    return out;
+  }
+  function ebDueList() {
+    var today = todayISO(), out = [];
+    ebActiveItems().forEach(function (it) {
+      if (it.nextDue && it.nextDue <= today) { out.push(it); }
+    });
+    out.sort(function (a, b) {
+      if (a.nextDue !== b.nextDue) { return a.nextDue < b.nextDue ? -1 : 1; } /* 오래 밀린 순 */
+      if ((a.stage || 0) !== (b.stage || 0)) { return (a.stage || 0) - (b.stage || 0); } /* 낮은 회차 우선 */
+      return a.key < b.key ? -1 : (a.key > b.key ? 1 : 0);
+    });
+    return out;
+  }
+  function ebDueCount() { return ebDueList().length; }
+  function ebGraduatedCount() {
+    var E = ebStore(), n = 0;
+    for (var k in E.items) {
+      if (E.items.hasOwnProperty(k) && ebIsGraduated(E.items[k])) { n++; }
+    }
+    return n;
+  }
+  function ebStageCounts() {
+    var iv = ebIntervals(), due = ebDueList();
+    var out = { due: [], active: [] };
+    for (var i = 0; i < iv.length; i++) { out.due.push(0); out.active.push(0); }
+    due.forEach(function (it) { var st = Math.min(it.stage || 0, iv.length - 1); out.due[st]++; });
+    ebActiveItems().forEach(function (it) { var st = Math.min(it.stage || 0, iv.length - 1); out.active[st]++; });
+    return out;
+  }
+  function ebAverageStage() {
+    var act = ebActiveItems();
+    if (!act.length) { return -1; }
+    var sum = 0, max = ebMaxStage();
+    act.forEach(function (it) { sum += Math.min(it.stage || 0, max - 1); });
+    return Math.round(sum / act.length);
+  }
+  function ebUpcomingCounts() {
+    var today = todayISO(), out = { d1: 0, d3: 0, d7: 0, d14: 0, d30: 0, total: 0 };
+    ebActiveItems().forEach(function (it) {
+      if (!it.nextDue) { return; }
+      [1, 3, 7, 14, 30].forEach(function (n) {
+        if (it.nextDue === addDays(today, n)) { out["d" + n]++; out.total++; }
+      });
+    });
+    return out;
+  }
+  function ebEstMinutes(n) { return Math.max(1, Math.ceil(n * EB_EST_PER_CARD)); }
+  function ebStats() {
+    return {
+      due: ebDueCount(), graduated: ebGraduatedCount(), active: ebActiveItems().length,
+      enrolled: Object.keys(ebStore().items).length, avgStage: ebAverageStage(),
+      preset: ebStore().preset, upcoming: ebUpcomingCounts(), sessionCount: ebStore().sessionCount
+    };
+  }
+
+  /* ---------- 학습 지점 훅 ---------- */
+  function ebOnOx(it, ok) {
+    if (!it || !it.id) { return; }
+    var en = ebEnroll("ox", it.id, {});
+    if (en && ok === false && !ebIsGraduated(en)) { en.stage = 0; en.nextDue = addDays(todayISO(), 1); }
+  }
+  function ebOnPast(q, ok) {
+    if (!q || !q.id) { return; }
+    var en = ebEnroll("past", q.id, {});
+    if (en && ok === false && !ebIsGraduated(en)) { en.stage = 0; en.nextDue = addDays(todayISO(), 1); }
+  }
+  function ebOnEssay(q) {
+    if (q && q.id) { ebEnroll("essay", q.id, {}); }
+  }
+  function ebOnCase(qid) {
+    if (!qid) { return; }
+    if (String(qid).indexOf("jfc:") === 0) { ebEnroll("case", qid, {}); return; }
+    if (!essayById(qid)) { return; }
+    ebEnroll("case", qid, {});
+  }
+  function ebOnFlashCard(c, v) {
+    if (!c || !c.id) { return; }
+    var kind, refId;
+    if (c.kind === "ox") { kind = "ox"; refId = c.qid; }
+    else if (c.kind === "es") { kind = "essay"; refId = c.qid; }
+    else if (c.kind === "jfc") { kind = "case"; refId = c.id; }
+    else { return; }
+    var key = ebKey(kind, refId);
+    var existed = !!ebGet(key);
+    var res = (v === "again") ? "forgot" : (v === "hard" ? "fuzzy" : "know");
+    if (!existed) {
+      /* 첫 노출은 등록만(D+1) — 회차를 건너뛰지 않는다 */
+      var it0 = ebEnroll(kind, refId, {});
+      if (it0) {
+        it0.history = (it0.history || []).concat([{ at: Date.now(), result: res }]).slice(-10);
+        if (v === "again") { it0.stage = 0; it0.nextDue = addDays(todayISO(), 1); }
+      }
+      return;
+    }
+    ebApplyResult(key, res, { fromFlash: true });
+  }
+
+  /* ---------- 추천 5건(첫날 바로 체험) ---------- */
+  function ebAddRecommended(n) {
+    n = n || 5;
+    var E = ebStore(), added = [];
+    function tryAdd(kind, refId) {
+      if (added.length >= n) { return; }
+      var key = ebKey(kind, refId);
+      if (E.items[key]) { return; }
+      var it = ebEnroll(kind, refId, { dueToday: true });
+      if (it) { added.push(key); }
+    }
+    var oxAll = allOx();
+    var rec = store.ox && store.ox.rec ? store.ox.rec : {};
+    var wrongOx = oxAll.filter(function (o) { var r = rec[o.id]; return r && ((r.w || 0) > 0 || r.m === 2); });
+    wrongOx.sort(function (a, b) { return ((rec[b.id] || {}).w || 0) - ((rec[a.id] || {}).w || 0); });
+    var i;
+    for (i = 0; i < wrongOx.length && added.length < 2; i++) { tryAdd("ox", wrongOx[i].id); }
+    for (i = 0; i < oxAll.length && added.length < 2; i++) { tryAdd("ox", oxAll[i].id); }
+    var py = PAST_YEARS.length ? PAST_YEARS[PAST_YEARS.length - 1] : 0;
+    for (i = 0; i < PAST.length && added.length < 3; i++) { if (PAST[i].year === py) { tryAdd("past", PAST[i].id); } }
+    var pref = ["min-01", "jeol-01", "samu-01", "sil-01"];
+    for (i = 0; i < pref.length && added.length < 4; i++) { tryAdd("essay", pref[i]); }
+    var esAll = allEssay();
+    for (i = 0; i < esAll.length && added.length < n; i++) { tryAdd("essay", esAll[i].id); }
+    for (i = 0; i < PAST.length && added.length < n; i++) { tryAdd("past", PAST[i].id); }
+    for (i = 0; i < oxAll.length && added.length < n; i++) { tryAdd("ox", oxAll[i].id); }
+    if (added.length) {
+      save();
+      if (state.view === "routine") { renderRoutine(); } else { render(); }
+      toast("오늘 바로 체험할 추천 " + added.length + "건을 추가했습니다.");
+    } else {
+      toast("추천으로 추가할 새 항목이 없습니다.");
+    }
+    return added;
+  }
+
+  /* ---------- 복습 주기 전환 ---------- */
+  function ebSetPreset(p) {
+    var S = ebStore();
+    if (p !== "five" && p !== "three") { p = (S.preset === "five") ? "three" : "five"; }
+    var today = todayISO(), P = EB_PRESETS[p], iv = P.intervals;
+    S.preset = p;
+    for (var k in S.items) {
+      if (!S.items.hasOwnProperty(k)) { continue; }
+      var it = S.items[k];
+      if (!it) { continue; }
+      if ((it.stage || 0) >= P.maxStage) { it.nextDue = null; }
+      else if (!it.nextDue) { it.nextDue = addDays(today, iv[Math.min(it.stage || 0, iv.length - 1)]); }
+    }
+    save();
+    if (state.view === "routine") { renderRoutine(); } else { render(); }
+    if (ebState().open) { ebRenderSession(); }
+    toast("복습 주기: " + P.name + " (" + iv.map(function (x) { return "D+" + x; }).join(" → ") + ")");
+    return P;
+  }
+
+  /* ---------- 에빙하우스 망각곡선 SVG ---------- */
+  function ebCurveSvg() {
+    var P = ebPreset(), iv = P.intervals, n = iv.length, dom = iv[n - 1];
+    var W = 340, H = 168, x0 = 16, x1 = 322, yTop = 22, yBot = 120;
+    function X(t) { return Math.round((x0 + (x1 - x0) * (t / dom)) * 10) / 10; }
+    function Y(v) { return Math.round((yBot - (yBot - yTop) * v) * 10) / 10; }
+    var i, k, t, u;
+
+    /* 회색 — 복습 없이 자연히 잊는 곡선: 0.04 + 0.96·e^(-t/(dom·0.11)) */
+    var nat = [], steps = 40;
+    for (i = 0; i <= steps; i++) {
+      t = dom * i / steps;
+      nat.push(X(t) + "," + Y(0.04 + 0.96 * Math.exp(-t / (dom * 0.11))));
+    }
+    var natD = "M" + nat.join(" L");
+
+    /* 남색 — 복습으로 되살아나는 곡선(보울마다 조금씩 더 오래 버팀) */
+    var caps = [], bases = [];
+    for (i = 0; i < n; i++) {
+      caps.push(Math.min(0.98, 0.82 + 0.04 * i));
+      bases.push(Math.min(0.72, 0.52 + 0.025 * i));
+    }
+    var rev = [];
+    for (i = 0; i <= 10; i++) {
+      t = iv[0] * i / 10;
+      rev.push(X(t) + "," + Y(0.50 + 0.50 * Math.exp(-3.4 * t / iv[0])));
+    }
+    for (i = 0; i < n; i++) {
+      rev.push(X(iv[i]) + "," + Y(caps[i])); /* 위로 튀어 오르는 복습 지점 */
+      var segStart = iv[i];
+      var segEnd = (i + 1 < n) ? iv[i + 1] : dom;
+      if (segEnd <= segStart) { continue; }
+      for (k = 1; k <= 10; k++) {
+        t = segStart + (segEnd - segStart) * k / 10;
+        u = (t - segStart) / (segEnd - segStart);
+        rev.push(X(t) + "," + Y(bases[i] + (caps[i] - bases[i]) * Math.exp(-3.2 * u)));
+      }
+    }
+    var revD = "M" + rev.join(" L");
+
+    var sc = ebStageCounts();
+    var avg = ebAverageStage();
+    var hi = (avg >= 0) ? Math.min(avg, n - 1) : 0;
+    var h = '<svg id="eb-curve-svg" class="eb-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="에빙하우스 망각곡선과 ' + n + '회 복습 곡선">';
+    h += '<defs><linearGradient id="ebg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f6bed"/><stop offset="1" stop-color="#6a44c8"/></linearGradient></defs>';
+    [0.25, 0.5, 0.75].forEach(function (v) { h += '<line class="eb-grid" x1="' + x0 + '" y1="' + Y(v) + '" x2="' + x1 + '" y2="' + Y(v) + '"/>'; });
+    h += '<line class="eb-axis" x1="' + x0 + '" y1="' + yBot + '" x2="' + x1 + '" y2="' + yBot + '"/>';
+    h += '<text class="eb-ylab" x="' + x0 + '" y="' + (yTop - 8) + '">기억력 100%</text>';
+    h += '<text class="eb-ylab2" x="' + x0 + '" y="' + (yBot + 10) + '">지금</text>';
+    h += '<path class="eb-nat" d="' + natD + '"/>';
+    h += '<path class="eb-rev" d="' + revD + '" stroke="url(#ebg)"/>';
+    for (i = 0; i < n; i++) {
+      var cx = X(iv[i]), cy = Y(caps[i]);
+      var due = sc.due[i] || 0;
+      var labY = 146 + (i % 2) * 12;
+      h += '<circle class="eb-pt' + (due ? " due" : "") + '" data-stage="' + i + '" data-due="' + due + '" cx="' + cx + '" cy="' + cy + '" r="' + (i === hi ? 5 : 3.6) + '"/>';
+      if (i === hi) {
+        h += '<circle class="eb-hi-ring" data-hi="' + i + '" cx="' + cx + '" cy="' + cy + '" r="8"/>';
+        h += '<circle class="eb-pt-hi" cx="' + cx + '" cy="' + cy + '" r="3.4"/>';
+        var hl = (avg >= 0) ? ("현재 평균 " + (avg + 1) + "회차") : "아직 시작 전";
+        var tx = cx < 56 ? 56 : (cx > W - 60 ? W - 60 : cx);
+        var anchor = cx < 56 ? "start" : (cx > W - 60 ? "end" : "middle");
+        var hy = (cy - 12 < 12) ? (cy + 16) : (cy - 12);
+        h += '<text class="eb-hi-txt" data-hi-label="' + i + '" x="' + tx + '" y="' + hy + '" text-anchor="' + anchor + '">' + esc(hl) + '</text>';
+      }
+      h += '<text class="eb-xlab' + (i === hi ? " on" : "") + '" data-lab="' + i + '" x="' + cx + '" y="' + labY + '" text-anchor="' + (i === n - 1 ? "end" : "middle") + '">D+' + iv[i] + '</text>';
+    }
+    h += '</svg>';
+    return h;
+  }
+
+  /* ---------- 오늘의 루틴 상단 카드 ---------- */
+  function ebHomeCardHtml() {
+    var E = ebStore(), P = ebPreset(), iv = P.intervals;
+    var due = ebDueList(), dn = due.length;
+    var grad = ebGraduatedCount();
+    var sc = ebStageCounts();
+    var avg = ebAverageStage();
+    var est = dn ? ebEstMinutes(Math.min(dn, EB_SESSION_MAX)) : 0;
+    var i;
+    var h = '<section class="card eb-card" id="eb-card" data-preset="' + esc(P.id) + '">';
+    h += '<div class="eb-head">';
+    h += '<div class="eb-title"><span class="eb-ico">⏱️</span><span>5분 망각곡선 복습</span><span class="eb-badge">에빙하우스</span></div>';
+    h += '<button type="button" class="eb-preset" id="eb-preset" data-act="eb-preset" aria-label="복습 주기 단계 전환 (현재 ' + esc(P.name) + ')">';
+    h += '<span class="ebp-top"><b>' + esc(P.name) + '</b><i>↔</i></span>';
+    h += '<span class="ebp-int">' + esc(iv.map(function (x) { return "D+" + x; }).join("·")) + '</span></button>';
+    h += '</div>';
+    h += '<div class="eb-stats">';
+    h += '<div class="eb-stat"><b id="eb-due-n">' + dn + '</b><span>오늘 복습 대기</span></div>';
+    h += '<div class="eb-stat"><b id="eb-grad-n">' + grad + '</b><span>' + esc(P.graduation) + '</span></div>';
+    h += '<div class="eb-stat"><b id="eb-est">' + (dn ? ("약 " + est + "분") : "–") + '</b><span>예상 시간</span></div>';
+    h += '</div>';
+    var line = "오늘 복습 대기 <b>" + dn + "건</b>";
+    if (dn) {
+      line += " · 예상 약 " + est + "분 · 최대 " + EB_SESSION_MAX + "장";
+      var parts = [];
+      for (i = 0; i < iv.length; i++) {
+        parts.push((i + 1) + "회차 D+" + iv[i] + ": " + (sc.due[i] || 0));
+      }
+      line += " · " + parts.join(" / ");
+    }
+    h += '<div class="eb-line" id="eb-due-line">' + line + '</div>';
+    h += '<div class="eb-stages" id="eb-stages">';
+    for (i = 0; i < iv.length; i++) {
+      h += '<span class="eb-stage' + ((sc.due[i] || 0) > 0 ? " on" : "") + (avg === i ? " cur" : "") + '" data-stage="' + i + '">' + (i + 1) + '회차 D+' + iv[i] + ' <b>' + (sc.due[i] || 0) + '</b></span>';
+    }
+    h += '</div>';
+    h += '<div class="eb-curve" id="eb-curve">' + ebCurveSvg() + '</div>';
+    h += '<div class="eb-legend"><span><i class="lg nat"></i>그냥 두면 잊는 곡선</span><span><i class="lg rev"></i>' + iv.length + '회 복습으로 되살리는 곡선</span>' + (avg >= 0 ? '<span class="eb-avg" id="eb-avg">현재 평균 ' + (avg + 1) + '회차</span>' : '') + '</div>';
+    h += '<div class="eb-cta"><button type="button" class="btn primary block eb-start" id="eb-start" data-act="eb-start">⏱️ 5분 복습 시작</button></div>';
+    if (!dn) {
+      h += '<div class="eb-hint"><span class="mini">' + (Object.keys(E.items).length ? "오늘 복습할 항목이 없습니다. 내일 다시 만나요." : "아직 등록된 복습 항목이 없습니다 — 문제를 풀면 자동으로 등록됩니다.") + '</span>';
+      h += '<button type="button" class="btn sm ghost" id="eb-add5" data-act="eb-add5">추천 5건 추가</button></div>';
+    }
+    h += '<p class="mini eb-note">1차·기출·모의고사·2차·기억법·플래시 카드를 공부하면 자동으로 등록됩니다. <b>🟢 기억남</b>은 다음 주기로, <b>🟡 가물가물</b>은 현재 회차 유지, <b>🔴 까먹음</b>은 D+1로 되돌립니다.</p>';
+    h += '</section>';
+    return h;
+  }
+
+  /* ---------- 세션: 프롬프트 · 정답 ---------- */
+  function ebSessionCur() {
+    var E = ebState();
+    if (!E.queue || E.i < 0 || E.i >= E.queue.length) { return null; }
+    return ebGet(E.queue[E.i]);
+  }
+  function ebBadgeText(it) {
+    var P = ebPreset();
+    var meta = ebItemMeta(it.kind, it.refId) || { subjName: "" };
+    var st = Math.min(it.stage || 0, P.intervals.length - 1);
+    return (EB_KIND_LABEL[it.kind] || it.kind) + " · " + meta.subjName + " · " + (st + 1) + "회차 D+" + P.intervals[st];
+  }
+  function ebPromptHtml(it) {
+    if (it.kind === "ox") {
+      var o = oxById(it.refId);
+      if (!o) { return '<div class="eb-prompt"><div class="eb-stmt">문항을 찾을 수 없습니다.</div></div>'; }
+      return '<div class="eb-prompt"><div class="eb-pt-label">다음 문장이 맞으면 O, 틀리면 X</div><div class="eb-stmt">' + esc(oxStmt(o)) + '</div></div>';
+    }
+    if (it.kind === "past") {
+      var q = pastById(it.refId);
+      if (!q) { return '<div class="eb-prompt"><div class="eb-stmt">문항을 찾을 수 없습니다.</div></div>'; }
+      var stem = String(q.q || "");
+      if (stem.length > 420) { stem = stem.slice(0, 420) + "…"; }
+      return '<div class="eb-prompt"><div class="eb-pt-label">' + esc(q.year + "년 제" + q.round + "회 " + pastSubj(q).name + " " + q.num + "번") + '</div><div class="eb-stmt">' + esc(stem) + '</div></div>';
+    }
+    if (it.kind === "essay") {
+      var eq = essayById(it.refId);
+      if (!eq) { return '<div class="eb-prompt"><div class="eb-stmt">문항을 찾을 수 없습니다.</div></div>'; }
+      var hint = "";
+      if (eq.subs && eq.subs.length) { hint = (eq.subs[0].n ? eq.subs[0].n + " " : "") + String(eq.subs[0].q || ""); }
+      else if (eq.reviewPoints && eq.reviewPoints.length) { hint = String(eq.reviewPoints[0]); }
+      if (hint.length > 240) { hint = hint.slice(0, 240) + "…"; }
+      return '<div class="eb-prompt"><div class="eb-pt-label">2차 약술 — 주제와 핵심 쟁점을 떠올려 보세요</div><div class="eb-topic">' + esc(eq.topic || eq.id) + '</div>' + (hint ? '<div class="eb-hintq">💬 ' + esc(hint) + '</div>' : '') + '</div>';
+    }
+    var cq = essayById(it.refId), mn = mnOf(it.refId);
+    var title = cq ? (cq.topic || cq.id) : it.title;
+    var hook = (mn && mn.hook) ? String(mn.hook) : "";
+    var ch = '<div class="eb-prompt"><div class="eb-pt-label">🧠 기억법 카드 — 핵심 기억법을 떠올려 보세요</div><div class="eb-topic">' + esc(title) + '</div>';
+    if (hook) { ch += '<div class="eb-hintq">💬 ' + esc(hook) + '</div>'; }
+    ch += '</div>';
+    return ch;
+  }
+  function ebEssayTokens(q) {
+    var out = [];
+    (q.rubric || []).forEach(function (r) {
+      (r.keywords || []).forEach(function (k) {
+        var v = String(k).split("/")[0];
+        if (v && v.length >= 2 && out.indexOf(v) < 0 && out.length < 14) { out.push(v); }
+      });
+    });
+    return out;
+  }
+  function ebEssayAnswerHtml(q) {
+    var h = '<div class="eb-ans-main"><span class="pill">2차 약술</span> <b>' + esc(q.topic || q.id) + '</b></div>';
+    var rp = q.reviewPoints || [], i;
+    if (rp.length) {
+      h += '<div class="eb-sec-t">🔑 핵심 결론</div><ul class="eb-points">';
+      for (i = 0; i < rp.length && i < 3; i++) { h += '<li>' + esc(rp[i]) + '</li>'; }
+      h += '</ul>';
+    }
+    var toks = ebEssayTokens(q);
+    if (toks.length) {
+      h += '<div class="eb-sec-t">🧩 답안 키워드</div><div class="eb-kws">';
+      for (i = 0; i < toks.length && i < 12; i++) { h += '<span class="eb-kw">' + esc(toks[i]) + '</span>'; }
+      h += '</div>';
+    }
+    var cd = q.condensed;
+    if (cd && cd.mapped !== false && cd.subs && cd.subs.length) {
+      h += '<div class="eb-sec-t">⚡ 시험장 축약본 핵심 (원문 ' + cd.subs.length + '주제)</div>';
+      var sb = cd.subs[0];
+      var txt = String(sb.condensed_text || "");
+      if (txt.length > 320) { txt = txt.slice(0, 320) + "…"; }
+      h += '<div class="eb-cond"><b>' + esc(sb.title || "") + '</b>\n' + esc(txt) + '</div>';
+      if (cd.subs.length > 1) {
+        h += '<div class="eb-note2">다른 주제: ' + esc(cd.subs.slice(1).map(function (x) { return x.title; }).join(" · ")) + '</div>';
+      }
+    } else if (q.modelAnswer) {
+      var ma = String(q.modelAnswer);
+      if (ma.length > 360) { ma = ma.slice(0, 360) + "…"; }
+      h += '<div class="eb-sec-t">📖 모범답안 요지</div><div class="eb-cond">' + esc(ma) + '</div>';
+    }
+    return h;
+  }
+  function ebCaseAnswerHtml(it) {
+    var refId = String(it.refId), i;
+    if (refId.indexOf("jfc:") === 0) {
+      var cid = refId.slice(4), jc = null;
+      var JXC = (window.JEOL_EXTRA && window.JEOL_EXTRA.cards) ? window.JEOL_EXTRA.cards : [];
+      for (i = 0; i < JXC.length; i++) { if (JXC[i].id === cid) { jc = JXC[i]; break; } }
+      if (!jc) { return ""; }
+      var jh = '<div class="eb-ans-main"><span class="pill p">암기카드</span> <b>' + esc(jc.ti) + '</b></div>';
+      if (jc.mn) { jh += '<div class="eb-fix"><b>🧠 두문자</b> ' + esc(jc.mn) + '</div>'; }
+      (jc.it || []).forEach(function (x) { jh += '<div class="eb-note2"><b>' + esc(x.l) + '</b> — ' + esc(x.t) + '</div>'; });
+      return jh;
+    }
+    var q = essayById(refId), mn = mnOf(refId), pin = mnPinOf(refId);
+    var own = (store.mn && store.mn.own) ? store.mn.own[refId] : null;
+    if (pin && pin.own && own && own.text) {
+      return '<div class="eb-ans-main"><span class="pill p">내 기억법</span> <b>' + esc(q ? q.topic : "") + '</b></div><div class="eb-case-text">' + esc(own.text) + '</div>';
+    }
+    var story = null;
+    if (mn && mn.stories && mn.stories.length) {
+      var sid = (pin && pin.story) ? pin.story : "";
+      for (i = 0; i < mn.stories.length; i++) { if (mn.stories[i].id === sid) { story = mn.stories[i]; break; } }
+      if (!story) { story = mn.stories[0]; }
+    }
+    var h = '<div class="eb-ans-main"><span class="pill p">기억법</span> <b>' + esc(story ? (story.title || (q ? q.topic : "")) : (q ? q.topic : "")) + '</b></div>';
+    if (mn && mn.hook) { h += '<div class="eb-trap" style="background:#eef4ff;border-left-color:#2f6bed;color:#23407e"><b>한 줄 핵심</b> ' + esc(mn.hook) + '</div>'; }
+    if (story && story.text) {
+      var toks = q ? ebEssayTokens(q) : [];
+      var hl = (typeof hlCardText === "function") ? hlCardText(story.text, false, toks, 8) : esc(story.text);
+      h += '<div class="eb-case-text" style="margin-top:6px">' + hl + '</div>';
+    } else if (q && q.modelAnswer) {
+      h += '<div class="eb-cond">' + esc(String(q.modelAnswer).slice(0, 360)) + '…</div>';
+    }
+    if (pin && pin.diagram && mn && mn.diagrams) {
+      for (i = 0; i < mn.diagrams.length; i++) {
+        if (mn.diagrams[i].id === pin.diagram) { h += '<div class="eb-note2"><b>🖼️ 고정 도식</b> ' + esc(mn.diagrams[i].title || "") + '</div>'; break; }
+      }
+    }
+    return h;
+  }
+  function ebAnswerHtml(it) {
+    if (it.kind === "ox") {
+      var o = oxById(it.refId);
+      if (!o) { return ""; }
+      var isO = o.ans === "O";
+      var h = '<div class="eb-ans-main"><span class="pill ' + (isO ? "g" : "r") + '">정답 ' + esc(o.ans) + '</span> <b>' + (isO ? "맞다 (O)" : "틀리다 (X)") + '</b></div>';
+      if (!isO && o.fix) { h += '<div class="eb-fix"><b>✏️ 바로잡으면</b> ' + esc(o.fix) + '</div>'; }
+      if (o.trap) { h += '<div class="eb-trap"><b>⚠️ 함정</b> ' + esc(o.trap) + '</div>'; }
+      if (o.note) { h += '<div class="eb-note2">' + esc(o.note) + '</div>'; }
+      return h;
+    }
+    if (it.kind === "past") {
+      var q = pastById(it.refId);
+      if (!q) { return ""; }
+      var h2 = '<div class="eb-ans-main"><span class="pill p">정답 ' + esc(pastAnswerText(q)) + '</span></div>';
+      h2 += '<div class="eb-fix">' + esc(pastAnswerFullText(q)) + '</div>';
+      if (pastIsMulti(q)) { h2 += '<div class="eb-note2">' + esc(pastMultiNote(q)) + '</div>'; }
+      return h2;
+    }
+    if (it.kind === "essay") {
+      var eq = essayById(it.refId);
+      if (!eq) { return ""; }
+      return ebEssayAnswerHtml(eq);
+    }
+    return ebCaseAnswerHtml(it);
+  }
+
+  /* ---------- 세션 렌더 ---------- */
+  function ebRenderSession() {
+    var el = $("eb-session");
+    if (!el) { return; }
+    var E = ebState();
+    if (!E.open) { el.classList.add("hidden"); el.innerHTML = ""; return; }
+    el.classList.remove("hidden");
+    if (E.phase === "summary") { el.innerHTML = ebSummaryHtml(); return; }
+    var it = ebSessionCur();
+    if (!it) { E.phase = "summary"; el.innerHTML = ebSummaryHtml(); return; }
+    var total = E.queue.length, P = ebPreset();
+    var remaining = 0;
+    if (E.t && E.t.start) { remaining = Math.max(0, EB_SESSION_SEC - elOf(E.t)); }
+    var h = '<div class="eb-modal" role="dialog" aria-modal="true" aria-label="5분 망각곡선 복습">';
+    h += '<div class="eb-sbar">';
+    h += '<span class="eb-stitle">⏱️ 5분 망각곡선 복습</span>';
+    h += '<button type="button" class="eb-pause" id="eb-pause" data-act="eb-pause">' + (E.paused ? "▶ 계속" : "⏸ 일시정지") + '</button>';
+    h += '<button type="button" class="eb-x" id="eb-close" data-act="eb-close" aria-label="복습 닫기">✕</button>';
+    h += '</div>';
+    h += '<div class="eb-tbar"><span class="eb-timer' + (remaining <= 60 ? " warn" : "") + (E.timeUp ? " over" : "") + '" id="eb-timer">' + fmtClock(remaining) + '</span>';
+    h += '<span class="eb-prog" id="eb-progress">카드 ' + (E.i + 1) + ' / ' + total + '</span>';
+    h += '<span class="eb-presetmini" id="eb-presetmini">' + esc(P.name) + '</span></div>';
+    h += '<div class="prog eb-progbar"><i style="width:' + Math.round(E.i / total * 100) + '%"></i></div>';
+    if (E.paused) { h += '<div class="eb-banner">⏸ 일시정지됨 — ‘계속’을 누르면 남은 시간부터 이어집니다.</div>'; }
+    if (E.timeUp) { h += '<div class="eb-banner warn" id="eb-timeup">⏰ 5분이 지났어요 — 지금까지 떠올린 만큼으로 충분합니다. 이 카드까지만 보고 마무리해도 좋아요.<div class="btnrow"><button type="button" class="btn sm green" data-act="eb-finish">오늘은 여기까지 →</button></div></div>'; }
+    h += '<div class="eb-body" id="eb-body">';
+    h += '<div class="eb-badge" id="eb-badge">' + esc(ebBadgeText(it)) + '</div>';
+    h += ebPromptHtml(it);
+    if (!E.revealed) {
+      h += '<button type="button" class="btn primary block eb-reveal" id="eb-reveal" data-act="eb-reveal">정답 · 핵심 떠올리기 확인</button>';
+    } else {
+      h += '<div class="eb-answer" id="eb-answer">' + ebAnswerHtml(it) + '</div>';
+      h += '<div class="eb-judge" id="eb-judge">';
+      h += '<button type="button" class="eb-j forgot" id="eb-forgot" data-act="eb-result" data-r="forgot">🔴 까먹음<small>D+1로 다시</small></button>';
+      h += '<button type="button" class="eb-j fuzzy" id="eb-fuzzy" data-act="eb-result" data-r="fuzzy">🟡 가물가물<small>현재 회차 유지</small></button>';
+      h += '<button type="button" class="eb-j know" id="eb-know" data-act="eb-result" data-r="know">🟢 기억남<small>다음 주기로</small></button>';
+      h += '</div>';
+    }
+    h += '</div></div>';
+    el.innerHTML = h;
+  }
+  function ebSummaryHtml() {
+    var E = ebState();
+    var elapsed = (E.t && E.t.start) ? elOf(E.t) : 0;
+    if (E.timeUp && elapsed > EB_SESSION_SEC) { elapsed = EB_SESSION_SEC; }
+    var up = ebUpcomingCounts();
+    var left = ebDueCount();
+    var h = '<div class="eb-modal" role="dialog" aria-modal="true" aria-label="5분 복습 완료">';
+    h += '<div class="eb-sbar"><span class="eb-stitle">⏱️ 5분 망각곡선 복습</span><button type="button" class="eb-x" id="eb-close" data-act="eb-close" aria-label="요약 닫기">✕</button></div>';
+    h += '<div class="eb-sum" id="eb-summary">';
+    h += '<div class="eb-sum-ico">🎉</div>';
+    h += '<h3 class="eb-sum-t">' + (E.stats.reviewed ? "5분 복습 완료!" : "복습을 마무리했어요") + '</h3>';
+    h += '<div class="eb-sum-stats">';
+    h += '<div class="eb-sum-stat"><b id="eb-sum-elapsed">' + fmtClock(elapsed) + '</b><span>걸린 시간</span></div>';
+    h += '<div class="eb-sum-stat"><b id="eb-sum-reviewed">' + E.stats.reviewed + '장</b><span>복습 카드</span></div>';
+    h += '<div class="eb-sum-stat"><b id="eb-sum-grad">' + E.stats.grad + '건</b><span>새로 졸업</span></div>';
+    h += '</div>';
+    h += '<div class="eb-judge3">';
+    h += '<div class="eb-j3 know"><b id="eb-sum-know">' + E.stats.know + '</b><span>🟢 기억남</span></div>';
+    h += '<div class="eb-j3 fuzzy"><b id="eb-sum-fuzzy">' + E.stats.fuzzy + '</b><span>🟡 가물가물</span></div>';
+    h += '<div class="eb-j3 forgot"><b id="eb-sum-forgot">' + E.stats.forgot + '</b><span>🔴 까먹음</span></div>';
+    h += '</div>';
+    h += '<div class="eb-next" id="eb-next"><div class="eb-next-t">다음 복습 예정</div>';
+    h += '<div class="eb-next-line" id="eb-upcoming">내일 <b>' + up.d1 + '</b>건 · 3일 뒤 <b>' + up.d3 + '</b>건' + (up.d7 ? ' · 7일 뒤 <b>' + up.d7 + '</b>건' : '') + (up.d14 ? ' · 14일 뒤 <b>' + up.d14 + '</b>건' : '') + (up.d30 ? ' · 30일 뒤 <b>' + up.d30 + '</b>건' : '') + '</div>';
+    if (left) { h += '<div class="mini" style="margin-top:4px">오늘 아직 남은 복습 ' + left + '건은 이어서 할 수 있어요.</div>'; }
+    h += '</div>';
+    h += '<div class="btnrow eb-sum-btn">';
+    if (left) { h += '<button type="button" class="btn primary" id="eb-continue" data-act="eb-start">남은 ' + left + '건 이어서</button>'; }
+    h += '<button type="button" class="btn ghost" id="eb-done" data-act="eb-close">확인</button>';
+    h += '</div></div></div>';
+    return h;
+  }
+
+  /* ---------- 세션 동작 ---------- */
+  function ebStartSession() {
+    var due = ebDueList();
+    if (!due.length) { toast("오늘 복습할 항목이 없습니다. ‘추천 5건 추가’로 바로 체험해 보세요."); return false; }
+    var q = due.slice(0, EB_SESSION_MAX);
+    var qkeys = q.map(function (x) { return x.key; });
+    state.eb = {
+      open: true, phase: "session", queue: qkeys, i: 0, revealed: false,
+      t: { start: Date.now(), acc: 0, pause: 0 }, paused: false, timeUp: false,
+      stats: { know: 0, fuzzy: 0, forgot: 0, grad: 0, reviewed: 0 }, startedAt: Date.now()
+    };
+    try { document.body.classList.add("eb-open"); } catch (e) { }
+    ebRenderSession();
+    ensureTick();
+    return true;
+  }
+  function ebReveal() {
+    var E = ebState();
+    if (!E.open || E.phase !== "session") { return; }
+    E.revealed = true;
+    ebRenderSession();
+  }
+  function ebResult(v) {
+    var E = ebState();
+    if (!E.open || E.phase !== "session") { return; }
+    if (v !== "know" && v !== "fuzzy" && v !== "forgot") { return; }
+    var key = E.queue[E.i];
+    var it = ebGet(key);
+    if (!it) {
+      if (E.i + 1 >= E.queue.length) { ebFinish(); } else { E.i++; E.revealed = false; ebRenderSession(); }
+      return;
+    }
+    var wasGrad = ebIsGraduated(it);
+    var res = ebApplyResult(key, v, {});
+    E.stats[v]++;
+    E.stats.reviewed++;
+    if (res && res.graduated && !wasGrad) { E.stats.grad++; }
+    save();
+    if (state.view === "routine") { renderRoutine(); }
+    if (E.i + 1 >= E.queue.length || E.timeUp) { ebFinish(); return; }
+    E.i++; E.revealed = false;
+    ebRenderSession();
+  }
+  function ebFinish() {
+    var E = ebState();
+    if (!E.open || E.phase === "summary") { return; }
+    if (E.t && E.t.start && !E.t.pause) { pauseT(E.t); }
+    E.phase = "summary";
+    E.finishedAt = Date.now();
+    var S = ebStore();
+    S.sessionCount = (S.sessionCount || 0) + 1;
+    S.lastSession = {
+      at: Date.now(), date: todayISO(), reviewed: E.stats.reviewed, know: E.stats.know,
+      fuzzy: E.stats.fuzzy, forgot: E.stats.forgot, graduated: E.stats.grad,
+      elapsed: (E.t && E.t.start) ? Math.min(elOf(E.t), 3600) : 0
+    };
+    S.history = (S.history || []).concat([S.lastSession]).slice(-50);
+    save();
+    if (state.view === "routine") { renderRoutine(); } else { render(); }
+    ebRenderSession();
+  }
+  function ebPauseToggle() {
+    var E = ebState();
+    if (!E.open || E.phase !== "session" || E.timeUp) { return; }
+    if (E.paused) { resumeT(E.t); E.paused = false; ensureTick(); }
+    else { pauseT(E.t); E.paused = true; }
+    ebRenderSession();
+  }
+  function ebTimeUp() {
+    var E = ebState();
+    if (!E.open || E.phase !== "session" || E.timeUp) { return; }
+    E.timeUp = true;
+    if (E.t && E.t.start && !E.t.pause) { pauseT(E.t); }
+    var ebel = $("eb-timer");
+    if (ebel) { ebel.textContent = "00:00"; ebel.className = "eb-timer over"; }
+    ebRenderSession();
+    toast("⏰ 5분이 지났어요 — 지금까지 한 만큼으로 충분합니다.");
+  }
+  function ebClose() {
+    var E = ebState();
+    if (E.t && E.t.start && !E.t.pause) { pauseT(E.t); }
+    E.open = false; E.phase = "session"; E.queue = []; E.i = 0; E.revealed = false;
+    try { document.body.classList.remove("eb-open"); } catch (e) { }
+    var el = $("eb-session");
+    if (el) { el.classList.add("hidden"); el.innerHTML = ""; }
+    if (state.view === "routine") { renderRoutine(); } else { render(); }
+  }
+  function ebTick() {
+    var ebT = state.eb;
+    if (!ebT || !ebT.open || ebT.phase !== "session" || !ebT.t || !ebT.t.start) { return; }
+    var ebel = $("eb-timer");
+    var ebRem = EB_SESSION_SEC - elOf(ebT.t);
+    if (ebRem < 0) { ebRem = 0; }
+    if (ebel) {
+      ebel.textContent = fmtClock(ebRem);
+      ebel.className = "eb-timer" + (ebRem <= 60 ? " warn" : "") + (ebT.timeUp ? " over" : "");
+    }
+    if (ebRem <= 0 && !ebT.timeUp) { ebTimeUp(); }
   }
 
   /* ---------------- 초기화 ---------------- */
@@ -12572,6 +13528,16 @@ var APP = (function () {
     caseFiltered: ccFiltered, mnCasesAccHtml: mnCasesAccHtml, cardIntentHtml: cardIntentHtml, jeolIntentHtml: jeolIntentHtml,
     mnAudioTabHtml: mnAudioTabHtml, mnMediaUpdate: mnMediaUpdate,
     condensedPanelHtml: condensedPanelHtml, cdTotalChars: cdTotalChars,
+    eb: {
+      presets: EB_PRESETS, preset: ebPreset, setPreset: ebSetPreset,
+      store: ebStore, items: function () { return ebStore().items; },
+      enroll: ebEnroll, dueList: ebDueList, dueCount: ebDueCount, graduatedCount: ebGraduatedCount,
+      stageCounts: ebStageCounts, averageStage: ebAverageStage, upcoming: ebUpcomingCounts,
+      estimate: ebEstMinutes, stats: ebStats, applyResult: ebApplyResult,
+      start: ebStartSession, reveal: ebReveal, result: ebResult, finish: ebFinish, close: ebClose,
+      addRecommended: ebAddRecommended, curveSvg: ebCurveSvg, homeCard: ebHomeCardHtml,
+      session: function () { return ebState(); }
+    },
     _state: state,
     _store: function () { return store; },
     _setStore: function (s) { store = s; }
