@@ -861,6 +861,109 @@ table.heat td{padding:0}
 @media (max-width:360px){ .yeargrid{grid-template-columns:repeat(3,1fr)} .ysubjrow{grid-template-columns:1fr} .pasthead-t{font-size:16.5px} }
 </style>
 
+<style>
+/* ---------- v6: 선지별 O/X/△ 소거 마킹 · 확신도 · 4사분면 메타인지 · 실전 5지선다 모의 ---------- */
+.crow{display:flex;align-items:flex-start;gap:6px;min-width:0}
+.crow .cbtn{flex:1;min-width:0;padding:9px 9px;gap:7px}
+.cmanchor{display:none}
+.cmarks{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,36px);gap:4px;margin-top:1px}
+.cmk{width:36px;height:36px;min-height:36px;border-radius:10px;border:1.5px solid #dfe5f1;background:#fff;font-size:12.5px;font-weight:800;color:#7b86a0;display:grid;place-items:center;padding:0;line-height:1;text-align:center}
+.cmk:active{transform:translateY(1px)}
+.cmk.cmk-o.on{background:#e4f6ee;border-color:#19a578;color:#0b6b4c}
+.cmk.cmk-x.on{background:#fdecea;border-color:#e0564d;color:#a92b25}
+.cmk.cmk-t.on{background:#fdf2dd;border-color:#d99a1a;color:#8d5700}
+.cmk:disabled{opacity:.9;cursor:default}
+/* 선지 행 상태: O 초록 / △ 노랑 / X 흐림 + 취소선 느낌 */
+.crow.row-o .cbtn{border-color:#8fd3b8;background:#f2fbf7;box-shadow:inset 3px 0 0 #19a578}
+.crow.row-t .cbtn{border-color:#efce86;background:#fffaef;box-shadow:inset 3px 0 0 #d99a1a}
+.crow.row-x .cbtn{border-color:#e3e6ee;background:#f6f7fb}
+.crow.row-x .cbtn .ctext{color:#8b94aa;text-decoration:line-through;text-decoration-color:rgba(60,70,99,.42);text-decoration-thickness:1px}
+.crow.row-x .cbtn .cnum{opacity:.7}
+/* 최종 선택·채점 결과 색이 마킹 강조보다 우선하도록 */
+.crow.row-o .cbtn.sel,.crow.row-t .cbtn.sel,.crow.row-x .cbtn.sel{border-color:#2f6bed;background:#f2f7ff;box-shadow:inset 3px 0 0 #2f6bed}
+.crow.row-x .cbtn.sel .ctext{color:#243047;text-decoration:none}
+.crow .cbtn.correct{border-color:#19a578;background:#f0fbf6;box-shadow:none}
+.crow .cbtn.correct .ctext{color:#155c44;text-decoration:none}
+.crow .cbtn.wrong{border-color:#e06a62;background:#fff3f2;box-shadow:none}
+.crow .cbtn.wrong .ctext{color:#8f2a24;text-decoration:none}
+.crow .cbtn.dim{opacity:.55}
+/* 확신도 바 */
+.confwrap{margin-top:12px;padding-top:10px;border-top:1px dashed #e3e8f2}
+.conftop{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.conflab{font-size:11.5px;font-weight:800;color:#3a4866}
+.confstate{font-size:10px;font-weight:800;color:#7b86a0;background:#f2f5fb;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.confstate.on{color:#2b57b0;background:#e9f0ff}
+.confstate.sug{color:#8d5700;background:#fdf2dd}
+.confbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:7px}
+.confbtn{min-height:42px;border-radius:11px;border:1.5px solid #dfe5f1;background:#fff;font-size:13px;font-weight:800;color:#44506e;padding:0 4px;white-space:nowrap}
+.confbtn.on{background:linear-gradient(150deg,#22335c,#2f4a86);border-color:#22335c;color:#fff}
+.confbtn.suggest{border-color:#d99a1a;border-style:dashed;background:#fffaef;color:#8d5700;box-shadow:0 0 0 2px rgba(217,154,26,.12)}
+.confbtn:active{transform:translateY(1px)}
+.confbtn:disabled{cursor:default}
+.confhelp{margin-top:6px}
+/* 피드백 보강 */
+.elimwarn{margin:6px 0 8px;background:#fdecea;border:1px solid #f3cfcc;border-radius:10px;padding:7px 9px;font-size:11.5px;font-weight:700;color:#a92b25;line-height:1.5}
+.fbmeta{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 4px}
+/* 채점 리포트: 4사분면 카드 · 실수 신호 · 필터 */
+.quadgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.qcard{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1.5px solid #dfe5f1;border-radius:13px;padding:10px 11px;text-align:left;cursor:pointer;min-width:0}
+.qcard.on{box-shadow:0 0 0 2px rgba(47,107,237,.4)}
+.qcard .qc-name{font-size:11.5px;font-weight:800;line-height:1.4}
+.qcard .qc-n{font-size:22px;font-weight:800;line-height:1.15}
+.qcard .qc-n small{font-size:10.5px;font-weight:700;margin-left:2px;color:#6b7590}
+.qcard .qc-pct{font-size:10.5px;font-weight:700;color:#6b7590}
+.mbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mchip{display:inline-flex;align-items:center;gap:4px;background:#f2f5fb;border:1px solid #e2e8f4;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;color:#44506e;line-height:1.5}
+.mchip b{font-size:11.5px}
+.mchip.elim.on{background:#fdecea;border-color:#f3cfcc;color:#a92b25}
+.mchip.tri.on{background:#fdf2dd;border-color:#f0d9a8;color:#8d5700}
+.pastfilter.v6{grid-template-columns:repeat(3,1fr)}
+.pastfilter.v6 button{min-height:36px;font-size:11px;padding:0 4px;white-space:nowrap}
+.prr-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}
+.qbadge,.cbadge,.ebadge{display:inline-block;border-radius:999px;font-size:10px;font-weight:800;padding:1px 8px;line-height:1.6;border:1px solid transparent;white-space:nowrap}
+.cbadge{background:#f2f5fb;color:#44506e;border-color:#e2e8f4}
+.cbadge.sure{background:#e9f0ff;color:#2b57b0;border-color:#cfdefb}
+.cbadge.unsure{background:#fdf2dd;color:#8d5700;border-color:#f0d9a8}
+.cbadge.unknown{background:#eceff7;color:#4a5578;border-color:#d6deee}
+.cbadge i{font-style:normal;font-size:9px;font-weight:700;color:#8a94ab;margin-left:3px}
+.ebadge{background:#fdecea;color:#b02b25;border-color:#f3cfcc}
+.mpills{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.mkpill{font-size:10.5px;font-weight:800;border-radius:8px;padding:1px 6px;border:1px solid transparent;line-height:1.6;white-space:nowrap}
+.mkpill.o{background:#e4f6ee;color:#0b6b4c;border-color:#bfe6d4}
+.mkpill.x{background:#fdecea;color:#a92b25;border-color:#f3cfcc}
+.mkpill.t{background:#fdf2dd;color:#8d5700;border-color:#f0d9a8}
+/* 통합 분석: 메타인지 카드 */
+.metacog .mcg-title{font-size:11.5px;font-weight:800;color:#243047;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.mgbar{display:flex;align-items:center;gap:8px;margin-top:5px}
+.mg-name{flex:0 0 76px;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mgbar .bar{flex:1;height:9px;border-radius:99px;background:#eef2f9;overflow:hidden;margin-top:0}
+.mgbar .bar i{display:block;height:100%;border-radius:99px}
+.mg-v{flex:0 0 64px;text-align:right;font-size:11.5px;font-weight:800;white-space:nowrap}
+.mg-v small{font-size:10px;font-weight:700;color:#8a94ab}
+.mc-row{cursor:pointer}
+.mc-row .rtitle{white-space:normal;overflow-wrap:anywhere}
+.mc-row .rsub{white-space:normal;overflow-wrap:anywhere}
+/* 모의고사 O/X ↔ 실전 5지선다 토글 */
+.mockmode{grid-template-columns:1fr 1fr;margin:2px 0 10px}
+.mockmode button{min-height:40px;font-size:11.5px;padding:0 6px;white-space:nowrap}
+.mock5bar{display:flex;align-items:center;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+.mock5bar .mini{flex:1;min-width:120px}
+.mock5break{margin-top:8px}
+.m5b-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.m5b-top b{font-size:12.5px;font-weight:800;color:#243047}
+.m5b-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.m5b-chip{background:#f7f4ff;border:1px solid #e2d6fb;color:#5a37b0;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;line-height:1.5;white-space:nowrap}
+.m5b-chip b{margin-left:2px}
+.m5b-chip.rest{background:#f2f5fb;border-color:#e2e8f4;color:#44506e}
+@media (max-width:360px){
+  .cmarks{grid-template-columns:repeat(3,34px);gap:3px}
+  .cmk{width:34px;height:34px;min-height:34px;font-size:12px}
+  .mg-name{flex-basis:64px}
+  .mg-v{flex-basis:58px}
+  .pastfilter.v6 button{font-size:10px}
+}
+</style>
+
 </head>
 <body>
 
@@ -992,7 +1095,7 @@ var APP = (function () {
   /* ---------- 누적 기록 ---------- */
   function pastStatOf(qid) {
     if (!store.pastExamStats) { store.pastExamStats = {}; }
-    if (!store.pastExamStats[qid]) { store.pastExamStats[qid] = { attempts: 0, correct: 0, lastWrong: 0, lastDate: "" }; }
+    if (!store.pastExamStats[qid]) { store.pastExamStats[qid] = blankPastStat(); }
     return store.pastExamStats[qid];
   }
   function pastStatGet(qid) { return (store.pastExamStats && store.pastExamStats[qid]) || null; }
@@ -1056,7 +1159,9 @@ var APP = (function () {
       subj: opt.subj || "all",
       items: list, limit: opt.limit || 0, i: 0,
       instant: !!opt.instant,
+      modeKind: opt.kind || "past",
       answers: {}, graded: {},
+      marks: {}, confs: {}, confExplicit: {},
       done: false, timeUp: false,
       t: { start: Date.now(), acc: 0, pause: 0 },
       startISO: new Date().toISOString(),
@@ -1137,8 +1242,10 @@ var APP = (function () {
     if (ps.instant) {
       if (ps.graded[q.id]) { return; }
       var ok = pastCorrect(q, choice);
-      ps.graded[q.id] = { choice: choice, ok: ok, unanswered: false };
+      var metaI = pastAttemptMeta(ps, q, choice, ok, false);
+      ps.graded[q.id] = { choice: choice, ok: ok, unanswered: false, conf: metaI.conf, confAuto: metaI.confAuto, quad: metaI.quad, marks: metaI.marks, tri: metaI.tri, elim: metaI.elim };
       recordPastStat(q, ok);
+      recordPastMeta(q, metaI);
       save();
       renderPast();
       try {
@@ -1193,21 +1300,30 @@ var APP = (function () {
     if (ps.limit > 0 && elapsed > ps.limit) { elapsed = ps.limit; }
     var subjects = { min: { t: 0, c: 0, score: 0, fail: false }, adm: { t: 0, c: 0, score: 0, fail: false }, pub: { t: 0, c: 0, score: 0, fail: false } };
     var correct = 0, answered = 0, unanswered = 0, details = [];
+    var quadCounts = { sure_ok: 0, lucky_ok: 0, miscon_err: 0, unknown_err: 0 };
+    var elimTotal = 0, triTotal = 0;
     ps.items.forEach(function (q) {
       var sb = pastSubj(q);
       var g = ps.graded[q.id];
       var choice = g ? g.choice : (ps.answers[q.id] || 0);
-      var ok, did;
-      if (g) { ok = !!g.ok; did = !g.unanswered; }
-      else { ok = choice ? pastCorrect(q, choice) : false; did = !!choice; }
-      if (!g) {
+      var ok, did, meta;
+      if (g) {
+        ok = !!g.ok; did = !g.unanswered;
+        meta = { conf: g.conf, confAuto: !!g.confAuto, quad: g.quad, marks: g.marks || {}, tri: g.tri || 0, elim: !!g.elim };
+      } else {
+        ok = choice ? pastCorrect(q, choice) : false; did = !!choice;
+        meta = pastAttemptMeta(ps, q, choice, ok, !did);
         if (did) { recordPastStat(q, ok); }
-        ps.graded[q.id] = { choice: choice, ok: ok, unanswered: !did };
+        recordPastMeta(q, meta);
+        ps.graded[q.id] = { choice: choice, ok: ok, unanswered: !did, conf: meta.conf, confAuto: meta.confAuto, quad: meta.quad, marks: meta.marks, tri: meta.tri, elim: meta.elim };
       }
       if (did) { answered++; } else { unanswered++; }
       if (ok) { correct++; }
       if (subjects[sb.k]) { subjects[sb.k].t++; if (ok) { subjects[sb.k].c++; } }
-      details.push({ id: q.id, choice: choice, ok: ok, unanswered: !did });
+      if (quadCounts[meta.quad] !== undefined) { quadCounts[meta.quad]++; }
+      if (meta.elim) { elimTotal++; }
+      triTotal += (meta.tri || 0);
+      details.push({ id: q.id, choice: choice, ok: ok, unanswered: !did, conf: meta.conf, confAuto: !!meta.confAuto, quad: meta.quad, marks: meta.marks, tri: meta.tri || 0, elim: !!meta.elim });
     });
     var total = ps.items.length;
     var score = total ? Math.round(correct / total * 1000) / 10 : 0;
@@ -1228,6 +1344,7 @@ var APP = (function () {
       total: total, correct: correct, answered: answered, unanswered: unanswered,
       score: score, subjects: subjects, failSubj: failSubj, pass: pass,
       elapsed: elapsed, avgSec: avgSec, timeUp: ps.timeUp,
+      modeKind: ps.modeKind || "past", quadCounts: quadCounts, elimCorrectCount: elimTotal, triTotal: triTotal,
       wrong: details.filter(function (d) { return !d.ok; }).map(function (d) { return d.id; }),
       details: details
     };
@@ -1237,7 +1354,8 @@ var APP = (function () {
       id: r.id, at: r.at, date: r.date, mode: r.mode, modeName: r.modeName, label: r.label,
       year: r.year, round: r.round, subj: r.subj, limit: r.limit, total: r.total, correct: r.correct,
       answered: r.answered, unanswered: r.unanswered, score: r.score, subjects: r.subjects,
-      elapsed: r.elapsed, avgSec: r.avgSec, timeUp: r.timeUp
+      elapsed: r.elapsed, avgSec: r.avgSec, timeUp: r.timeUp,
+      modeKind: r.modeKind, quadCounts: r.quadCounts, elimCorrectCount: r.elimCorrectCount, triTotal: r.triTotal
     });
     if (store.pastExamHistory.length > 50) { store.pastExamHistory = store.pastExamHistory.slice(-50); }
     save();
@@ -1251,7 +1369,8 @@ var APP = (function () {
   function pastRestart() {
     var ps = state.pastSess;
     if (!ps) { return; }
-    ps.i = 0; ps.answers = {}; ps.graded = {}; ps.done = false; ps.timeUp = false; ps.result = null;
+    ps.i = 0; ps.answers = {}; ps.graded = {}; ps.marks = {}; ps.confs = {}; ps.confExplicit = {};
+    ps.done = false; ps.timeUp = false; ps.result = null;
     ps.t = { start: Date.now(), acc: 0, pause: 0 };
     ps.date = todayISO(); ps.startISO = new Date().toISOString();
     state.past.resFilter = "all"; state.past.open = {}; state.past.showAll = false;
@@ -1374,6 +1493,13 @@ var APP = (function () {
     h += '<div class="fbhead ' + (ok ? "ok" : "no") + '"><span class="dot">' + (ok ? "✓" : "✕") + '</span>' + (ok ? "정답입니다" : "오답입니다");
     h += '<span class="anssmall">정답 ' + pastAnsList(q).map(function (n) { return PAST_CHOICE_MARK[n - 1]; }).join("·") + ' · 내 답 ' + PAST_CHOICE_MARK[g.choice - 1] + '</span></div>';
     h += '<div class="fbbody">';
+    if (g.elim) { h += '<div class="elimwarn">⚠ 정답 선지에 X 표시 — ‘정답 선지 X 소거 실수’로 기록됩니다.</div>'; }
+    if (g.conf) {
+      var qdg = g.quad ? QUAD_BY_K[g.quad] : null;
+      h += '<div class="fbmeta"><span class="cbadge ' + g.conf + '">' + (CONF_BY_K[g.conf] ? CONF_BY_K[g.conf].name : g.conf) + (g.confAuto ? '<i>자동</i>' : '') + '</span>';
+      if (qdg) { h += '<span class="qbadge ' + qdg.k + '" style="color:' + qdg.color + ';background:' + qdg.bg + ';border-color:' + qdg.border + '">' + qdg.name + '</span>'; }
+      h += '</div>';
+    }
     if (isMulti) {
       h += '<div class="mubadge big">' + pastMultiBadge(q) + '</div>';
       h += '<p class="munote">' + esc(pastMultiNote(q)) + '</p>';
@@ -1425,19 +1551,9 @@ var APP = (function () {
     if (ps.instant && g && isMulti) { h += '<span class="mubadge">' + pastMultiBadge(q) + '</span>'; }
     h += '</div>';
     h += '<p class="statement past-qtext">' + esc(q.q) + '</p>';
-    h += '<div class="choices">';
-    for (var ci = 1; ci <= 5; ci++) {
-      var cls = "cbtn";
-      if (g) {
-        var isAns = pastAnsList(q).indexOf(ci) >= 0;
-        if (isAns) { cls += " correct"; }
-        if (g.choice === ci && !g.ok) { cls += " wrong"; }
-        if (!isAns && g.choice !== ci) { cls += " dim"; }
-      } else if (picked === ci) { cls += " sel"; }
-      h += '<button class="' + cls + '" type="button" data-act="past-pick" data-c="' + ci + '"' + (g ? " disabled" : "") + '>';
-      h += '<span class="cnum">' + PAST_CHOICE_MARK[ci - 1] + '</span><span class="ctext">' + esc(q.choices[ci - 1] || "") + '</span></button>';
-    }
-    h += '</div></div>';
+    h += '<div class="choices">' + pastChoiceRowsHtml(ps, q, g, picked) + '</div>';
+    h += pastConfBarHtml(ps, q, g);
+    h += '</div>';
 
     if (ps.instant && g) {
       h += '<div id="past-fb">' + pastFeedbackHtml(q, g) + '</div>';
@@ -1477,6 +1593,7 @@ var APP = (function () {
     h += '<span class="pill">' + esc(sb.name) + '</span><span class="mini">' + esc(pastYearLabel(q.year)) + ' · ' + q.num + '번</span>';
     if (isMulti) { h += '<span class="mubadge">' + pastMultiBadge(q) + '</span>'; }
     h += '<span class="prr-res ' + (d.ok ? "ok" : "no") + '">' + (d.unanswered ? "미응답" : (d.ok ? "정답" : "오답")) + '</span></div>';
+    h += pastRowMetaHtml(d);
     h += '<div class="prr-q">' + esc(open ? q.q : truncateText(q.q, 140)) + '</div>';
     h += '<div class="prr-ans"><span>내 답 ' + (d.choice ? PAST_CHOICE_MARK[d.choice - 1] : "–") + '</span><span>정답 ' + esc(pastAnswerText(q)) + '</span><span class="mini">' + (open ? "접기 ▴" : "해설·선지 보기 ▾") + '</span></div>';
     if (open) {
@@ -1510,11 +1627,15 @@ var APP = (function () {
     h += '<div class="big" style="margin-top:8px;color:' + barColor(r.score, r.total) + '">' + fmtPts(r.score) + '<small class="mdsm"> / 100점</small></div>';
     h += '<div class="cap">정답 ' + r.correct + ' · 오답 ' + (r.total - r.correct) + (r.unanswered ? ' · 미응답 ' + r.unanswered : '') + ' · 소요 ' + fmtClock(r.elapsed) + '</div>';
     h += '<div class="mini" style="margin-top:6px">합격선 총점 60점 · 과목별 40점 미만 과락</div>';
+    var weakN = pastWeakCountOf(r);
     h += '<div class="list">';
+    if (weakN) { h += '<button class="btn green block" type="button" data-act="past-retry-weak">착각·긴가민가·모름 다시 풀기 (' + weakN + '문항)</button>'; }
     if (r.wrong.length) { h += '<button class="btn primary block" type="button" data-act="past-retry-wrong">틀린 ' + r.wrong.length + '문항 다시 풀기</button>'; }
     h += '<button class="btn ghost block" type="button" data-act="past-again">같은 세트 다시 풀기</button>';
     h += '<button class="btn ghost block" type="button" data-act="past-home">기출 홈으로</button>';
     h += '</div></div>';
+
+    h += pastMetaSectionHtml(r);
 
     h += '<div class="sec"><h2>과목별 점수</h2><span class="mini">40점 미만 과락 경고</span></div>';
     h += '<div class="mocksubs pastsubs">';
@@ -1543,14 +1664,15 @@ var APP = (function () {
 
     var filt = state.past.resFilter || "all";
     h += '<div class="sec"><h2>문항별 결과</h2><span class="mini">전체 ' + r.total + ' · 정답 ' + r.correct + ' · 오답 ' + (r.total - r.correct) + '</span></div>';
-    h += '<div class="segmented pastfilter">';
-    [["all", "전체"], ["wrong", "오답만"], ["correct", "정답만"]].forEach(function (c) {
+    h += '<div class="segmented pastfilter v6">';
+    PAST_RES_FILTERS.forEach(function (c) {
       h += '<button type="button" class="' + (filt === c[0] ? "on" : "") + '" data-act="past-rfilter" data-f="' + c[0] + '">' + c[1] + '</button>';
     });
     h += '</div>';
     var rows = r.details.filter(function (d) {
       if (filt === "wrong") { return !d.ok; }
       if (filt === "correct") { return d.ok; }
+      if (filt === "sure_ok" || filt === "lucky_ok" || filt === "miscon_err" || filt === "unknown_err") { return d.quad === filt; }
       return true;
     });
     if (!rows.length) {
@@ -1607,6 +1729,7 @@ var APP = (function () {
     }
     h += '<div class="btnrow" style="margin-top:10px"><button class="btn primary block" type="button" data-act="past-go">기출 5지선다 시작 →</button></div>';
     h += '</div>';
+    h += pastMetacogCardHtml();
     return h;
   }
 
@@ -1692,6 +1815,501 @@ var APP = (function () {
     return h;
   }
 
+  /* ================= v6: 선지별 O/X/△ 소거 마킹 · 3단계 확신도 · 4사분면 메타인지 분석 · 실전 5지선다 모의고사 ================= */
+  var QUAD_DEFS = [
+    { k: "sure_ok", name: "확실히 앎", color: "#0f8a63", bg: "#e8f7f0", border: "#bfe6d4" },
+    { k: "lucky_ok", name: "운 좋게 맞힘", color: "#8d5700", bg: "#fdf5e2", border: "#f0d9a8" },
+    { k: "miscon_err", name: "착각·오개념", color: "#b02b25", bg: "#fdecea", border: "#f3cfcc" },
+    { k: "unknown_err", name: "완전 모름", color: "#4a5578", bg: "#eef1f8", border: "#d6deee" }
+  ];
+  var QUAD_BY_K = {};
+  QUAD_DEFS.forEach(function (d) { QUAD_BY_K[d.k] = d; });
+  var CONF_DEFS = [
+    { k: "sure", name: "확신" },
+    { k: "unsure", name: "긴가민가" },
+    { k: "unknown", name: "모름" }
+  ];
+  var CONF_BY_K = {};
+  CONF_DEFS.forEach(function (d) { CONF_BY_K[d.k] = d; });
+  var PAST_MARK_VALS = ["O", "X", "T"];
+  var PAST_MARK_LABEL = { O: "O", X: "X", T: "△" };
+  var PAST_RES_FILTERS = [
+    ["all", "전체"], ["wrong", "오답만"], ["correct", "정답만"],
+    ["lucky_ok", "운 좋게 맞힘"], ["miscon_err", "착각·오개념"], ["unknown_err", "완전 모름"]
+  ];
+
+  function pastMarkLabel(v) { return PAST_MARK_LABEL[v] || ""; }
+  function pastSanitizeMarks(m) {
+    var out = {};
+    if (!m || typeof m !== "object") { return out; }
+    for (var c = 1; c <= 5; c++) {
+      var v = m[String(c)];
+      if (v === "O" || v === "X" || v === "T") { out[String(c)] = v; }
+    }
+    return out;
+  }
+  function pastMarkCount(marks) {
+    var n = 0;
+    for (var k in marks) { if (marks.hasOwnProperty(k)) { n++; } }
+    return n;
+  }
+  function pastTriCount(marks) {
+    var n = 0;
+    for (var k in marks) { if (marks.hasOwnProperty(k) && marks[k] === "T") { n++; } }
+    return n;
+  }
+  function pastHasTriangle(marks) { return pastTriCount(marks) > 0; }
+  /* 정답 선지 X 소거 실수: 단일정답은 정답 선지에 X, 복수정답은 인정 정답 전부에 X */
+  function pastElimCorrect(q, marks) {
+    var ans = pastAnsList(q);
+    if (!ans.length) { return false; }
+    for (var i = 0; i < ans.length; i++) {
+      if (!marks || marks[String(ans[i])] !== "X") { return false; }
+    }
+    return true;
+  }
+  /* 4사분면: 확실히 앎 / 운 좋게 맞힘 / 착각·오개념 / 완전 모름 */
+  function pastQuadOf(ok, unanswered, conf, hasTri) {
+    if (unanswered) { return "unknown_err"; }
+    if (ok) { return (conf === "sure" && !hasTri) ? "sure_ok" : "lucky_ok"; }
+    return conf === "sure" ? "miscon_err" : "unknown_err";
+  }
+  function pastResolveConf(ps, q, answered) {
+    var explicit = !!(ps && ps.confExplicit && ps.confExplicit[q.id]);
+    var conf = (ps && ps.confs) ? ps.confs[q.id] : "";
+    var marks = pastSanitizeMarks(ps && ps.marks ? ps.marks[q.id] : null);
+    if (explicit && (conf === "sure" || conf === "unsure" || conf === "unknown")) {
+      return { conf: conf, confAuto: false, marks: marks };
+    }
+    var tri = pastTriCount(marks);
+    var c;
+    if (tri > 0) { c = "unsure"; }
+    else { c = answered ? "sure" : "unknown"; }
+    return { conf: c, confAuto: true, marks: marks };
+  }
+  function pastAttemptMeta(ps, q, choice, ok, unanswered) {
+    var r = pastResolveConf(ps, q, !unanswered);
+    var tri = pastTriCount(r.marks);
+    var elim = pastElimCorrect(q, r.marks);
+    var quad = pastQuadOf(!!ok, !!unanswered, r.conf, tri > 0);
+    return { conf: r.conf, confAuto: r.confAuto, marks: r.marks, tri: tri, elim: elim, quad: quad };
+  }
+
+  /* ---------- v6 저장소: pastExamStats 확장 ---------- */
+  function blankPastStat() {
+    return {
+      attempts: 0, correct: 0, lastWrong: 0, lastDate: "",
+      lastConf: "", lastConfAuto: 0, lastQuad: "", lastMarks: {},
+      triCount: 0, hesitateCount: 0, elimCorrectCount: 0,
+      quadCounts: { sure_ok: 0, lucky_ok: 0, miscon_err: 0, unknown_err: 0 }
+    };
+  }
+  function normPastStat(pvs) {
+    var s = blankPastStat();
+    if (!pvs || typeof pvs !== "object") { return s; }
+    s.attempts = Math.max(0, parseInt(pvs.attempts, 10) || 0);
+    s.correct = Math.min(s.attempts, Math.max(0, parseInt(pvs.correct, 10) || 0));
+    s.lastWrong = pvs.lastWrong ? 1 : 0;
+    s.lastDate = typeof pvs.lastDate === "string" ? pvs.lastDate : "";
+    s.lastConf = (pvs.lastConf === "sure" || pvs.lastConf === "unsure" || pvs.lastConf === "unknown") ? pvs.lastConf : "";
+    s.lastConfAuto = pvs.lastConfAuto ? 1 : 0;
+    s.lastQuad = QUAD_BY_K[pvs.lastQuad] ? pvs.lastQuad : "";
+    s.lastMarks = pastSanitizeMarks(pvs.lastMarks);
+    s.triCount = Math.max(0, parseInt(pvs.triCount, 10) || 0);
+    s.hesitateCount = Math.max(0, parseInt(pvs.hesitateCount, 10) || 0);
+    s.elimCorrectCount = Math.max(0, parseInt(pvs.elimCorrectCount, 10) || 0);
+    var qc = (pvs.quadCounts && typeof pvs.quadCounts === "object") ? pvs.quadCounts : {};
+    QUAD_DEFS.forEach(function (d) { s.quadCounts[d.k] = Math.max(0, parseInt(qc[d.k], 10) || 0); });
+    return s;
+  }
+  function mergePastStat(cur, inc) {
+    var a = normPastStat(cur), b = normPastStat(inc);
+    var out = a;
+    out.attempts = a.attempts + b.attempts;
+    out.correct = Math.min(out.attempts, a.correct + b.correct);
+    if (String(b.lastDate || "") >= String(a.lastDate || "")) {
+      out.lastWrong = b.lastWrong;
+      if (b.lastDate) { out.lastDate = b.lastDate; }
+      if (b.lastConf) { out.lastConf = b.lastConf; out.lastConfAuto = b.lastConfAuto; }
+      if (b.lastQuad) { out.lastQuad = b.lastQuad; }
+      if (pastMarkCount(b.lastMarks)) { out.lastMarks = b.lastMarks; }
+      out.triCount = b.triCount;
+    }
+    out.hesitateCount = a.hesitateCount + b.hesitateCount;
+    out.elimCorrectCount = a.elimCorrectCount + b.elimCorrectCount;
+    QUAD_DEFS.forEach(function (d) { out.quadCounts[d.k] = a.quadCounts[d.k] + b.quadCounts[d.k]; });
+    return out;
+  }
+  function recordPastMeta(q, meta) {
+    var st = pastStatOf(q.id);
+    st.lastConf = meta.conf; st.lastConfAuto = meta.confAuto ? 1 : 0;
+    st.lastQuad = meta.quad; st.lastMarks = pastSanitizeMarks(meta.marks);
+    st.triCount = meta.tri || 0;
+    st.hesitateCount = (st.hesitateCount || 0) + (meta.tri || 0);
+    st.elimCorrectCount = (st.elimCorrectCount || 0) + (meta.elim ? 1 : 0);
+    if (!st.quadCounts || typeof st.quadCounts !== "object") {
+      st.quadCounts = { sure_ok: 0, lucky_ok: 0, miscon_err: 0, unknown_err: 0 };
+    }
+    if (st.quadCounts[meta.quad] === undefined) { st.quadCounts[meta.quad] = 0; }
+    st.quadCounts[meta.quad]++;
+  }
+
+  /* ---------- v6 풀이 동작: 선지 마킹 · 확신도 ---------- */
+  function pastMark(choice, mark) {
+    var ps = state.pastSess;
+    if (!ps || ps.done) { return; }
+    var q = ps.items[ps.i];
+    if (!q) { return; }
+    if (ps.graded && ps.graded[q.id]) { return; }
+    if (PAST_MARK_VALS.indexOf(mark) < 0) { return; }
+    if (!ps.marks) { ps.marks = {}; }
+    var m = pastSanitizeMarks(ps.marks[q.id]);
+    var key = String(choice);
+    if (m[key] === mark) { delete m[key]; } else { m[key] = mark; }
+    if (pastMarkCount(m)) { ps.marks[q.id] = m; } else { delete ps.marks[q.id]; }
+    var sy = 0; try { sy = window.scrollY || 0; } catch (e1) { }
+    renderPast();
+    try { window.scrollTo(0, sy); } catch (e2) { }
+  }
+  function pastConf(v) {
+    var ps = state.pastSess;
+    if (!ps || ps.done) { return; }
+    var q = ps.items[ps.i];
+    if (!q) { return; }
+    if (ps.graded && ps.graded[q.id]) { return; }
+    if (v !== "sure" && v !== "unsure" && v !== "unknown") { return; }
+    if (!ps.confs) { ps.confs = {}; }
+    if (!ps.confExplicit) { ps.confExplicit = {}; }
+    if (ps.confExplicit[q.id] && ps.confs[q.id] === v) {
+      delete ps.confs[q.id]; ps.confExplicit[q.id] = false;
+    } else {
+      ps.confs[q.id] = v; ps.confExplicit[q.id] = true;
+    }
+    var sy = 0; try { sy = window.scrollY || 0; } catch (e1) { }
+    renderPast();
+    try { window.scrollTo(0, sy); } catch (e2) { }
+  }
+
+  /* ---------- v6 풀이 렌더: 선지별 O/X/△ + 확신도 바 ---------- */
+  function pastChoiceRowsHtml(ps, q, g, picked) {
+    var marks = g ? (g.marks || {}) : pastSanitizeMarks(ps.marks ? ps.marks[q.id] : null);
+    var h = "";
+    for (var ci = 1; ci <= 5; ci++) {
+      var mk = marks[String(ci)] || "";
+      var cls = "cbtn";
+      if (g) {
+        var isAns = pastAnsList(q).indexOf(ci) >= 0;
+        if (isAns) { cls += " correct"; }
+        if (g.choice === ci && !g.ok) { cls += " wrong"; }
+        if (!isAns && g.choice !== ci) { cls += " dim"; }
+      } else if (picked === ci) { cls += " sel"; }
+      var rowCls = "crow";
+      if (mk === "O") { rowCls += " row-o"; cls += " mk-o"; }
+      else if (mk === "X") { rowCls += " row-x"; cls += " mk-x"; }
+      else if (mk === "T") { rowCls += " row-t"; cls += " mk-t"; }
+      h += '<div class="' + rowCls + '" data-c="' + ci + '">';
+      h += '<button class="' + cls + '" type="button" data-act="past-pick" data-c="' + ci + '"' + (g ? " disabled" : "") + '>';
+      h += '<span class="cnum">' + PAST_CHOICE_MARK[ci - 1] + '</span><span class="ctext">' + esc(q.choices[ci - 1] || "") + '</span></button>';
+      h += '<div class="cmarks" role="group" aria-label="' + PAST_CHOICE_MARK[ci - 1] + ' 선지 소거 표시">';
+      for (var mi = 0; mi < PAST_MARK_VALS.length; mi++) {
+        var mv = PAST_MARK_VALS[mi];
+        var on = (mk === mv);
+        var lc = mv === "O" ? "o" : (mv === "X" ? "x" : "t");
+        h += '<button type="button" class="cmk cmk-' + lc + (on ? " on" : "") + '" data-act="past-mark" data-c="' + ci + '" data-m="' + mv + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + PAST_CHOICE_MARK[ci - 1] + ' 선지 ' + (mv === "T" ? "삼각형(긴가민가)" : mv) + '"' + (g ? " disabled" : "") + '>' + PAST_MARK_LABEL[mv] + '</button>';
+      }
+      h += '</div></div>';
+    }
+    return h;
+  }
+  function pastConfBarHtml(ps, q, g) {
+    var explicit = !!(ps.confExplicit && ps.confExplicit[q.id]);
+    var cur = (ps.confs && ps.confs[q.id]) || "";
+    var marks = g ? (g.marks || {}) : pastSanitizeMarks(ps.marks ? ps.marks[q.id] : null);
+    var hasTri = pastTriCount(marks) > 0;
+    if (g) { cur = g.conf || ""; explicit = !g.confAuto; }
+    var h = '<div class="confwrap">';
+    h += '<div class="conftop"><span class="conflab">이 문제, 얼마나 확실한가요?</span>';
+    if (g) { h += '<span class="confstate">' + (g.confAuto ? "자동 기록" : "직접 선택") + '</span>'; }
+    else if (explicit) { h += '<span class="confstate on">직접 선택</span>'; }
+    else if (hasTri) { h += '<span class="confstate sug">△ 표시 → 긴가민가 제안</span>'; }
+    else { h += '<span class="confstate">선택 안 하면 자동 기록</span>'; }
+    h += '</div>';
+    h += '<div class="confbar" role="group" aria-label="문항 확신도">';
+    for (var i = 0; i < CONF_DEFS.length; i++) {
+      var c = CONF_DEFS[i];
+      var cls = "confbtn";
+      var on = (cur === c.k && (explicit || !!g));
+      if (on) { cls += " on"; }
+      else if (!g && hasTri && c.k === "unsure") { cls += " suggest"; }
+      h += '<button type="button" class="' + cls + '" data-act="past-conf" data-v="' + c.k + '" aria-pressed="' + (on ? "true" : "false") + '"' + (g ? " disabled" : "") + '>' + c.name + '</button>';
+    }
+    h += '</div>';
+    if (!g) {
+      h += '<div class="confhelp mini">' + (explicit
+        ? "같은 버튼을 다시 누르면 자동 추정으로 돌아갑니다."
+        : (hasTri ? "제출 시 △가 있으면 ‘긴가민가’로 자동 기록합니다." : "비워 두면 제출 시 자동 기록됩니다 (답함=확신 · 미응답=모름).")) + '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  /* ---------- v6 채점 리포트 ---------- */
+  function pastWeakCountOf(r) {
+    var n = 0;
+    (r.details || []).forEach(function (d) {
+      if (d.quad === "miscon_err" || d.quad === "lucky_ok" || d.quad === "unknown_err") { n++; }
+    });
+    return n;
+  }
+  function pastRetryWeak() {
+    var ps = state.pastSess;
+    if (!ps || !ps.result) { return; }
+    var qs = [];
+    (ps.result.details || []).forEach(function (d) {
+      if (d.quad === "miscon_err" || d.quad === "lucky_ok" || d.quad === "unknown_err") {
+        var q = pastById(d.id); if (q) { qs.push(q); }
+      }
+    });
+    if (!qs.length) { toast("다시 풀 문항이 없습니다."); return; }
+    var lim = qs.length <= 25 ? 20 * 60 : Math.round(qs.length * 48);
+    startPast(qs, { mode: "weakmeta", modeName: "착각·긴가민가·모름 다시 풀기", label: "메타인지 취약 " + qs.length + "문항",
+      year: ps.year, subj: ps.subj, limit: lim, shuffle: false, instant: !!ps.instant });
+  }
+  function pastMetaSectionHtml(r) {
+    var qc = r.quadCounts || { sure_ok: 0, lucky_ok: 0, miscon_err: 0, unknown_err: 0 };
+    var total = r.total || 0;
+    var filt = state.past.resFilter || "all";
+    var h = '<div class="sec"><h2>메타인지 분석</h2><span class="mini">4사분면 · 누르면 아래 목록 필터</span></div>';
+    h += '<div class="quadgrid">';
+    QUAD_DEFS.forEach(function (d) {
+      var n = qc[d.k] || 0;
+      var pct = total ? Math.round(n / total * 100) : 0;
+      h += '<button type="button" class="qcard ' + d.k + (filt === d.k ? " on" : "") + '" data-act="past-qfilter" data-q="' + d.k + '" style="border-color:' + d.border + ';background:' + d.bg + '">';
+      h += '<span class="qc-name" style="color:' + d.color + '">' + d.name + '</span>';
+      h += '<span class="qc-n" style="color:' + d.color + '">' + n + '<small>문항</small></span>';
+      h += '<span class="qc-pct">' + pct + '%</span></button>';
+    });
+    h += '</div>';
+    h += '<div class="mbar">';
+    h += '<span class="mchip elim' + ((r.elimCorrectCount || 0) > 0 ? " on" : "") + '">정답 선지 X 소거 실수 <b>' + (r.elimCorrectCount || 0) + '회</b></span>';
+    h += '<span class="mchip tri' + ((r.triTotal || 0) > 0 ? " on" : "") + '">△ 머뭇거린 선지 <b>' + (r.triTotal || 0) + '개</b></span>';
+    h += '</div>';
+    return h;
+  }
+  function pastRowMetaHtml(d) {
+    var h = '<div class="prr-meta">';
+    var qd = QUAD_BY_K[d.quad];
+    if (qd) { h += '<span class="qbadge ' + qd.k + '" style="color:' + qd.color + ';background:' + qd.bg + ';border-color:' + qd.border + '">' + qd.name + '</span>'; }
+    if (d.conf && CONF_BY_K[d.conf]) {
+      h += '<span class="cbadge ' + d.conf + '">' + CONF_BY_K[d.conf].name + (d.confAuto ? '<i>자동</i>' : '') + '</span>';
+    }
+    if (d.elim) { h += '<span class="ebadge">정답 선지 X 소거</span>'; }
+    h += '</div>';
+    var marks = d.marks || {};
+    var pills = "";
+    for (var c = 1; c <= 5; c++) {
+      var mv = marks[String(c)];
+      if (!mv) { continue; }
+      pills += '<span class="mkpill ' + (mv === "O" ? "o" : (mv === "X" ? "x" : "t")) + '">' + PAST_CHOICE_MARK[c - 1] + PAST_MARK_LABEL[mv] + '</span>';
+    }
+    if (pills) { h += '<div class="mpills">' + pills + '</div>'; }
+    return h;
+  }
+
+  /* ---------- v6 통합 분석: 메타인지 누적 ---------- */
+  function pastMetaSummary() {
+    var quad = { sure_ok: 0, lucky_ok: 0, miscon_err: 0, unknown_err: 0 };
+    var elim = 0, hesitate = 0, graded = 0;
+    var subj = { min: { mis: 0, lucky: 0, total: 0 }, adm: { mis: 0, lucky: 0, total: 0 }, pub: { mis: 0, lucky: 0, total: 0 } };
+    var recent = [];
+    PAST.forEach(function (q) {
+      var st = pastStatGet(q.id);
+      if (!st) { return; }
+      var qc = st.quadCounts || {};
+      QUAD_DEFS.forEach(function (d) { var n = qc[d.k] || 0; quad[d.k] += n; graded += n; });
+      elim += st.elimCorrectCount || 0;
+      hesitate += st.hesitateCount || 0;
+      var sb = pastSubj(q).k;
+      if (subj[sb]) {
+        subj[sb].mis += qc.miscon_err || 0;
+        subj[sb].lucky += qc.lucky_ok || 0;
+        subj[sb].total += (qc.miscon_err || 0) + (qc.lucky_ok || 0);
+      }
+      if (st.lastQuad === "miscon_err" || st.lastQuad === "lucky_ok" || (st.triCount || 0) >= 2) {
+        recent.push({ q: q, st: st, quad: st.lastQuad || "", tri: st.triCount || 0,
+          elim: (st.lastMarks && pastElimCorrect(q, st.lastMarks)) ? true : false, date: st.lastDate || "" });
+      }
+    });
+    recent.sort(function (a, b) {
+      var pa = a.quad === "miscon_err" ? 2 : (a.quad === "lucky_ok" ? 1 : 0);
+      var pb = b.quad === "miscon_err" ? 2 : (b.quad === "lucky_ok" ? 1 : 0);
+      if (pa !== pb) { return pb - pa; }
+      if (a.tri !== b.tri) { return b.tri - a.tri; }
+      return String(b.date) < String(a.date) ? -1 : (String(b.date) > String(a.date) ? 1 : 0);
+    });
+    var subjList = ["min", "adm", "pub"].map(function (k) {
+      return { k: k, name: PAST_SUBJ_BY_KEY[k].name, mis: subj[k].mis, lucky: subj[k].lucky, total: subj[k].total };
+    }).filter(function (x) { return x.total > 0; }).sort(function (a, b) { return b.total - a.total; });
+    return { quad: quad, graded: graded, elim: elim, hesitate: hesitate, subj: subjList, recent: recent };
+  }
+  function pastMetacogCardHtml() {
+    var m = pastMetaSummary();
+    var g = m.graded;
+    var h = '<div class="sec"><h2>메타인지 분석 (5지선다)</h2><span class="mini">확신도 × 정오 · 누적</span></div>';
+    h += '<div class="card metacog" id="metacog-card">';
+    if (!g) {
+      h += '<p class="emptynote">아직 메타인지 기록이 없습니다.<br>5지선다를 풀면서 선지별 O/X/△와 확신도를 표시하면 4사분면 분포·소거 실수·머뭇거림이 여기에 쌓입니다.</p>';
+    } else {
+      h += '<div class="mcg-title"><span>4사분면 분포</span><span class="mini">누적 ' + g + '응답</span></div>';
+      QUAD_DEFS.forEach(function (d) {
+        var n = m.quad[d.k] || 0;
+        var pct = g ? Math.round(n / g * 100) : 0;
+        h += '<div class="mgbar ' + d.k + '"><span class="mg-name" style="color:' + d.color + '">' + d.name + '</span><div class="bar"><i style="width:' + pct + '%;background:' + d.color + '"></i></div><span class="mg-v" style="color:' + d.color + '">' + n + '<small> · ' + pct + '%</small></span></div>';
+      });
+      h += '<div class="mbar">';
+      h += '<span class="mchip elim' + (m.elim > 0 ? " on" : "") + '">정답 선지 X 소거 실수 <b>' + m.elim + '회</b></span>';
+      h += '<span class="mchip tri' + (m.hesitate > 0 ? " on" : "") + '">△ 머뭇거림 <b>' + m.hesitate + '개</b></span>';
+      h += '</div>';
+      if (m.subj.length) {
+        h += '<div class="heat-sub" style="margin-top:10px">머뭇거림·착각 많은 과목 <span class="mini">(착각·오개념 + 운 좋게 맞힘)</span></div>';
+        for (var si = 0; si < m.subj.length && si < 3; si++) {
+          var ss = m.subj[si];
+          var maxV = m.subj[0].total || 1;
+          h += '<div class="mgbar"><span class="mg-name">' + esc(PAST_SUBJ_BY_KEY[ss.k].short) + '</span><div class="bar"><i style="width:' + Math.max(4, Math.round(ss.total / maxV * 100)) + '%;background:#c58a11"></i></div><span class="mg-v" style="color:#8d5700">' + ss.total + '<small>회</small></span></div>';
+        }
+      }
+      if (m.recent.length) {
+        h += '<div class="heat-sub" style="margin-top:10px">최근 착각·운 좋게 맞힘·△ 다수 <span class="mini">누르면 바로 다시 풀기</span></div>';
+        for (var ri = 0; ri < m.recent.length && ri < 6; ri++) {
+          var rx = m.recent[ri];
+          var qd = QUAD_BY_K[rx.quad];
+          var ic = qd ? qd.name : ("△" + rx.tri);
+          var icb = qd ? qd.color : "#8d5700";
+          var icbg = qd ? qd.bg : "#fdf5e2";
+          h += '<div class="row mc-row" data-act="past-solve-one" data-id="' + esc(rx.q.id) + '">';
+          h += '<span class="rnum" style="background:' + icbg + ';color:' + icb + ';font-size:9.5px;width:auto;min-width:30px;border-radius:8px;padding:0 5px">' + esc(ic) + '</span>';
+          h += '<span class="rmain"><span class="rtitle" style="font-weight:600">' + esc(truncateText(rx.q.q, 46)) + '</span>';
+          h += '<span class="rsub">' + esc(pastSubj(rx.q).short) + ' · ' + esc(pastYearLabel(rx.q.year)) + ' · ' + rx.q.num + '번' + (rx.tri ? ' · △' + rx.tri : '') + (rx.elim ? ' · X소거' : '') + '</span></span>';
+          h += '<span class="chev">›</span></div>';
+        }
+      }
+    }
+    h += '<div class="btnrow" style="margin-top:10px"><button class="btn primary block" type="button" data-act="past-weak-review">착각·긴가민가 집중 복습 →</button></div>';
+    h += '</div>';
+    return h;
+  }
+
+  /* ---------- v6: 실전 5지선다 모의고사 (미니 25 · 실전 75 · 약점 보정 25) ---------- */
+  function pastPickBalancedOrder(pool, n, order) {
+    if (n <= 0) { return []; }
+    var groups = {};
+    order.forEach(function (k) { groups[k] = []; });
+    pool.forEach(function (q) { var k = pastSubj(q).k; if (groups[k]) { groups[k].push(q); } });
+    var keys = order.filter(function (k) { return groups[k] && groups[k].length > 0; });
+    if (keys.length <= 1) { return shuffle(pool.slice()).slice(0, n); }
+    keys.forEach(function (k) { groups[k] = shuffle(groups[k]); });
+    var out = [], idx = 0;
+    while (out.length < n) {
+      var added = false;
+      for (var gi = 0; gi < keys.length && out.length < n; gi++) {
+        var q = groups[keys[gi]][idx];
+        if (q) { out.push(q); added = true; }
+      }
+      if (!added) { break; }
+      idx++;
+    }
+    if (out.length < n) { pool.forEach(function (q) { if (out.length < n && out.indexOf(q) < 0) { out.push(q); } }); }
+    return out;
+  }
+  function past5Sessions(kind) {
+    return (store.pastExamHistory || []).filter(function (x) { return x && x.modeKind === kind; });
+  }
+  /* 약점 보정 25 우선순위 큐: 착각·오개념 → 운 좋게 맞힘 → 완전 모름 → 최근 오답 → 정답 선지 X 소거 실수 → 미풀이 → 나머지 */
+  function pastWeakFixQueue() {
+    var tierDefs = [
+      ["miscon_err", "착각·오개념"], ["lucky_ok", "운 좋게 맞힘"], ["unknown_err", "완전 모름"],
+      ["wrong", "최근 오답"], ["elim", "정답 선지 X 소거 실수"], ["todo", "미풀이"], ["rest", "나머지"]
+    ];
+    var buckets = {};
+    tierDefs.forEach(function (t) { buckets[t[0]] = []; });
+    PAST.forEach(function (q) {
+      var st = pastStatGet(q.id);
+      if (!st || !(st.attempts > 0)) { buckets.todo.push(q); return; }
+      if (st.lastQuad === "miscon_err") { buckets.miscon_err.push(q); }
+      else if (st.lastQuad === "lucky_ok") { buckets.lucky_ok.push(q); }
+      else if (st.lastQuad === "unknown_err") { buckets.unknown_err.push(q); }
+      else if (st.lastWrong) { buckets.wrong.push(q); }
+      else if ((st.elimCorrectCount || 0) > 0) { buckets.elim.push(q); }
+      else { buckets.rest.push(q); }
+    });
+    var out = [], counts = [], need = 25;
+    for (var ti = 0; ti < tierDefs.length; ti++) {
+      var key = tierDefs[ti][0];
+      var avail = buckets[key].length;
+      if (!avail || need <= 0) { counts.push({ k: key, name: tierDefs[ti][1], n: 0, avail: avail }); continue; }
+      var picked = pastPickBalanced(buckets[key], Math.min(need, avail));
+      for (var i = 0; i < picked.length; i++) { out.push(picked[i]); }
+      counts.push({ k: key, name: tierDefs[ti][1], n: picked.length, avail: avail });
+      need -= picked.length;
+    }
+    return { items: out, counts: counts, total: out.length };
+  }
+  var MOCK5_DEFS = {
+    mini: { name: "5지선다 미니 모의", short: "25문항 · 20분", desc: "기출 765에서 3과목 9/8/8 로테이션 균등 출제 · O/X/△ 마킹 · 확신도 · 4사분면 리포트", limit: 1200, kind: "mock-mini" },
+    full: { name: "5지선다 실전 모의", short: "75문항 · 60분", desc: "민법 25 · 행정법 25 · 행정학 25 · 기출 765 균등 출제 · 실전 5지선다 감각 훈련", limit: 3600, kind: "mock-full" },
+    weakfix: { name: "5지선다 약점 보정", short: "25문항 · 20분", desc: "착각·오개념 → 운 좋게 맞힘 → 완전 모름 → 최근 오답 → X 소거 실수 → 미풀이 우선 출제", limit: 1200, kind: "mock-weakfix" }
+  };
+  function startMock5(modeKey) {
+    var def = MOCK5_DEFS[modeKey];
+    if (!def) { return; }
+    var items;
+    if (modeKey === "mini") {
+      var doneMini = past5Sessions("mock-mini").length;
+      var order = ["min", "adm", "pub"];
+      var rot = doneMini % 3;
+      order = order.slice(rot).concat(order.slice(0, rot));
+      items = pastPickBalancedOrder(PAST, 25, order);
+    } else if (modeKey === "full") {
+      items = pastPickBalancedOrder(PAST, 75, ["min", "adm", "pub"]);
+    } else {
+      items = pastWeakFixQueue().items;
+    }
+    if (!items || !items.length) { toast("출제할 기출 문항이 없습니다."); return; }
+    state.recordIso = "";
+    startPast(items, {
+      mode: "past5-" + modeKey, modeName: def.name,
+      label: (modeKey === "weakfix" ? "기출 765 우선순위" : "기출 765 · 3과목 균등") + " · " + items.length + "문항 · " + Math.round(def.limit / 60) + "분",
+      year: null, subj: "all", limit: def.limit, shuffle: false,
+      instant: !!(state.mock5 && state.mock5.instant), kind: def.kind
+    });
+    toast(def.name + " 시작 — " + items.length + "문항 · " + Math.round(def.limit / 60) + "분");
+  }
+  function past5CardHtml(modeKey) {
+    var def = MOCK5_DEFS[modeKey];
+    var hist = past5Sessions(def.kind);
+    var last = hist.length ? hist[hist.length - 1] : null;
+    var h = '<button class="mockcard ' + modeKey + ' fivemock" type="button" data-act="mock5-' + modeKey + '">';
+    h += '<div class="mc-top"><span class="mc-name">' + esc(def.name) + '</span><span class="mc-n">' + esc(def.short) + '</span></div>';
+    h += '<div class="mc-desc">' + esc(def.desc) + '</div>';
+    h += '<div class="mc-foot">';
+    if (last) { h += '<span class="mc-last">최근 ' + fmtPts(last.score) + '점' + (last.pass ? ' · 합격선 충족' : '') + ' · ' + hist.length + '회</span>'; }
+    else { h += '<span class="mc-last">첫 응시 · 5지선다</span>'; }
+    h += '<span class="mc-go">시작 →</span></div></button>';
+    return h;
+  }
+  function past5BreakdownHtml() {
+    var q = pastWeakFixQueue();
+    var h = '<div class="card mock5break">';
+    h += '<div class="m5b-top"><b>약점 보정 25문항 우선순위</b><span class="mini">기출 765 풀 기준</span></div>';
+    var parts = [];
+    q.counts.forEach(function (c) {
+      if (c.n > 0) { parts.push('<span class="m5b-chip' + (c.k === "rest" ? " rest" : "") + '" title="풀 ' + c.avail + '문항">' + esc(c.name) + ' <b>' + c.n + '</b></span>'); }
+    });
+    h += '<div class="m5b-chips">' + (parts.length ? parts.join("") : '<span class="mini">출제 풀 준비 중</span>') + '</div>';
+    h += '<p class="mini" style="margin-top:6px">순서: 착각·오개념 → 운 좋게 맞힘 → 완전 모름 → 최근 오답 → 정답 선지 X 소거 실수 → 미풀이 → 나머지 · 과목 라운드로빈.</p>';
+    h += '</div>';
+    return h;
+  }
 
   /* ================= v4: 시험 범위별 목차(TOC) 계층 ================= */
   /* 1차: 과목 → 대목차(k:"d") → 중목차(k:"j") → 세부 주제(topics) → 함정 유형
@@ -1908,7 +2526,24 @@ var APP = (function () {
 
   function mockHomeHtml() {
     var hist = store.mockHistory || [];
-    var h = '<div class="sec"><h2>실전 모의고사</h2><span class="mini">3과목 균등 · 누적 약점 반영</span></div>';
+    var mm = state.mockMode === "five" ? "five" : "ox";
+    var h = '<div class="sec"><h2>실전 모의고사</h2><span class="mini">' + (mm === "five" ? "실전 5지선다 · 기출 765" : "3과목 균등 · 누적 약점 반영") + '</span></div>';
+    h += '<div class="segmented mockmode" role="tablist" aria-label="모의고사 출제 형식">';
+    h += '<button type="button" role="tab" class="' + (mm === "ox" ? "on" : "") + '" data-act="mock-mode" data-m="ox" aria-selected="' + (mm === "ox" ? "true" : "false") + '">O/X 모드</button>';
+    h += '<button type="button" role="tab" class="' + (mm === "five" ? "on" : "") + '" data-act="mock-mode" data-m="five" aria-selected="' + (mm === "five" ? "true" : "false") + '">실전 5지선다 (기출 765)</button>';
+    h += '</div>';
+    if (mm === "five") {
+      var inst5 = !!(state.mock5 && state.mock5.instant);
+      h += '<div class="mock5bar"><button type="button" class="btn sm ' + (inst5 ? "primary" : "ghost") + '" data-act="mock5-instant">즉시 채점 ' + (inst5 ? "ON" : "OFF") + '</button><span class="mini">765 공식 기출에서 출제 · 채점 후 확신도·4사분면 리포트</span></div>';
+      h += '<div class="mockgrid">' + past5CardHtml("mini") + past5CardHtml("full") + past5CardHtml("weakfix") + '</div>';
+      h += past5BreakdownHtml();
+      var p5 = (store.pastExamHistory || []).filter(function (x) { return x && x.modeKind && x.modeKind.indexOf("mock-") === 0; });
+      if (p5.length) {
+        var l5 = p5[p5.length - 1];
+        h += '<div class="mc-mockhist" data-act="go" data-view="stats"><span>최근 <b>' + esc(l5.modeName) + " " + fmtPts(l5.score) + "점</b> · 누적 " + p5.length + '회</span><span class="mini">분석 보기 ›</span></div>';
+      }
+      return h;
+    }
     h += '<div class="mockgrid">' + mockCardHtml("mini") + mockCardHtml("full") + mockCardHtml("weakfix") + "</div>";
     if (hist.length) {
       var last = hist[hist.length - 1];
@@ -2546,7 +3181,7 @@ var APP = (function () {
   /* ---------------- 저장소 v2 ---------------- */
   function blankStore() {
     return {
-      v: 4, startedAt: "", days: {},
+      v: 5, startedAt: "", days: {},
       ox: { rec: {}, bm: [], custom: [], setSize: OX_COUNT, log: [] },
       essay: { attempts: [], notes: [], custom: [], drafts: {} },
       flash: { st: {} },
@@ -2614,12 +3249,7 @@ var APP = (function () {
           if (!o.pastExamStats.hasOwnProperty(pk)) { continue; }
           var pvs = o.pastExamStats[pk];
           if (!pvs || typeof pvs !== "object") { continue; }
-          s.pastExamStats[pk] = {
-            attempts: Math.max(0, parseInt(pvs.attempts, 10) || 0),
-            correct: Math.max(0, parseInt(pvs.correct, 10) || 0),
-            lastWrong: pvs.lastWrong ? 1 : 0,
-            lastDate: typeof pvs.lastDate === "string" ? pvs.lastDate : ""
-          };
+          s.pastExamStats[pk] = normPastStat(pvs);
         }
       }
       if (Array.isArray(o.pastExamHistory)) {
@@ -2933,6 +3563,8 @@ var APP = (function () {
     bankPast: { year: "all", subj: "all", status: "all", q: "" },
     past: { year: PAST_YEARS.length ? PAST_YEARS[PAST_YEARS.length - 1] : 2025, subj: "all", range: "recent", instant: false, resFilter: "all", open: {}, showAll: false },
     pastSess: null,
+    mockMode: "ox",
+    mock5: { instant: false },
     flash: {
       scope: "all", subj: "all", status: "all", topic: "", trap: 0, qid: "", dae: "",
       i: 0, flipped: false, order: [], vuln: false,
@@ -4749,7 +5381,7 @@ var APP = (function () {
 
   /* ---------------- 내보내기 / 가져오기 ---------------- */
   function exportPayload() {
-    return { app: "행정사 올인원 수험 플랫폼", version: 4, exportedAt: new Date().toISOString(), data: store };
+    return { app: "행정사 올인원 수험 플랫폼", version: 5, exportedAt: new Date().toISOString(), data: store };
   }
   function exportJSON() {
     var text = JSON.stringify(exportPayload(), null, 2);
@@ -4874,18 +5506,7 @@ var APP = (function () {
         var psIn = data.pastExamStats[k];
         if (!psIn || typeof psIn !== "object") { continue; }
         var psCur = store.pastExamStats[k];
-        var psAtt = Math.max(0, parseInt(psIn.attempts, 10) || 0);
-        var psCor = Math.max(0, parseInt(psIn.correct, 10) || 0);
-        if (!psCur) {
-          store.pastExamStats[k] = { attempts: psAtt, correct: psCor, lastWrong: psIn.lastWrong ? 1 : 0, lastDate: typeof psIn.lastDate === "string" ? psIn.lastDate : "" };
-        } else {
-          psCur.attempts = (psCur.attempts || 0) + psAtt;
-          psCur.correct = Math.min(psCur.attempts, (psCur.correct || 0) + psCor);
-          if (String(psIn.lastDate || "") >= String(psCur.lastDate || "")) {
-            psCur.lastWrong = psIn.lastWrong ? 1 : 0;
-            if (psIn.lastDate) { psCur.lastDate = psIn.lastDate; }
-          }
-        }
+        store.pastExamStats[k] = psCur ? mergePastStat(psCur, psIn) : normPastStat(psIn);
       }
     }
     if (Array.isArray(data.pastExamHistory)) {
@@ -4953,6 +5574,8 @@ var APP = (function () {
     state.bankPast = { year: "all", subj: "all", status: "all", q: "" };
     state.past = { year: PAST_YEARS.length ? PAST_YEARS[PAST_YEARS.length - 1] : 2025, subj: "all", range: "recent", instant: false, resFilter: "all", open: {}, showAll: false };
     state.pastSess = null;
+    state.mockMode = "ox";
+    state.mock5 = { instant: false };
     try { ttsStop(); } catch (eT) { }
     state.flash = freshFlashState();
     state.mind = freshMindState();
@@ -5518,6 +6141,32 @@ var APP = (function () {
       startPast([bq], { mode: "single", modeName: "기출 단문 풀이", label: pastYearLabel(bq.year) + " · " + bq.num + "번", year: bq.year, subj: pastSubj(bq).k, limit: 0, instant: true });
       return;
     }
+
+    /* v6 — 선지별 O/X/△ 소거 마킹 · 확신도 · 메타인지 · 실전 5지선다 모의 */
+    if (act === "past-mark") { pastMark(Number(el.getAttribute("data-c")), el.getAttribute("data-m")); return; }
+    if (act === "past-conf") { pastConf(el.getAttribute("data-v")); return; }
+    if (act === "past-qfilter") {
+      var qf = el.getAttribute("data-q") || "all";
+      state.past.resFilter = qf; state.past.showAll = false;
+      var qsy = 0; try { qsy = window.scrollY || 0; } catch (eQ1) { }
+      renderPast();
+      try { window.scrollTo(0, qsy); } catch (eQ2) { }
+      return;
+    }
+    if (act === "past-retry-weak") { pastRetryWeak(); return; }
+    if (act === "past-solve-one") {
+      var sq = pastById(el.getAttribute("data-id"));
+      if (!sq) { toast("문항을 찾을 수 없습니다."); return; }
+      state.recordIso = "";
+      startPast([sq], { mode: "single", modeName: "기출 단문 풀이", label: pastYearLabel(sq.year) + " · " + sq.num + "번", year: sq.year, subj: pastSubj(sq).k, limit: 0, instant: true });
+      return;
+    }
+    if (act === "past-weak-review") { state.recordIso = ""; startMock5("weakfix"); return; }
+    if (act === "mock-mode") { state.mockMode = el.getAttribute("data-m") === "five" ? "five" : "ox"; render(); return; }
+    if (act === "mock5-instant") { state.mock5.instant = !state.mock5.instant; render(); return; }
+    if (act === "mock5-mini") { startMock5("mini"); return; }
+    if (act === "mock5-full") { startMock5("full"); return; }
+    if (act === "mock5-weakfix") { startMock5("weakfix"); return; }
   }
 
   function persistDraft() {
@@ -7712,6 +8361,9 @@ var APP = (function () {
     pastFinish: pastFinish, pastRestart: pastRestart, pastRetryWrong: pastRetryWrong,
     pastHistory: function () { return store.pastExamHistory || []; },
     pastExamStats: function () { return store.pastExamStats || {}; },
+    pastMetaSummary: pastMetaSummary, startMock5: startMock5, pastWeakFixQueue: pastWeakFixQueue,
+    pastMark: pastMark, pastConf: pastConf, pastRetryWeak: pastRetryWeak,
+    normPastStat: normPastStat, pastQuadOf: pastQuadOf, pastElimCorrect: pastElimCorrect,
     _state: state,
     _store: function () { return store; },
     _setStore: function (s) { store = s; }
