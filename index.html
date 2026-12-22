@@ -496,6 +496,187 @@ textarea.answer.sub{min-height:120px;font-size:13.5px}
 .pairhint{font-size:11.5px;color:#5a6784;line-height:1.6;margin:0}
 
 </style>
+<style>
+/* ---------- v3: 플래시 카드 · 마인드맵 ---------- */
+.bankseg{grid-template-columns:repeat(3,1fr);margin:0 0 10px}
+.bankseg button{min-height:42px;font-size:12.5px}
+.vizentry{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.vizbtn{display:flex;align-items:center;gap:9px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 11px;min-height:60px;box-shadow:var(--shadow);cursor:pointer}
+.vizbtn:active{transform:translateY(1px)}
+.vizbtn .vi{flex:0 0 auto;font-size:20px;line-height:1;width:26px;text-align:center}
+.vizbtn b{display:block;font-size:12.5px;font-weight:800;color:#22304a;line-height:1.3}
+.vizbtn small{display:block;font-size:10px;color:var(--muted);margin-top:1px;line-height:1.35}
+
+/* 플래시 카드 */
+.fc-filter{display:grid;gap:6px;margin:2px 0 6px;min-width:0}
+.fc-frow{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;min-width:0;padding-bottom:1px}
+.fc-frow::-webkit-scrollbar{display:none}
+.fc-flab{flex:0 0 34px;font-size:10.5px;font-weight:800;color:#8a94ab;letter-spacing:.2px}
+.fc-chip{flex:0 0 auto;background:#f2f5fb;border:1px solid #e2e8f4;color:#44506e;border-radius:999px;padding:6px 10px;min-height:34px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.fc-chip.on{background:#22335c;border-color:#22335c;color:#fff}
+.fc-chip .n{font-size:10px;opacity:.72;margin-left:3px;font-weight:600}
+.fc-deckinfo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 2px 6px}
+.fc-deckinfo b{font-size:13px;color:#22304a;letter-spacing:-.2px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc-deckinfo .mini{flex:0 0 auto}
+.fc-prog{height:7px;border-radius:99px;background:#e6ebf5;overflow:hidden;margin:0 2px 9px}
+.fc-prog>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2f6bed,#5b8cf7);transition:width .25s}
+.fc-scene{position:relative;perspective:1400px;cursor:pointer;user-select:none;-webkit-user-select:none;min-height:260px;outline:none}
+.fc-inner{position:relative;width:100%;min-height:260px;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .48s cubic-bezier(.25,.8,.3,1)}
+.fc-scene.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-face{position:absolute;top:0;left:0;right:0;bottom:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:18px;border:1px solid #dbe3f4;padding:14px 15px;background:#fff;box-shadow:0 8px 22px rgba(24,40,80,.10);overflow:hidden;display:flex;flex-direction:column}
+.fc-face.fc-front{background:linear-gradient(165deg,#ffffff 0%,#f5f8ff 100%)}
+.fc-face.fc-back{transform:rotateY(180deg);background:linear-gradient(165deg,#fbfdff 0%,#eff5ff 100%)}
+.fc-badges{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.fc-b{display:inline-block;font-size:10px;font-weight:800;border-radius:999px;padding:2px 8px;line-height:1.55;background:#eef4ff;color:#2b57b0;max-width:100%;word-break:break-all}
+.fc-b.s1{background:#eef4ff;color:#2b57b0}
+.fc-b.s2{background:#efeaff;color:#5a37b0}
+.fc-b.topic{background:#f2f5fb;color:#44506e}
+.fc-b.tp{background:#fdf2dd;color:#8d5700}
+.fc-b.type{background:#e4f6ee;color:#0b6b4c}
+.fc-kicker{margin-top:12px;font-size:11px;font-weight:800;color:#8a94ab;letter-spacing:.3px}
+.fc-stmt{margin-top:4px;font-size:16.5px;line-height:1.75;font-weight:700;color:#1b2440;letter-spacing:-.25px;word-break:keep-all}
+.fc-topic{margin-top:4px;font-size:18px;line-height:1.45;font-weight:800;color:#1b2440;letter-spacing:-.35px;word-break:keep-all}
+.fc-subqs{margin:8px 0 0;padding:0;list-style:none}
+.fc-subqs li{display:flex;gap:6px;font-size:13px;line-height:1.65;color:#2c3750;padding:4px 0;border-top:1px dashed #e6ebf5;word-break:keep-all}
+.fc-subqs li:first-child{border-top:0}
+.fc-subqs b{flex:0 0 auto;color:#2b57b0;font-weight:800}
+.fc-hintrow{margin-top:auto;padding-top:10px;font-size:11px;color:#6b7590}
+.fc-flipnote{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:8px;font-size:10.5px;color:#8a94ab;font-weight:700}
+.fc-verdict{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-radius:12px;padding:9px 11px;font-weight:800;font-size:13px}
+.fc-verdict b{font-size:20px;line-height:1;letter-spacing:-.5px}
+.fc-verdict.ok{background:#e4f6ee;color:#0b6b4c}
+.fc-verdict.no{background:#fdecea;color:#a92b25}
+.fc-verdict.key{background:#efeaff;color:#4c2fa3}
+.fc-verdict small{font-weight:700;font-size:10.5px;opacity:.85;margin-left:auto;background:#fff;border-radius:999px;padding:1px 8px;color:#44506e}
+.fc-correct{margin-top:9px;background:#fff;border:1px solid #e5ebf6;border-radius:11px;padding:8px 10px;font-size:13px;line-height:1.65;color:#243047;word-break:keep-all}
+.fc-lab{display:block;font-size:9.5px;font-weight:800;color:#8a94ab;letter-spacing:.35px;margin-bottom:3px}
+.fc-blk{margin-top:10px}
+.fc-kws{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.fc-kw{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:#e9f0ff;color:#2b57b0}
+.fc-kw.st{background:#e4f6ee;color:#0b6b4c}
+.fc-txt{font-size:12px;line-height:1.65;color:#39445f;word-break:keep-all}
+.fc-trapnote{font-size:11.5px;line-height:1.6;color:#5a6784;margin-top:4px;word-break:keep-all}
+.fc-reviewlist{margin:4px 0 0;padding-left:16px}
+.fc-reviewlist li{font-size:12px;line-height:1.6;color:#39445f;margin-bottom:3px;word-break:keep-all}
+.fc-rub{margin-top:5px;font-size:11.5px;line-height:1.55;color:#39445f;word-break:keep-all}
+.fc-rub b{color:#22304a;font-weight:700}
+.fc-rate{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.fc-rate button{min-height:54px;border-radius:13px;border:1.5px solid #dde4f1;background:#fff;font-weight:800;font-size:12.5px;color:#3a4866;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0 2px}
+.fc-rate button small{font-size:9.5px;font-weight:700;color:#8a94ab}
+.fc-rate button.again{border-color:#f3cfcc;background:#fff7f6;color:#a92b25}
+.fc-rate button.hard{border-color:#f0dcb4;background:#fffbf2;color:#8d5700}
+.fc-rate button.good{border-color:#bcd3fa;background:#f4f8ff;color:#2350b0}
+.fc-rate button.easy{border-color:#b9e3d1;background:#f4fcf8;color:#0b6b4c}
+.fc-rate button.on{outline:2px solid #22335c;outline-offset:1px}
+.fc-rate button:active{transform:translateY(1px)}
+.fc-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.fc-nav .btn{min-height:44px;font-size:12px;padding:0 8px}
+.fc-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;justify-content:space-between;margin-top:11px;font-size:10.5px;color:var(--muted)}
+.fc-marks{display:flex;gap:8px;flex-wrap:wrap}
+.fc-mark{display:inline-flex;align-items:center;gap:4px;font-weight:700}
+.fc-mark i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.fc-empty{margin-top:8px}
+
+/* 마인드맵 */
+.mm-chips{display:flex;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 1px 6px;scrollbar-width:none}
+.mm-chips::-webkit-scrollbar{display:none}
+.mm-chip{flex:0 0 auto;background:#f2f5fb;border:1px solid #e2e8f4;color:#44506e;border-radius:999px;padding:8px 12px;min-height:36px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.mm-chip.on{background:#22335c;border-color:#22335c;color:#fff}
+.mm-chip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.mm-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 1px 6px;flex-wrap:wrap}
+.mm-bar>.mini{flex:1 1 150px;min-width:0}
+.mm-zoom{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.mm-zbtn{width:36px;height:36px;border-radius:10px;border:1px solid #dde4f1;background:#fff;font-size:16px;font-weight:800;color:#3a4866;cursor:pointer;display:grid;place-items:center}
+.mm-zbtn.wide{width:auto;padding:0 10px;font-size:11.5px}
+.mm-zlabel{font-size:10.5px;color:#8a94ab;font-weight:700;min-width:36px;text-align:center}
+.mm-vp{position:relative;width:100%;height:clamp(360px,58vh,540px);border:1px solid #dbe3f4;border-radius:16px;background:radial-gradient(circle at 1px 1px,#e3e9f4 1px,transparent 0) 0 0/18px 18px,#fbfcff;overflow:hidden;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.mm-vp.dragging{cursor:grabbing}
+.mm-vp svg{display:block;width:100%;height:100%;touch-action:none}
+.mm-link{fill:none;stroke-width:1.6;stroke-linecap:round}
+.mm-node{cursor:pointer}
+.mm-node.sel rect{stroke:#2f6bed !important;stroke-width:2.6 !important}
+.mm-t{font-size:11.5px;font-weight:700;fill:#1c2540;pointer-events:none}
+.mm-sub{font-size:9.5px;font-weight:600;fill:#6b7590;pointer-events:none}
+.mm-score{font-size:10px;font-weight:800;pointer-events:none}
+.mm-tgl{cursor:pointer}
+.mm-tgl circle{fill:#fff;stroke:#b8c3d8;stroke-width:1.2}
+.mm-tgl text{font-size:13px;font-weight:800;fill:#44506e;pointer-events:none}
+.mm-tgl:hover circle{stroke:#2f6bed}
+.mm-legend{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:10.5px;color:#5a6784;align-items:center}
+.mm-legend span{display:inline-flex;align-items:center;gap:4px;font-weight:700}
+.mm-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.mm-legend .mini{font-weight:600;color:#8a94ab}
+.mm-sheet{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:45;padding:0 10px;pointer-events:none}
+.mm-sheet-in{pointer-events:auto;max-width:600px;margin:0 auto;background:#fff;border:1px solid #d5dff2;border-radius:18px 18px 14px 14px;box-shadow:0 -10px 34px rgba(20,32,64,.22);max-height:min(60vh,500px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:13px 14px 14px}
+.mm-sheet-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.mm-sheet-top>div{min-width:0}
+.mm-sheet-top h3{font-size:15.5px;font-weight:800;color:#1b2440;line-height:1.4;letter-spacing:-.3px;margin-top:5px;word-break:keep-all}
+.mm-x{flex:0 0 auto;width:36px;height:36px;border-radius:10px;border:1px solid #e2e8f4;background:#f7f9fd;color:#5a6784;font-size:14px;cursor:pointer}
+.mm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.mm-stat{background:#f7f9fd;border:1px solid #e7ecf6;border-radius:11px;padding:8px 9px;min-width:0}
+.mm-stat b{display:block;font-size:15.5px;font-weight:800;color:#22304a;letter-spacing:-.4px;line-height:1.2}
+.mm-stat span{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;font-weight:700}
+.mm-sec{margin-top:10px}
+.mm-sheet .btnrow{margin-top:12px}
+.mm-sheet .btn{min-height:44px}
+@media (max-width:340px){
+  .vizentry{grid-template-columns:1fr}
+  .mm-stats{grid-template-columns:1fr 1fr}
+  .fc-rate button{font-size:11.5px}
+  .rc-modes button{font-size:10px}
+}
+
+/* SRS 오늘의 복습 · 2차 인출 모드 · TTS */
+.today-rev{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,#eef4ff,#f8faff);border:1px solid #d7e3fb;border-radius:14px;padding:10px 12px;margin:8px 0 4px;box-shadow:var(--shadow)}
+.today-rev .tr-main{flex:1 1 140px;min-width:0}
+.today-rev .tr-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.today-rev b{font-size:13px;color:#22304a;letter-spacing:-.2px}
+.today-rev .tr-badge{display:inline-block;background:#22335c;color:#fff;font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 8px;line-height:1.6}
+.today-rev .tr-badge.hot{background:#c9362f}
+.today-rev .tr-btns{display:flex;gap:6px;flex:0 0 auto}
+.today-rev .btn{min-height:40px;font-size:12px;padding:0 10px}
+.fc-today{margin:2px 0 6px}
+.fc-srsline{margin-top:8px;font-size:10.5px;font-weight:700;color:#5a6784;background:#f4f7fd;border:1px solid #e3e9f5;border-radius:9px;padding:5px 9px;line-height:1.45}
+.tts-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 8px;padding:7px 8px;border:1px solid #e2e8f4;border-radius:12px;background:#f8fafe}
+.tts-btns{display:flex;align-items:center;gap:5px;flex-wrap:wrap;width:100%;min-width:0}
+.tts-btn{flex:0 0 auto;min-height:38px;border-radius:10px;border:1px solid #dde4f1;background:#fff;padding:0 10px;font-size:11.5px;font-weight:800;color:#3a4866;cursor:pointer;white-space:nowrap}
+.tts-btn.on{background:#22335c;border-color:#22335c;color:#fff}
+.tts-btn:disabled{opacity:.45;cursor:not-allowed}
+.tts-status{flex:1 1 60px;min-width:0;font-size:10.5px;font-weight:700;color:#5a6784;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tts-rates{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;min-width:0}
+.tts-rates::-webkit-scrollbar{display:none}
+.tts-lab{flex:0 0 auto;font-size:10px;font-weight:800;color:#8a94ab;margin-right:2px}
+.tts-rate{flex:0 0 auto;min-height:30px;border-radius:999px;border:1px solid #e2e8f4;background:#fff;padding:0 9px;font-size:10.5px;font-weight:800;color:#44506e;cursor:pointer}
+.tts-rate.on{background:#2f6bed;border-color:#2f6bed;color:#fff}
+.tts-fallback{width:100%;font-size:10.5px;color:#8a5a00;background:#fff8e8;border:1px solid #f0dfb4;border-radius:9px;padding:5px 8px;line-height:1.45}
+.rc-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#eef2f9;border-radius:12px;padding:4px;margin:0 0 8px}
+.rc-modes button{min-height:36px;border-radius:9px;font-size:11px;font-weight:800;color:#5a6784;cursor:pointer;white-space:nowrap}
+.rc-modes button.on{background:#fff;color:#2b57b0;box-shadow:0 1px 4px rgba(24,40,80,.12)}
+.rc-panel{border-radius:18px;border:1px solid #dbe3f4;padding:14px 15px;background:linear-gradient(165deg,#ffffff 0%,#f5f8ff 100%);box-shadow:0 8px 22px rgba(24,40,80,.10)}
+.rc-head{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.rc-kicker{margin-top:10px;font-size:11px;font-weight:800;color:#8a94ab;letter-spacing:.3px}
+.rc-hint{margin-top:3px;font-size:11.5px;color:#5a6784;line-height:1.55}
+.rc-tools{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.rc-tool{min-height:38px;border-radius:10px;border:1px solid #dde4f1;background:#fff;padding:0 11px;font-size:11.5px;font-weight:800;color:#3a4866;cursor:pointer}
+.rc-list{margin-top:8px;display:grid;gap:6px}
+.rc-item{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1px solid #e3e9f5;border-radius:11px;padding:9px 10px;min-height:44px;cursor:pointer}
+.rc-item.lv1{margin-left:14px;width:auto}
+.rc-num{flex:0 0 auto;font-size:12px;font-weight:800;color:#2b57b0;min-width:24px}
+.rc-txt{flex:1;min-width:0;font-size:12.5px;line-height:1.6;color:#243047;word-break:keep-all}
+.rc-item.hid .rc-txt{color:#9aa3b8;font-weight:700;letter-spacing:.2px}
+.rc-item:active,.rc-tool:active,.rc-hidebtn:active{transform:translateY(1px)}
+.rc-body,.rc-cloze{margin-top:9px;font-size:12.5px;line-height:1.9;color:#243047;word-break:keep-all}
+.rc-line{padding:2px 0}
+.rc-sec{background:#fff;border:1px solid #e3e9f5;border-radius:12px;padding:10px 11px;margin-top:8px}
+.rc-sec-head{display:flex;gap:7px;font-size:12.5px;font-weight:800;color:#22304a}
+.rc-sec-head .rc-num{min-width:0}
+.rc-hidebtn{margin-top:6px;width:100%;min-height:42px;border-radius:10px;border:1px dashed #c8d4ea;background:#f7f9fe;color:#5a6784;font-size:11.5px;font-weight:800;cursor:pointer}
+.rc-bodytxt{margin-top:6px;font-size:12.5px;line-height:1.8;color:#243047;white-space:pre-wrap;word-break:keep-all;cursor:pointer}
+.rc-blank{display:inline-block;min-width:62px;text-align:center;border-radius:6px;background:#eef2f9;border:1px dashed #b8c6e0;color:#7b86a0;font-size:11.5px;font-weight:800;padding:0 6px;margin:0 1px;cursor:pointer;line-height:1.6}
+.rc-blank.on{background:#e4f6ee;border:1px solid #86d5b4;color:#0b6b4c}
+
+</style>
 </head>
 <body>
 
@@ -686,7 +867,8 @@ var APP = (function () {
     return {
       v: 2, startedAt: "", days: {},
       ox: { rec: {}, bm: [], custom: [], setSize: OX_COUNT, log: [] },
-      essay: { attempts: [], notes: [], custom: [], drafts: {} }
+      essay: { attempts: [], notes: [], custom: [], drafts: {} },
+      flash: { st: {} }
     };
   }
   var store = blankStore();
@@ -725,6 +907,20 @@ var APP = (function () {
           if (a && !a.subs) { a.subs = []; }
           if (a && a.answers === undefined) { a.answers = [String(a.answer || ""), ""]; }
         });
+      }
+      if (o.flash && typeof o.flash === "object" && o.flash.st && typeof o.flash.st === "object") {
+        for (var fk in o.flash.st) {
+          if (!o.flash.st.hasOwnProperty(fk)) { continue; }
+          var fv = o.flash.st[fk];
+          var fst = (fv && typeof fv === "object") ? fv.s : fv;
+          if (fst === "know" || fst === "conf" || fst === "unk" || fst === "again" || fst === "hard" || fst === "good" || fst === "easy") {
+            if (fv && typeof fv === "object") {
+              s.flash.st[fk] = { s: fst, dueAt: fv.dueAt || 0, interval: fv.interval || 0, reps: fv.reps || 0, ease: (typeof fv.ease === "number" ? fv.ease : 2.5), lastReviewedAt: fv.lastReviewedAt || fv.t || 0, t: fv.t || 0 };
+            } else {
+              s.flash.st[fk] = { s: fst, dueAt: 0, interval: 0, reps: 0, ease: 2.5, lastReviewedAt: 0, t: 0 };
+            }
+          }
+        }
       }
       store = s;
     } catch (e) { /* 손상된 저장값은 무시 */ }
@@ -1004,7 +1200,15 @@ var APP = (function () {
     customOx: { ans: "O", traps: [], topic: "" },
     resetArmed: false,
     icsShown: false,
-    weakTab: "topic"
+    weakTab: "topic",
+    bankTab: "list",
+    flash: {
+      scope: "all", subj: "all", status: "all", topic: "", trap: 0, qid: "",
+      i: 0, flipped: false, order: [], vuln: false,
+      today: "", fiveIds: [], keep: {}, rev: {}, ret: ""
+    },
+    mind: { chip: "all", open: {}, sel: "", view: { tx: 8, ty: 8, s: 1 }, bounds: null, _needFit: true },
+    tts: { rate: 1, chain: false, speaking: false, token: 0, timer: 0, gapFront: 1100, gapBack: 1300 }
   };
 
   /* ---------------- 공통 조각 ---------------- */
@@ -1105,6 +1309,8 @@ var APP = (function () {
     h += "</div>";
 
     h += "</div></section>";
+
+    h += vizEntryHtml("routine");
 
     h += '<div class="sec"><h2>출석 스트릭</h2><span class="mini">이번 주 ' + wk + "/7</span></div>";
     h += '<div class="card"><div class="streakline"><span class="flame">🔥</span><div style="flex:1">';
@@ -2561,6 +2767,9 @@ var APP = (function () {
     h += '<div class="card" style="margin-top:10px"><div class="prog gr"><i style="width:' + todayPct + '%"></i></div>';
     h += '<p class="mini" style="margin-top:7px">' + (p.done ? "오늘 루틴 달성 — 출석 인정되었습니다." : "1차 25문항 + 2차 2문항을 채우면 자동 출석입니다.") + "</p></div>";
 
+    h += '<div class="sec"><h2>시각화 학습</h2><span class="mini">카드 · 약점 히트맵</span></div>';
+    h += vizEntryHtml();
+
     h += '<div class="sec"><h2>1차 정답률</h2><span class="mini">' + o.attempts + "선지 풀이</span></div>";
     h += '<div class="card">';
     h += '<div class="statgrid" style="margin-bottom:4px"><div class="stat"><b style="color:' + barColor(o.rate, o.attempts) + '">' + (o.attempts ? Math.round(o.rate) + "%" : "–") + "</b><span>전체</span></div>";
@@ -2664,7 +2873,7 @@ var APP = (function () {
   }
 
   /* ---------------- 보관함 ---------------- */
-  function renderBank() {
+  function bankListHtml() {
     var h = "";
     var wrong = oxWrongPool();
     h += '<div class="sec"><h2>1차 약점 노트</h2><span class="mini">' + wrong.length + "선지</span></div>";
@@ -2781,7 +2990,7 @@ var APP = (function () {
     h += '<p class="mini" style="margin-top:8px">저장 키: ' + KEY + " · 1차 기록 " + oxN + "건 · 2차 답안 " + store.essay.attempts.length + "건 · 출석 " + Object.keys(store.days).length + "일</p>";
     h += "</div>";
 
-    $("view-bank").innerHTML = h;
+    return h;
   }
 
   /* ---------------- 내보내기 / 가져오기 ---------------- */
@@ -2879,6 +3088,23 @@ var APP = (function () {
         }
       }
     }
+    if (data.flash && typeof data.flash === "object" && data.flash.st && typeof data.flash.st === "object") {
+      var fm = flashMap();
+      for (k in data.flash.st) {
+        if (!data.flash.st.hasOwnProperty(k)) { continue; }
+        var fv2 = data.flash.st[k];
+        var fst2 = (fv2 && typeof fv2 === "object") ? fv2.s : fv2;
+        if (fst2 !== "know" && fst2 !== "conf" && fst2 !== "unk" && fst2 !== "again" && fst2 !== "hard" && fst2 !== "good" && fst2 !== "easy") { continue; }
+        var cur = fm[k];
+        var curT = (cur && typeof cur === "object") ? ((cur.lastReviewedAt || cur.t) || 0) : 0;
+        var newT = (fv2 && typeof fv2 === "object") ? ((fv2.lastReviewedAt || fv2.t) || 0) : 0;
+        if (!cur || newT >= curT) {
+          fm[k] = (fv2 && typeof fv2 === "object")
+            ? { s: fst2, dueAt: fv2.dueAt || 0, interval: fv2.interval || 0, reps: fv2.reps || 0, ease: (typeof fv2.ease === "number" ? fv2.ease : 2.5), lastReviewedAt: fv2.lastReviewedAt || fv2.t || 0, t: fv2.t || 0 }
+            : { s: fst2, dueAt: 0, interval: 0, reps: 0, ease: 2.5, lastReviewedAt: 0, t: 0 };
+        }
+      }
+    }
     save();
   }
   function importJSON() {
@@ -2926,6 +3152,11 @@ var APP = (function () {
     state.essay.a = ["", ""];
     state.sess = null;
     state.oxView = "home";
+    state.bankTab = "list";
+    try { ttsStop(); } catch (eT) { }
+    state.flash = freshFlashState();
+    state.mind = freshMindState();
+    state.tts = freshTtsState();
     toast("모든 기록을 초기화했습니다.");
     go("routine");
   }
@@ -3081,6 +3312,7 @@ var APP = (function () {
     return null;
   }
   function onClick(ev) {
+    if (state.mind && state.mind._sup && (Date.now() - state.mind._sup) < 400) { state.mind._sup = 0; return; }
     var el = closestAct(ev.target);
     if (!el) { return; }
     var act = el.getAttribute("data-act");
@@ -3088,6 +3320,7 @@ var APP = (function () {
 
     if (act === "go") {
       var gv = el.getAttribute("data-view");
+      if (gv !== "bank") { try { ttsStop(); } catch (eG) { } }
       if (gv === "ox") { state.oxView = "home"; }
       go(gv); return;
     }
@@ -3350,6 +3583,52 @@ var APP = (function () {
     if (act === "export") { exportJSON(); return; }
     if (act === "import") { importJSON(); return; }
     if (act === "reset") { resetAll(); return; }
+
+    /* 보관함 — 플래시 카드(SRS) · 2차 인출 모드 · TTS · 마인드맵 */
+    if (act === "bank-tab") {
+      var tb = el.getAttribute("data-tab") || "list";
+      if (tb !== "flash") { ttsStop(); }
+      state.bankTab = tb;
+      if (tb === "mind") { state.mind._needFit = true; }
+      if (tb === "flash") { state.flash.flipped = false; }
+      go("bank");
+      return;
+    }
+    if (act === "flash-filter") { setFlashFilter(el.getAttribute("data-f"), el.getAttribute("data-v")); return; }
+    if (act === "flash-topic-clear") { flashClearTopic(); return; }
+    if (act === "flash-today-clear") { flashTodayClear(); return; }
+    if (act === "flash-today") { startFlashToday(el.getAttribute("data-mode")); return; }
+    if (act === "flash-flip") { flipFlashCard(); return; }
+    if (act === "flash-rate") { rateFlash(el.getAttribute("data-v")); return; }
+    if (act === "flash-prev") { flashMove(-1); return; }
+    if (act === "flash-next") { flashMove(1); return; }
+    if (act === "flash-shuffle") { shuffleFlash(); return; }
+    if (act === "flash-vuln") { flashVulnToggle(); return; }
+    if (act === "flash-reset") { resetFlashFilters(); return; }
+    if (act === "rc-mode") { rcMode(el.getAttribute("data-mode")); return; }
+    if (act === "rc-reveal") { rcReveal(el.getAttribute("data-k")); return; }
+    if (act === "rc-all") { rcAll(el.getAttribute("data-kind"), el.getAttribute("data-show") === "1"); return; }
+    if (act === "tts-speak") { ttsSpeakCurrent(); return; }
+    if (act === "tts-stop") { ttsStop(); return; }
+    if (act === "tts-auto") { ttsStartChain(); return; }
+    if (act === "tts-rate") {
+      var tr = parseFloat(el.getAttribute("data-r"));
+      if (tr > 0) { state.tts.rate = tr; render(); }
+      return;
+    }
+    if (act === "mind-chip") { mindSetChip(el.getAttribute("data-chip")); return; }
+    if (act === "mind-node") { mindSelectNode(el.getAttribute("data-id")); return; }
+    if (act === "mind-toggle") { mindToggleNode(el.getAttribute("data-id")); return; }
+    if (act === "mind-close") { state.mind.sel = ""; render(); return; }
+    if (act === "mind-zoom") {
+      var zm = el.getAttribute("data-z");
+      if (zm === "fit") { mindAutoFit(); }
+      else if (zm === "in") { mindZoomBy(1.25); }
+      else { mindZoomBy(0.8); }
+      return;
+    }
+    if (act === "mind-flash") { mindOpenFlash(el.getAttribute("data-id")); return; }
+    if (act === "mind-solve") { mindSolve(el.getAttribute("data-id")); return; }
   }
 
   function persistDraft() {
@@ -3373,6 +3652,19 @@ var APP = (function () {
     if (ev.target && ev.target.id === "bank-file") { importFile(ev.target); ev.target.value = ""; }
   }
   function onKey(ev) {
+    if (state.view === "bank" && state.bankTab === "flash") {
+      var tagF = (ev.target && ev.target.tagName || "").toLowerCase();
+      if (tagF === "input" || tagF === "textarea" || tagF === "select" || tagF === "button" || tagF === "a" || tagF === "label") { return; }
+      var kf = ev.key;
+      if (kf === " " || kf === "Spacebar" || kf === "Enter") { ev.preventDefault(); flipFlashCard(); return; }
+      if (kf === "ArrowLeft") { ev.preventDefault(); flashMove(-1); return; }
+      if (kf === "ArrowRight") { ev.preventDefault(); flashMove(1); return; }
+      if (kf === "1") { ev.preventDefault(); rateFlash("again"); return; }
+      if (kf === "2") { ev.preventDefault(); rateFlash("hard"); return; }
+      if (kf === "3") { ev.preventDefault(); rateFlash("good"); return; }
+      if (kf === "4") { ev.preventDefault(); rateFlash("easy"); return; }
+      return;
+    }
     if (state.view !== "ox" || !state.sess || state.sess.done) { return; }
     var tag = (ev.target && ev.target.tagName || "").toLowerCase();
     if (tag === "input" || tag === "textarea" || tag === "select") { return; }
@@ -3385,6 +3677,1939 @@ var APP = (function () {
     }
   }
 
+  /* ================= v3: 플래시 카드 · SRS · 2차 인출 모드 · TTS · 마인드맵 ================= */
+
+  /* ---------- 플래시 카드 데이터 / SRS ---------- */
+  var FC_BUCKET_LABEL = { know: "알고 있음", conf: "헷갈림", unk: "모름" };
+  var FC_RATE_LABEL = { again: "다시", hard: "어려움", good: "보통", easy: "쉬움" };
+  var SRS_DAY = 86400000;
+  var SRS_GOOD = [3, 7, 14, 30];
+  var SRS_EASY = [7, 14, 30, 30];
+
+  function freshFlashState() {
+    return {
+      scope: "all", subj: "all", status: "all", topic: "", trap: 0, qid: "",
+      i: 0, flipped: false, order: [], vuln: false,
+      today: "", fiveIds: [], keep: {}, rev: {}, ret: ""
+    };
+  }
+  function freshMindState() {
+    return { chip: "all", open: {}, sel: "", view: { tx: 8, ty: 8, s: 1 }, bounds: null, _needFit: true };
+  }
+  function freshTtsState() {
+    return { rate: 1, chain: false, speaking: false, token: 0, timer: 0, gapFront: 1100, gapBack: 1300 };
+  }
+  function flashMap() {
+    if (!store.flash || typeof store.flash !== "object") { store.flash = { st: {} }; }
+    if (!store.flash.st || typeof store.flash.st !== "object") { store.flash.st = {}; }
+    return store.flash.st;
+  }
+  function bucketOf(s) {
+    if (!s) { return ""; }
+    if (s === "know" || s === "good" || s === "easy") { return "know"; }
+    if (s === "conf" || s === "hard") { return "conf"; }
+    return "unk"; /* again · unk */
+  }
+  function cardMeta(cardId) {
+    var m = flashMap();
+    var v = m[cardId];
+    if (!v) { return null; }
+    if (typeof v === "string") { return { s: v, dueAt: 0, interval: 0, reps: 0, ease: 2.5, lastReviewedAt: 0, t: 0 }; }
+    return {
+      s: v.s || "", dueAt: v.dueAt || 0, interval: v.interval || 0, reps: v.reps || 0,
+      ease: (typeof v.ease === "number" ? v.ease : 2.5), lastReviewedAt: v.lastReviewedAt || v.t || 0, t: v.t || 0
+    };
+  }
+  function cardState(cardId) {
+    var m = cardMeta(cardId);
+    return m ? bucketOf(m.s) : "";
+  }
+  function setCardState(cardId, bucket) {
+    var m = flashMap();
+    if (!bucket) { delete m[cardId]; save(); return; }
+    m[cardId] = { s: bucket, dueAt: 0, interval: 0, reps: 0, ease: 2.5, lastReviewedAt: Date.now(), t: Date.now() };
+    save();
+  }
+  function srsPreview(meta, v) {
+    var reps = meta ? (meta.reps || 0) : 0;
+    if (v === "again") { return 0; }
+    if (v === "hard") { return 1; }
+    if (v === "good") { return SRS_GOOD[Math.min(reps, 3)]; }
+    if (v === "easy") { return SRS_EASY[Math.min(reps, 3)]; }
+    return 0;
+  }
+  function srsApply(cardId, v) {
+    var now = Date.now();
+    var old = cardMeta(cardId);
+    var reps = old ? (old.reps || 0) : 0;
+    var ease = old ? (old.ease || 2.5) : 2.5;
+    var interval = 0;
+    if (v === "again") { interval = 0; reps = 0; ease = Math.max(1.3, ease - 0.2); }
+    else if (v === "hard") { interval = 1; ease = Math.max(1.3, ease - 0.15); }
+    else if (v === "good") { interval = SRS_GOOD[Math.min(reps, 3)]; reps = reps + 1; }
+    else if (v === "easy") { interval = SRS_EASY[Math.min(reps, 3)]; reps = reps + 1; ease = Math.min(3.2, ease + 0.15); }
+    else { return null; }
+    var dueAt = (v === "again") ? now : (now + interval * SRS_DAY);
+    var rec = { s: v, dueAt: dueAt, interval: interval, reps: reps, ease: Math.round(ease * 100) / 100, lastReviewedAt: now, t: now };
+    flashMap()[cardId] = rec;
+    save();
+    return rec;
+  }
+  function flashKey(kind, qid) { return (kind === "ox" ? "ox:" : "es:") + qid; }
+
+  function flashCards() {
+    var out = [];
+    var oxAll = allOx();
+    var i, j;
+    for (i = 0; i < oxAll.length; i++) {
+      var it = oxAll[i];
+      var tp = it.tp || [];
+      var trapNames = [];
+      for (j = 0; j < tp.length; j++) { trapNames.push(TRAPS[tp[j] - 1] ? TRAPS[tp[j] - 1].name : ("함정 " + tp[j])); }
+      var kws = [];
+      if (it.src) { kws.push(it.src); }
+      (it.parts || []).forEach(function (p) {
+        if ((p[0] === "s" || p[0] === "p") && p[1]) {
+          var t = String(p[1]).replace(/^\s+|\s+$/g, "");
+          if (t && kws.indexOf(t) < 0 && kws.length < 6) { kws.push(t); }
+        }
+      });
+      out.push({
+        id: flashKey("ox", it.id), kind: "ox", qid: it.id, div: "1차",
+        subj: it.s, subjName: oxSubj(it.s).name,
+        topic: topicOf(it), traps: tp, trapNames: trapNames,
+        statement: oxStmt(it), ans: it.ans, fix: it.fix || "", trap: it.trap || "",
+        note: it.note || "", src: it.src || "", kws: kws
+      });
+    }
+    var esAll = allEssay();
+    for (i = 0; i < esAll.length; i++) {
+      var q = esAll[i];
+      var kws2 = [], statutes = [], rubNames = [];
+      (q.rubric || []).forEach(function (r) {
+        (r.keywords || []).forEach(function (k) {
+          var v = firstVariant(k);
+          if (v && kws2.indexOf(v) < 0 && kws2.length < 14) { kws2.push(v); }
+        });
+        if (r.statute) {
+          String(r.statute).split(",").forEach(function (x) {
+            x = x.replace(/^\s+|\s+$/g, "");
+            if (x && statutes.indexOf(x) < 0) { statutes.push(x); }
+          });
+        }
+        if (r.name) { rubNames.push(r.name); }
+      });
+      var subqs = [];
+      (q.subs || []).forEach(function (sb) { subqs.push(sb.n + " " + sb.q); });
+      out.push({
+        id: flashKey("es", q.id), kind: "es", qid: q.id, div: "2차",
+        subj: q.subj, subjName: essaySubjName(q.subj),
+        topic: q.topic, traps: [], trapNames: [],
+        points: q.points, qtype: q.type || "", title: q.title || "",
+        subqs: subqs, reviewPoints: q.reviewPoints || [], rubric: q.rubric || [],
+        kws: kws2, statutes: statutes, rubNames: rubNames
+      });
+    }
+    return out;
+  }
+
+  function flashSubjects() {
+    var out = [];
+    OXSUBJ.forEach(function (s) { out.push({ key: s.k, name: s.name, div: "ox", scope: "ox" }); });
+    ESUBJ.forEach(function (s) { out.push({ key: s.id, name: s.name, div: "es", scope: "es" }); });
+    return out;
+  }
+  function flashSubjInfo(key) {
+    if (key === "all") { return null; }
+    var list = flashSubjects();
+    for (var i = 0; i < list.length; i++) { if (list[i].key === key) { return list[i]; } }
+    return null;
+  }
+  function cardLinkedWrong(c) {
+    if (c.kind === "ox") {
+      var r = store.ox.rec[c.qid];
+      return !!(r && ((r.w || 0) > 0 || r.m === 2));
+    }
+    var byQ = essayByQ();
+    if (byQ[c.qid] && byQ[c.qid].rate < 70) { return true; }
+    for (var i = 0; i < store.essay.notes.length; i++) { if (store.essay.notes[i].qid === c.qid) { return true; } }
+    return false;
+  }
+  function cardDueToday(c, todayIso) {
+    var m = cardMeta(c.id);
+    if (!m || !m.dueAt) { return false; }
+    return isoOf(new Date(m.dueAt)) <= (todayIso || todayISO());
+  }
+  function flashTodayCounts() {
+    var cards = flashCards(), due = 0, fresh = 0;
+    var t = todayISO();
+    for (var i = 0; i < cards.length; i++) {
+      var m = cardMeta(cards[i].id);
+      if (!m) { fresh++; }
+      else if (m.dueAt && isoOf(new Date(m.dueAt)) <= t) { due++; }
+    }
+    return { due: due, fresh: fresh, total: cards.length };
+  }
+  function flashBasePass(c, F) {
+    if (F.scope === "ox" && c.kind !== "ox") { return false; }
+    if (F.scope === "es" && c.kind !== "es") { return false; }
+    if (F.subj !== "all" && c.subj !== F.subj) { return false; }
+    if (F.topic && c.topic !== F.topic) { return false; }
+    if (F.trap && c.traps.indexOf(F.trap) < 0) { return false; }
+    if (F.qid && c.qid !== F.qid) { return false; }
+    return true;
+  }
+  function flashPass(c, F) {
+    if (!flashBasePass(c, F)) { return false; }
+    if (F.today === "due" && !cardDueToday(c)) { return false; }
+    var b = cardState(c.id);
+    if (F.status === "new" && b) { return false; }
+    if (F.status === "weak" && !(b === "conf" || b === "unk")) { return false; }
+    if (F.status === "wrong" && !cardLinkedWrong(c)) { return false; }
+    if (F.vuln && !((b === "conf" || b === "unk") || cardLinkedWrong(c))) { return false; }
+    return true;
+  }
+  function sortCardsByOrder(cards, order) {
+    var pos = {};
+    for (var i = 0; i < order.length; i++) { pos[order[i]] = i; }
+    cards.sort(function (a, b) {
+      var pa = pos[a.id] === undefined ? 99999 : pos[a.id];
+      var pb = pos[b.id] === undefined ? 99999 : pos[b.id];
+      return pa - pb;
+    });
+    return cards;
+  }
+  function flashDeck() {
+    var F = state.flash;
+    var all = flashCards();
+    var cards, i;
+    if (F.today === "five" && F.fiveIds && F.fiveIds.length) {
+      var map = {};
+      for (i = 0; i < all.length; i++) { map[all[i].id] = all[i]; }
+      cards = [];
+      for (i = 0; i < F.fiveIds.length; i++) { var c0 = map[F.fiveIds[i]]; if (c0 && cards.indexOf(c0) < 0) { cards.push(c0); } }
+      for (var kid in F.keep) { if (F.keep.hasOwnProperty(kid) && F.keep[kid] && map[kid] && cards.indexOf(map[kid]) < 0) { cards.push(map[kid]); } }
+      if (F.order && F.order.length) { sortCardsByOrder(cards, F.order); }
+      return cards;
+    }
+    cards = all.filter(function (c) { return flashPass(c, F); });
+    if (F.keep) {
+      for (var kid2 in F.keep) {
+        if (!F.keep.hasOwnProperty(kid2) || !F.keep[kid2]) { continue; }
+        var exists = false;
+        for (i = 0; i < cards.length; i++) { if (cards[i].id === kid2) { exists = true; break; } }
+        if (exists) { continue; }
+        for (i = 0; i < all.length; i++) { if (all[i].id === kid2) { cards.push(all[i]); break; } }
+      }
+    }
+    if (F.order && F.order.length) { sortCardsByOrder(cards, F.order); }
+    else if (F.today === "due") {
+      cards.sort(function (a, b) {
+        var ma = cardMeta(a.id), mb = cardMeta(b.id);
+        return (ma ? ma.dueAt : 0) - (mb ? mb.dueAt : 0);
+      });
+    }
+    return cards;
+  }
+  function flashTopicLabel(F) {
+    if (!F.topic && !F.trap && !F.qid) { return ""; }
+    var s = F.topic || "";
+    if (!s && F.qid) { var q = essayById(F.qid); if (q) { s = q.topic; } }
+    if (F.trap) {
+      var t = TRAPS[F.trap - 1];
+      s += (s ? " · " : "") + (t ? t.name : ("함정 " + F.trap));
+    }
+    return s;
+  }
+
+  /* ---------- TTS (Web Speech API) ---------- */
+  function ttsSupported() {
+    try {
+      return !!(typeof window !== "undefined" && window.speechSynthesis && typeof window.SpeechSynthesisUtterance === "function");
+    } catch (e) { return false; }
+  }
+  function ttsStatusText() {
+    if (!ttsSupported()) { return "음성 미지원"; }
+    if (state.tts.chain) {
+      var n = flashDeck().length;
+      return "연속 재생 중 · " + Math.min(state.flash.i + 1, n) + " / " + n;
+    }
+    if (state.tts.speaking) { return "읽는 중…"; }
+    return "";
+  }
+  function syncTtsUi() {
+    var st = $("tts-status");
+    if (st) { st.textContent = ttsStatusText(); }
+    var b = $("tts-auto");
+    if (b) {
+      b.textContent = state.tts.chain ? "⏹ 연속 정지" : "🔁 연속 재생";
+      if (state.tts.chain) { b.classList.add("on"); } else { b.classList.remove("on"); }
+    }
+    var sp = $("tts-speak");
+    if (sp) { sp.textContent = state.tts.speaking ? "🔊 읽는 중…" : "🔊 듣기"; }
+    var sup = ttsSupported();
+    var ids = ["tts-speak", "tts-stop", "tts-auto"];
+    for (var i = 0; i < ids.length; i++) {
+      var el = $(ids[i]);
+      if (el) { el.disabled = !sup; }
+    }
+  }
+  function ttsStop() {
+    state.tts.token = (state.tts.token || 0) + 1;
+    state.tts.chain = false;
+    state.tts.speaking = false;
+    if (state.tts.timer) { clearTimeout(state.tts.timer); state.tts.timer = 0; }
+    try { if (ttsSupported() && window.speechSynthesis.cancel) { window.speechSynthesis.cancel(); } } catch (e) { }
+    try { syncTtsUi(); } catch (e2) { }
+  }
+  function ttsSpeakOne(text, token, onEnd) {
+    if (!ttsSupported()) { return false; }
+    try {
+      var synth = window.speechSynthesis;
+      try { if (synth.cancel) { synth.cancel(); } } catch (e0) { }
+      var u = new window.SpeechSynthesisUtterance(String(text || ""));
+      u.lang = "ko-KR";
+      u.rate = state.tts.rate || 1;
+      u.pitch = 1;
+      var done = false;
+      function fin() {
+        if (done) { return; }
+        done = true;
+        if (token !== state.tts.token) { return; }
+        if (onEnd) { onEnd(); }
+      }
+      u.onend = fin;
+      u.onerror = fin;
+      state.tts.speaking = true;
+      synth.speak(u);
+      syncTtsUi();
+      return true;
+    } catch (e) { state.tts.speaking = false; return false; }
+  }
+  function ttsCardTexts(c) {
+    if (c.kind === "ox") {
+      var corr = c.ans === "O" ? c.statement : (c.fix || c.statement);
+      return {
+        front: "핵심 쟁점, " + c.topic + ". " + c.statement,
+        back: "정답은 " + (c.ans === "O" ? "오" : "엑스") + "입니다. " + corr + " " + (c.note || "")
+      };
+    }
+    var subq = (c.subqs || []).join(" ");
+    return {
+      front: "2차 핵심 쟁점, " + c.topic + ". " + subq,
+      back: "모범 포인트. " + (c.reviewPoints || []).join(" ") + " 필수 키워드. " + (c.kws || []).join(", ") + "."
+    };
+  }
+  function ttsCurrentText() {
+    var F = state.flash;
+    var deck = flashDeck();
+    var c = deck[F.i];
+    if (!c) { return null; }
+    if (c.kind === "es" && F.ret) {
+      var q = essayById(c.qid);
+      return c.topic + ". 모범답안. " + (q ? q.modelAnswer : (c.title || ""));
+    }
+    var t = ttsCardTexts(c);
+    return F.flipped ? t.back : t.front;
+  }
+  function ttsSpeakCurrent() {
+    if (!ttsSupported()) { toast("이 기기에서는 음성 읽기를 지원하지 않습니다."); return; }
+    if (state.tts.chain || state.tts.speaking) { ttsStop(); return; }
+    var txt = ttsCurrentText();
+    if (!txt) { return; }
+    state.tts.token = (state.tts.token || 0) + 1;
+    var token = state.tts.token;
+    var ok2 = ttsSpeakOne(txt, token, function () { state.tts.speaking = false; syncTtsUi(); });
+    if (!ok2) { toast("음성 읽기를 시작하지 못했습니다."); }
+  }
+  function ttsStartChain() {
+    if (!ttsSupported()) { toast("이 기기에서는 음성 읽기를 지원하지 않습니다."); return; }
+    if (state.tts.chain) { ttsStop(); return; }
+    var deck = flashDeck();
+    if (!deck.length) { toast("읽을 카드가 없습니다."); return; }
+    state.tts.token = (state.tts.token || 0) + 1;
+    state.tts.chain = true;
+    state.tts.speaking = false;
+    var token = state.tts.token;
+    var F = state.flash;
+    F.flipped = false; F.rev = {}; F.i = 0;
+    render();
+    ttsChainStep(token, F.i, "front");
+  }
+  function ttsChainStep(token, idx, phase) {
+    if (token !== state.tts.token || !state.tts.chain) { return; }
+    var F = state.flash;
+    var deck = flashDeck();
+    if (!deck.length) { ttsStop(); return; }
+    if (idx >= deck.length) {
+      state.tts.chain = false; state.tts.speaking = false; syncTtsUi();
+      toast("연속 재생이 끝났습니다 — " + deck.length + "장 완료.");
+      return;
+    }
+    var c = deck[idx];
+    if (F.i !== idx) { F.i = idx; F.flipped = false; F.rev = {}; render(); }
+    var recall = c.kind === "es" && F.ret;
+    if (recall) {
+      if (phase === "front") {
+        var q = essayById(c.qid);
+        ttsSpeakOne(c.topic + ". 모범답안. " + (q ? q.modelAnswer : ""), token, function () {
+          state.tts.timer = setTimeout(function () { ttsChainStep(token, idx + 1, "front"); }, state.tts.gapBack || 1300);
+        });
+      }
+      return;
+    }
+    var texts = ttsCardTexts(c);
+    if (phase === "front") {
+      ttsSpeakOne(texts.front, token, function () {
+        state.tts.timer = setTimeout(function () {
+          if (token !== state.tts.token || !state.tts.chain) { return; }
+          F.flipped = true;
+          var sc = $("fc-scene");
+          if (sc) { sc.classList.add("flipped"); }
+          ttsChainStep(token, idx, "back");
+        }, state.tts.gapFront || 1100);
+      });
+    } else {
+      ttsSpeakOne(texts.back, token, function () {
+        state.tts.timer = setTimeout(function () { ttsChainStep(token, idx + 1, "front"); }, state.tts.gapBack || 1300);
+      });
+    }
+  }
+  function ttsBarHtml() {
+    var sup = ttsSupported();
+    var rate = state.tts.rate || 1;
+    var h = '<div class="tts-bar" id="tts-bar">';
+    h += '<div class="tts-btns">';
+    h += '<button type="button" class="tts-btn" id="tts-speak" data-act="tts-speak"' + (sup ? "" : " disabled") + ">🔊 듣기</button>";
+    h += '<button type="button" class="tts-btn" id="tts-stop" data-act="tts-stop"' + (sup ? "" : " disabled") + ">⏹ 정지</button>";
+    h += '<button type="button" class="tts-btn' + (state.tts.chain ? " on" : "") + '" id="tts-auto" data-act="tts-auto"' + (sup ? "" : " disabled") + ">" + (state.tts.chain ? "⏹ 연속 정지" : "🔁 연속 재생") + "</button>";
+    h += '<span class="tts-status" id="tts-status">' + esc(ttsStatusText()) + "</span>";
+    h += "</div>";
+    h += '<div class="tts-rates"><span class="tts-lab">속도</span>';
+    [["0.8", "0.8x"], ["1", "1.0x"], ["1.25", "1.25x"], ["1.5", "1.5x"]].forEach(function (r) {
+      var on = Math.abs(parseFloat(r[0]) - rate) < 0.001;
+      h += '<button type="button" class="tts-rate' + (on ? " on" : "") + '" data-act="tts-rate" data-r="' + r[0] + '">' + r[1] + "</button>";
+    });
+    h += "</div>";
+    if (!sup) {
+      h += '<div class="tts-fallback">이 기기/브라우저에서는 음성 읽기(speechSynthesis)를 지원하지 않아 버튼이 비활성화됩니다. Safari·Chrome 최신 버전에서 화면을 켠 상태로 열면 한국어 음성으로 들을 수 있습니다. (일부 iPhone은 설정 → 손쉬운 사용 → 콘텐츠 말하기에서 음성이 필요합니다.)</div>';
+    }
+    h += "</div>";
+    return h;
+  }
+
+  /* ---------- 2차 3단 인출 모드 ---------- */
+  function essaySections(q) {
+    var text = String(q && q.modelAnswer || "").replace(/\r\n/g, "\n");
+    var lines = text.split("\n").map(function (s) { return s.replace(/^\s+|\s+$/g, ""); }).filter(function (s) { return !!s; });
+    var romanRe = /^([ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+\.|[IVX]+\.)\s*(.*)$/;
+    var secs = [], cur = null;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      var m = romanRe.exec(line);
+      if (m) { cur = { num: m[1], head: m[2] || "", body: [] }; secs.push(cur); continue; }
+      if (!cur) { cur = { num: "", head: "", body: [] }; secs.push(cur); }
+      cur.body.push(line);
+    }
+    if (!secs.length && lines.length) { secs.push({ num: "", head: "본문", body: lines }); }
+    return secs;
+  }
+  function essayOutlineItems(q) {
+    var secs = essaySections(q);
+    var items = [];
+    for (var i = 0; i < secs.length; i++) {
+      var s = secs[i];
+      if (s.num || s.head) {
+        items.push({ num: s.num || "•", text: s.head || (s.body[0] || "").slice(0, 40), lv: 0 });
+      }
+      for (var j = 0; j < s.body.length; j++) {
+        var m = /^(\d+\.|[가-힣]\.)\s*(.+)$/.exec(s.body[j]);
+        if (m) { items.push({ num: m[1], text: m[2], lv: 1 }); }
+      }
+    }
+    if (!items.length) {
+      (q.rubric || []).forEach(function (r, idx) { items.push({ num: (idx + 1) + ".", text: r.name, lv: 0 }); });
+    }
+    return items;
+  }
+  function essayKeywordVariants(q) {
+    var vs = [];
+    (q.rubric || []).forEach(function (r) {
+      (r.keywords || []).forEach(function (k) {
+        String(k).split("/").forEach(function (v) {
+          v = v.replace(/^\s+|\s+$/g, "");
+          if (v.length >= 2 && vs.indexOf(v) < 0) { vs.push(v); }
+        });
+      });
+    });
+    vs.sort(function (a, b) { return b.length - a.length; });
+    return vs;
+  }
+  function clozeMarks(text, variants) {
+    var used = {}, marks = [];
+    for (var i = 0; i < variants.length; i++) {
+      var v = variants[i], idx = 0, hit = 0;
+      while (hit < 3) {
+        var pos = text.indexOf(v, idx);
+        if (pos < 0) { break; }
+        var free = true;
+        for (var j = pos; j < pos + v.length; j++) { if (used[j]) { free = false; break; } }
+        if (free) {
+          marks.push({ start: pos, end: pos + v.length, kw: v });
+          for (var j2 = pos; j2 < pos + v.length; j2++) { used[j2] = 1; }
+          hit++;
+        }
+        idx = pos + v.length;
+      }
+    }
+    marks.sort(function (a, b) { return a.start - b.start; });
+    return marks;
+  }
+  function clozePanel(q) {
+    var text = String(q.modelAnswer || "").replace(/\r\n/g, "\n");
+    var marks = clozeMarks(text, essayKeywordVariants(q));
+    var rev = state.flash.rev || {};
+    var allOn = !!rev["clz:*"];
+    var h = "", markIdx = 0;
+    function segHtml(from, to) {
+      var out = "", cur = from;
+      while (markIdx < marks.length) {
+        var m = marks[markIdx];
+        if (m.end <= from) { markIdx++; continue; }
+        if (m.start >= to) { break; }
+        if (m.start > cur) { out += esc(text.slice(cur, m.start)); }
+        var on = allOn || !!rev["clz:" + markIdx];
+        out += '<span class="rc-blank' + (on ? " on" : "") + '" role="button" tabindex="0" data-act="rc-reveal" data-k="clz:' + markIdx + '">' + (on ? esc(m.kw) : "[&nbsp;_____&nbsp;]") + "</span>";
+        cur = m.end;
+        markIdx++;
+      }
+      if (cur < to) { out += esc(text.slice(cur, to)); }
+      return out;
+    }
+    var lines = text.split("\n");
+    var off = 0;
+    for (var li = 0; li < lines.length; li++) {
+      var line = lines[li];
+      if (line.replace(/\s/g, "").length) {
+        h += '<div class="rc-line">' + segHtml(off, off + line.length) + "</div>";
+      }
+      off += line.length + 1;
+    }
+    return { html: h, count: marks.length };
+  }
+  function renderRecallHtml(c) {
+    var q = essayById(c.qid);
+    var F = state.flash;
+    var mode = F.ret || "outline";
+    var rev = F.rev || {};
+    var h = '<div class="rc-panel" id="rc-panel">';
+    h += '<div class="rc-head">';
+    h += '<span class="fc-b s2">2차 · ' + esc(c.subjName) + "</span>";
+    h += '<span class="fc-b topic">' + esc(c.topic) + "</span>";
+    h += '<span class="fc-b type">' + c.points + "점</span>";
+    h += "</div>";
+    if (!q) { h += '<p class="rc-hint">문항을 찾을 수 없습니다.</p></div>'; return h; }
+    if (mode === "outline") {
+      var items = essayOutlineItems(q);
+      h += '<div class="rc-kicker">목차 인출 · ' + esc(q.topic) + "</div>";
+      h += '<div class="rc-hint">번호만 보고 목차(소제목)를 떠올린 뒤, 항목을 탭해 하나씩 확인하세요.</div>';
+      h += '<div class="rc-tools"><button type="button" class="rc-tool" data-act="rc-all" data-kind="outline" data-show="1">목차 모두 보기</button><button type="button" class="rc-tool" data-act="rc-all" data-kind="outline" data-show="0">목차 다시 가리기</button></div>';
+      h += '<div class="rc-list">';
+      for (var i = 0; i < items.length; i++) {
+        var on = !!rev["out:" + i] || !!rev["out:*"];
+        h += '<button type="button" class="rc-item' + (items[i].lv ? " lv1" : "") + (on ? "" : " hid") + '" data-act="rc-reveal" data-k="out:' + i + '">';
+        h += '<span class="rc-num">' + esc(items[i].num) + "</span>";
+        h += '<span class="rc-txt">' + (on ? esc(items[i].text) : "탭해서 보기") + "</span></button>";
+      }
+      h += "</div>";
+    } else if (mode === "cloze") {
+      var cl = clozePanel(q);
+      h += '<div class="rc-kicker">핵심 키워드 빈칸 · 빈칸 ' + cl.count + "개</div>";
+      h += '<div class="rc-hint">모범답안에서 핵심 용어를 가렸습니다. 빈칸을 하나씩 탭해 정답을 확인하세요.</div>';
+      h += '<div class="rc-tools"><button type="button" class="rc-tool" data-act="rc-all" data-kind="clz" data-show="1">정답 모두 보기</button><button type="button" class="rc-tool" data-act="rc-all" data-kind="clz" data-show="0">빈칸 다시 가리기</button></div>';
+      h += '<div class="rc-body">' + cl.html + "</div>";
+    } else {
+      var secs = essaySections(q);
+      h += '<div class="rc-kicker">본문 인출 · ' + esc(q.topic) + "</div>";
+      h += '<div class="rc-hint">목차만 남기고 본문을 가렸습니다. 각 목차의 본문을 떠올린 뒤 탭해서 확인하세요.</div>';
+      h += '<div class="rc-tools"><button type="button" class="rc-tool" data-act="rc-all" data-kind="body" data-show="1">본문 모두 보기</button><button type="button" class="rc-tool" data-act="rc-all" data-kind="body" data-show="0">본문 다시 가리기</button></div>';
+      for (var s = 0; s < secs.length; s++) {
+        var sec = secs[s];
+        var son = !!rev["body:" + s] || !!rev["body:*"];
+        h += '<div class="rc-sec">';
+        h += '<div class="rc-sec-head"><span class="rc-num">' + esc(sec.num || "•") + "</span><span>" + esc(sec.head || "본문") + "</span></div>";
+        if (son) {
+          h += '<div class="rc-bodytxt" role="button" tabindex="0" data-act="rc-reveal" data-k="body:' + s + '">' + esc(sec.body.join("\n")) + "</div>";
+        } else {
+          h += '<button type="button" class="rc-hidebtn" data-act="rc-reveal" data-k="body:' + s + '">탭해서 본문 보기 (' + sec.body.length + "문단)</button>";
+        }
+        h += "</div>";
+      }
+    }
+    h += "</div>";
+    return h;
+  }
+  function rcReveal(key) {
+    if (!key) { return; }
+    var rev = state.flash.rev || (state.flash.rev = {});
+    rev[key] = !rev[key];
+    render();
+  }
+  function rcMode(v) {
+    ttsStop();
+    state.flash.ret = v || "";
+    state.flash.rev = {};
+    render();
+  }
+  function rcAll(kind, show) {
+    var rev = state.flash.rev || (state.flash.rev = {});
+    var key = kind === "outline" ? "out" : kind;
+    var prefix = key + ":";
+    for (var k in rev) {
+      if (rev.hasOwnProperty(k) && k.indexOf(prefix) === 0) { delete rev[k]; }
+    }
+    if (show) { rev[key + ":*"] = true; }
+    render();
+  }
+
+  /* ---------- 플래시 카드 동작 ---------- */
+  function cardStatusTag(bucket) {
+    if (!bucket) { return "미평가"; }
+    return FC_BUCKET_LABEL[bucket] || "미평가";
+  }
+  function dueShort(ms) {
+    var iso = isoOf(new Date(ms));
+    var today = todayISO();
+    if (iso === today) { return "오늘"; }
+    if (iso === addDays(today, 1)) { return "내일"; }
+    var d = Math.round((new Date(iso + "T00:00:00").getTime() - new Date(today + "T00:00:00").getTime()) / SRS_DAY);
+    return fmtDate(iso) + " (" + d + "일 후)";
+  }
+  function srsLineHtml(cardId) {
+    var m = cardMeta(cardId);
+    if (!m) { return '<div class="fc-srsline">아직 평가 전 · 아래에서 평가하면 다음 복습일이 정해집니다.</div>'; }
+    if (m.s === "again") { return '<div class="fc-srsline">🔄 다음 복습 · 이번 세션 다시 (간격 0일 · 연속 0회)</div>'; }
+    if (!m.dueAt) { return '<div class="fc-srsline">🔄 상태 · ' + esc(FC_BUCKET_LABEL[bucketOf(m.s)] || m.s) + " · 다음 복습일 미정</div>"; }
+    return '<div class="fc-srsline">🔄 다음 복습 · ' + esc(dueShort(m.dueAt)) + " · 간격 " + m.interval + "일 · 연속 " + m.reps + "회 · 난이도 " + m.ease + "</div>";
+  }
+  function flashFrontHtml(c) {
+    var h = "";
+    if (c.kind === "ox") {
+      h += '<div class="fc-badges">';
+      h += '<span class="fc-b s1">1차 · ' + esc(c.subjName) + "</span>";
+      h += '<span class="fc-b topic">' + esc(c.topic) + "</span>";
+      h += '<span class="fc-b type">O/X 선지</span>';
+      for (var i = 0; i < c.traps.length && i < 2; i++) {
+        h += '<span class="fc-b tp">함정 ' + c.traps[i] + " · " + esc(c.trapNames[i]) + "</span>";
+      }
+      h += "</div>";
+      h += '<div class="fc-kicker">이 선지, 옳을까요? · O / X</div>';
+      h += '<div class="fc-stmt">' + esc(c.statement) + "</div>";
+      if (c.src) { h += '<div class="fc-hintrow">조문 힌트 · ' + esc(c.src) + "</div>"; }
+    } else {
+      h += '<div class="fc-badges">';
+      h += '<span class="fc-b s2">2차 · ' + esc(c.subjName) + "</span>";
+      h += '<span class="fc-b topic">' + esc(c.topic) + "</span>";
+      h += '<span class="fc-b type">' + c.points + "점 · " + esc(c.qtype || "서술형") + "</span>";
+      h += "</div>";
+      h += '<div class="fc-kicker">핵심 쟁점</div>';
+      h += '<div class="fc-topic">' + esc(c.topic) + "</div>";
+      if (c.subqs && c.subqs.length) {
+        h += '<ul class="fc-subqs">';
+        for (var j = 0; j < c.subqs.length; j++) {
+          var sb = c.subqs[j];
+          var m = /^(\d\))\s*([\s\S]*)$/.exec(sb);
+          h += "<li><b>" + esc(m ? m[1] : (j + 1) + ")") + "</b><span>" + esc(m ? m[2] : sb) + "</span></li>";
+        }
+        h += "</ul>";
+      } else if (c.title) {
+        h += '<div class="fc-stmt" style="font-size:13.5px;font-weight:500">' + esc(c.title) + "</div>";
+      }
+      h += '<div class="fc-hintrow">' + c.points + "점 문항 · 핵심 키워드 " + c.kws.length + "개 · 소문항 " + (c.subqs ? c.subqs.length : 0) + "개</div>";
+    }
+    h += '<div class="fc-flipnote" id="fc-flipnote">탭 / 스페이스 — 뒷면 보기</div>';
+    return h;
+  }
+  function flashBackHtml(c, cardId) {
+    var h = "";
+    var bucket = cardState(cardId);
+    var tag = '<small>내 평가 · ' + esc(cardStatusTag(bucket)) + "</small>";
+    if (c.kind === "ox") {
+      var ok = c.ans === "O";
+      h += '<div class="fc-verdict ' + (ok ? "ok" : "no") + '"><b>' + esc(c.ans) + "</b>" + (ok ? "정답 O — 맞는 문장입니다" : "정답 X — 틀린 문장입니다") + tag + "</div>";
+      h += '<div class="fc-correct"><span class="fc-lab">바른 문장</span>' + esc(ok ? c.statement : (c.fix || c.statement)) + "</div>";
+      h += '<div class="fc-blk"><span class="fc-lab">함정 포인트</span><div class="fc-kws">';
+      for (var i = 0; i < c.traps.length; i++) {
+        h += '<span class="fc-b tp" style="font-weight:800">' + c.traps[i] + ". " + esc(c.trapNames[i]) + "</span>";
+      }
+      if (!c.traps.length) { h += '<span class="fc-b topic">함정 유형 미표시</span>'; }
+      h += "</div>";
+      var t0 = c.traps.length ? TRAPS[c.traps[0] - 1] : null;
+      if (t0) {
+        h += '<div class="fc-trapnote">' + esc(t0.key || "") + (t0.desc ? " — " + esc(t0.desc) : "") + "</div>";
+        if (t0.how) { h += '<div class="fc-trapnote">' + esc(t0.how) + "</div>"; }
+      }
+      if (c.trap) { h += '<div class="fc-trapnote"><b>흔한 함정 선지:</b> ' + esc(c.trap) + "</div>"; }
+      h += "</div>";
+      h += '<div class="fc-blk"><span class="fc-lab">필수 키워드</span><div class="fc-kws">';
+      for (var k = 0; k < c.kws.length; k++) {
+        h += '<span class="fc-kw' + (k === 0 && c.src ? " st" : "") + '">' + esc(c.kws[k]) + "</span>";
+      }
+      h += "</div></div>";
+      h += '<div class="fc-blk"><span class="fc-lab">해설 요약</span><p class="fc-txt">' + esc(c.note) + "</p></div>";
+    } else {
+      h += '<div class="fc-verdict key"><b>요지</b>모범 포인트 ' + c.reviewPoints.length + "개 · 키워드 " + c.kws.length + "개" + tag + "</div>";
+      if (c.reviewPoints.length) {
+        h += '<ul class="fc-reviewlist">';
+        for (var r = 0; r < c.reviewPoints.length; r++) { h += "<li>" + esc(c.reviewPoints[r]) + "</li>"; }
+        h += "</ul>";
+      }
+      h += '<div class="fc-blk"><span class="fc-lab">필수 키워드</span><div class="fc-kws">';
+      for (var k2 = 0; k2 < c.kws.length; k2++) { h += '<span class="fc-kw">' + esc(c.kws[k2]) + "</span>"; }
+      for (var s2 = 0; s2 < c.statutes.length && s2 < 8; s2++) { h += '<span class="fc-kw st">' + esc(c.statutes[s2]) + "</span>"; }
+      h += "</div></div>";
+      h += '<div class="fc-blk"><span class="fc-lab">관련 해설 · 채점 포인트</span>';
+      for (var rr = 0; rr < c.rubric.length; rr++) {
+        var rub = c.rubric[rr];
+        h += '<div class="fc-rub"><b>' + esc(rub.name) + "</b>" + (rub.guide ? " — " + esc(rub.guide) : "") + "</div>";
+      }
+      h += "</div>";
+    }
+    h += srsLineHtml(cardId);
+    return h;
+  }
+  function flashCardHtml(c, F, cardId) {
+    var h = '<div class="fc-scene' + (F.flipped ? " flipped" : "") + '" id="fc-scene" data-act="flash-flip" role="button" tabindex="0" aria-label="플래시 카드 — 탭하거나 스페이스로 뒤집기">';
+    h += '<div class="fc-inner" id="fc-inner">';
+    h += '<div class="fc-face fc-front" id="fc-front">' + flashFrontHtml(c) + "</div>";
+    h += '<div class="fc-face fc-back" id="fc-back">' + flashBackHtml(c, cardId) + "</div>";
+    h += "</div></div>";
+    return h;
+  }
+  function retModesHtml(c) {
+    var F = state.flash;
+    var modes = [["", "🃏 카드"], ["outline", "목차 인출"], ["cloze", "키워드 빈칸"], ["body", "본문 인출"]];
+    var cur = F.ret || "";
+    var h = '<div class="rc-modes" role="tablist" aria-label="2차 인출 모드">';
+    for (var i = 0; i < modes.length; i++) {
+      h += '<button type="button" role="tab" class="' + (cur === modes[i][0] ? "on" : "") + '" data-act="rc-mode" data-mode="' + modes[i][0] + '">' + modes[i][1] + "</button>";
+    }
+    h += "</div>";
+    return h;
+  }
+  function todayBarHtml() {
+    var tc = flashTodayCounts();
+    var F = state.flash;
+    var h = '<div class="today-rev fc-today">';
+    h += '<div class="tr-main"><div class="tr-top"><b>오늘의 복습</b><span class="tr-badge' + (tc.due ? " hot" : "") + '">' + tc.due + '장</span></div>';
+    h += '<div class="mini">간격 반복(SRS) 도래 ' + tc.due + '장 · 미학습 ' + tc.fresh + "장</div></div>";
+    h += '<div class="tr-btns">';
+    h += '<button class="btn sm primary" type="button" data-act="flash-today" data-mode="due">복습 시작</button>';
+    h += '<button class="btn sm ghost" type="button" data-act="flash-today" data-mode="five">오늘 5장 시작</button>';
+    h += "</div></div>";
+    return h;
+  }
+  function renderFlashHtml() {
+    var F = state.flash;
+    var all = flashCards();
+    var i;
+    var h = "";
+    h += todayBarHtml();
+    h += '<div class="fc-filter">';
+    h += '<div class="fc-frow"><span class="fc-flab">구분</span>';
+    var scopes = [["all", "전체", all.length], ["ox", "1차", 0], ["es", "2차", 0]];
+    for (i = 0; i < all.length; i++) { if (all[i].kind === "ox") { scopes[1][2]++; } else { scopes[2][2]++; } }
+    scopes.forEach(function (x) {
+      h += '<button type="button" class="fc-chip' + (F.scope === x[0] && !F.today ? " on" : "") + '" data-act="flash-filter" data-f="scope" data-v="' + x[0] + '">' + x[1] + '<span class="n">' + x[2] + "</span></button>";
+    });
+    h += "</div>";
+    h += '<div class="fc-frow"><span class="fc-flab">과목</span>';
+    h += '<button type="button" class="fc-chip' + (F.subj === "all" && !F.today ? " on" : "") + '" data-act="flash-filter" data-f="subj" data-v="all">전체</button>';
+    flashSubjects().forEach(function (s) {
+      var n = 0;
+      for (i = 0; i < all.length; i++) { if (all[i].subj === s.key) { n++; } }
+      h += '<button type="button" class="fc-chip' + (F.subj === s.key && !F.today ? " on" : "") + '" data-act="flash-filter" data-f="subj" data-v="' + esc(s.key) + '">' + esc(s.name) + '<span class="n">' + n + "</span></button>";
+    });
+    h += "</div>";
+    var base = all.filter(function (c) { return flashBasePass(c, F); });
+    var cNew = 0, cWeak = 0, cWrong = 0, cVuln = 0;
+    base.forEach(function (c) {
+      var b = cardState(c.id);
+      var lw = cardLinkedWrong(c);
+      if (!b) { cNew++; }
+      if (b === "conf" || b === "unk") { cWeak++; }
+      if (lw) { cWrong++; }
+      if (b === "conf" || b === "unk" || lw) { cVuln++; }
+    });
+    h += '<div class="fc-frow"><span class="fc-flab">상태</span>';
+    var stats = [["all", "전체", base.length], ["new", "미학습", cNew], ["weak", "헷갈림·모름", cWeak], ["wrong", "오답 연동", cWrong]];
+    stats.forEach(function (x) {
+      h += '<button type="button" class="fc-chip' + (F.status === x[0] && !F.vuln && !F.today ? " on" : "") + '" data-act="flash-filter" data-f="status" data-v="' + x[0] + '">' + x[1] + '<span class="n">' + x[2] + "</span></button>";
+    });
+    if (F.vuln) {
+      h += '<button type="button" class="fc-chip on" data-act="flash-vuln" title="누르면 취약 필터 해제">취약만<span class="n">' + cVuln + "</span> ✕</button>";
+    }
+    h += "</div>";
+    var tlab = flashTopicLabel(F);
+    if (tlab || F.today) {
+      h += '<div class="fc-frow"><span class="fc-flab">진행</span>';
+      if (F.today) {
+        h += '<button type="button" class="fc-chip on" data-act="flash-today-clear">' + (F.today === "due" ? "오늘의 복습" : "오늘 5장") + ' ✕</button>';
+      }
+      if (tlab) {
+        h += '<button type="button" class="fc-chip on" data-act="flash-topic-clear" title="쟁점 필터 해제">' + esc(tlab) + " ✕</button>";
+      }
+      h += "</div>";
+    }
+    h += "</div>";
+
+    var deck = flashDeck();
+    if (!deck.length) {
+      h += '<div class="card fc-empty"><span class="fc-kicker">조건에 맞는 카드가 없습니다</span>';
+      h += '<p class="fc-txt" style="margin-top:6px">' + (F.vuln ? "취약(헷갈림·모름 또는 오답 연동) 카드가 아직 없습니다. 먼저 카드를 평가하거나 1차·2차 문제를 풀어 보세요." : (F.today === "due" ? "오늘 복습 도래 카드가 없습니다. ‘오늘 5장 시작’으로 가볍게 시작해 보세요." : "필터를 바꾸거나 필터를 초기화해 보세요.")) + "</p>";
+      h += '<div class="btnrow"><button class="btn sm ghost" type="button" data-act="flash-reset">필터 초기화</button><button class="btn sm primary" type="button" data-act="flash-today" data-mode="five">오늘 5장 시작</button></div></div>';
+      return h;
+    }
+    if (F.i >= deck.length) { F.i = deck.length - 1; }
+    if (F.i < 0) { F.i = 0; }
+    var c = deck[F.i];
+    var meta = cardMeta(c.id);
+    var bucket = meta ? bucketOf(meta.s) : "";
+    var pct = Math.round((F.i + 1) / deck.length * 100);
+    var title = tlab || (F.scope === "es" ? "2차 서술형 카드" : (F.scope === "ox" ? "1차 O/X 카드" : (F.today === "due" ? "오늘의 복습" : (F.today === "five" ? "오늘 5장" : "전체 카드 덱"))));
+    h += '<div class="fc-deckinfo"><b>' + esc(title) + '</b><span class="mini">' + (F.i + 1) + " / " + deck.length + "장</span></div>";
+    h += '<div class="fc-prog"><i style="width:' + pct + '%"></i></div>';
+
+    if (c.kind === "es") { h += retModesHtml(c); }
+    h += ttsBarHtml();
+
+    if (c.kind === "es" && F.ret) {
+      h += renderRecallHtml(c);
+    } else {
+      h += flashCardHtml(c, F, c.id);
+    }
+
+    var reps = meta ? (meta.reps || 0) : 0;
+    var pGood = SRS_GOOD[Math.min(reps, 3)], pEasy = SRS_EASY[Math.min(reps, 3)];
+    h += '<div class="fc-rate">';
+    h += '<button type="button" class="again' + (meta && meta.s === "again" ? " on" : "") + '" data-act="flash-rate" data-v="again">다시<small>이번 세션</small></button>';
+    h += '<button type="button" class="hard' + (meta && meta.s === "hard" ? " on" : "") + '" data-act="flash-rate" data-v="hard">어려움<small>+1일</small></button>';
+    h += '<button type="button" class="good' + (meta && meta.s === "good" ? " on" : "") + '" data-act="flash-rate" data-v="good">보통<small>+' + pGood + "일</small></button>";
+    h += '<button type="button" class="easy' + (meta && meta.s === "easy" ? " on" : "") + '" data-act="flash-rate" data-v="easy">쉬움<small>+' + pEasy + "일</small></button>";
+    h += "</div>";
+    h += '<div class="fc-nav">';
+    h += '<button class="btn ghost" type="button" data-act="flash-prev"' + (F.i === 0 ? ' style="opacity:.55"' : "") + ">← 이전</button>";
+    h += '<button class="btn ghost" type="button" data-act="flash-next"' + (F.i >= deck.length - 1 ? ' style="opacity:.55"' : "") + ">다음 →</button>";
+    h += '<button class="btn ghost" type="button" data-act="flash-shuffle">🔀 카드 섞기</button>';
+    h += '<button class="btn ghost" type="button" data-act="flash-vuln">♻ 취약 카드만 다시 돌리기</button>';
+    h += "</div>";
+
+    var kn = 0, cf = 0, un = 0, rated = 0, dueN = 0;
+    var today = todayISO();
+    for (i = 0; i < all.length; i++) {
+      var mm = cardMeta(all[i].id);
+      if (mm) {
+        rated++;
+        var bb = bucketOf(mm.s);
+        if (bb === "know") { kn++; } else if (bb === "conf") { cf++; } else { un++; }
+        if (mm.dueAt && isoOf(new Date(mm.dueAt)) <= today) { dueN++; }
+      }
+    }
+    h += '<div class="fc-foot"><div class="fc-marks">';
+    h += '<span class="fc-mark"><i style="background:#0f8a63"></i>알고 있음 ' + kn + "</span>";
+    h += '<span class="fc-mark"><i style="background:#e07b1a"></i>헷갈림 ' + cf + "</span>";
+    h += '<span class="fc-mark"><i style="background:#d6453d"></i>모름 ' + un + "</span>";
+    h += '<span class="fc-mark"><i style="background:#9aa3b8"></i>미학습 ' + (all.length - rated) + "</span>";
+    h += '<span class="fc-mark"><i style="background:#2f6bed"></i>오늘 복습 ' + dueN + "</span>";
+    h += "</div><span>키보드: Space 뒤집기 · 1 다시 / 2 어려움 / 3 보통 / 4 쉬움</span></div>";
+    return h;
+  }
+
+  function fitFlipCard() {
+    var sc = $("fc-scene");
+    if (!sc) { return; }
+    var inner = $("fc-inner"), fr = $("fc-front"), bk = $("fc-back");
+    if (!inner || !fr || !bk) { return; }
+    var h2 = 260;
+    try {
+      var h1 = fr.scrollHeight || 0, hb = bk.scrollHeight || 0;
+      if (h1 > h2) { h2 = h1; }
+      if (hb > h2) { h2 = hb; }
+    } catch (e) { }
+    inner.style.height = h2 + "px";
+    sc.style.height = h2 + "px";
+  }
+  function setFlashFlipped(v) {
+    state.flash.flipped = !!v;
+    var sc = $("fc-scene");
+    if (sc) {
+      if (v) { sc.classList.add("flipped"); } else { sc.classList.remove("flipped"); }
+      var note = $("fc-flipnote");
+      if (note) { note.textContent = v ? "탭 / 스페이스 — 앞면 보기" : "탭 / 스페이스 — 뒷면 보기"; }
+    }
+  }
+  function flipFlashCard() {
+    var sc = $("fc-scene");
+    if (!sc) { return; }
+    ttsStop();
+    setFlashFlipped(!state.flash.flipped);
+  }
+  function rateFlash(v) {
+    var F = state.flash;
+    var deck = flashDeck();
+    if (!deck.length) { return; }
+    var c = deck[F.i];
+    if (!c) { return; }
+    ttsStop();
+    var ids = [];
+    for (var i = 0; i < deck.length; i++) { ids.push(deck[i].id); }
+    if (!F.order || !F.order.length) { F.order = ids.slice(); }
+    var rec = srsApply(c.id, v);
+    F.rev = {};
+    if (v === "again") {
+      F.keep = F.keep || {};
+      F.keep[c.id] = 1;
+      var ord = [];
+      for (i = 0; i < F.order.length; i++) { if (F.order[i] !== c.id) { ord.push(F.order[i]); } }
+      ord.push(c.id);
+      F.order = ord;
+      if (F.i >= deck.length - 1 && deck.length > 1) { F.i = 0; }
+    } else {
+      if (F.i < deck.length - 1) { F.i++; }
+    }
+    F.flipped = false;
+    render();
+    if (v === "again") { toast("‘다시’ 저장 · 이번 세션 끝에 다시 나옵니다."); }
+    else { toast("‘" + (FC_RATE_LABEL[v] || v) + "’ 저장 · 다음 복습 +" + (rec ? rec.interval : 0) + "일"); }
+  }
+  function flashMove(d) {
+    var F = state.flash;
+    var deck = flashDeck();
+    if (!deck.length) { return; }
+    ttsStop();
+    F.flipped = false;
+    F.rev = {};
+    if (d < 0 && F.i > 0) { F.i--; }
+    else if (d > 0 && F.i < deck.length - 1) { F.i++; }
+    render();
+  }
+  function clearTodayMode(F) {
+    F.today = ""; F.fiveIds = []; F.keep = {}; F.order = [];
+  }
+  function setFlashFilter(f, v) {
+    var F = state.flash;
+    ttsStop();
+    if (f === "scope") {
+      F.scope = v;
+      if (F.subj !== "all" && v !== "all") {
+        var si = flashSubjInfo(F.subj);
+        if (si && si.scope !== v) { F.subj = "all"; }
+      }
+    } else if (f === "subj") {
+      F.subj = v;
+      var info = flashSubjInfo(v);
+      if (info && F.scope !== "all" && info.scope !== F.scope) { F.scope = "all"; }
+    } else if (f === "status") {
+      F.status = v;
+      F.vuln = false;
+    }
+    clearTodayMode(F);
+    F.rev = {};
+    F.i = 0;
+    F.flipped = false;
+    render();
+  }
+  function shuffleFlash() {
+    var F = state.flash;
+    var deck = flashDeck();
+    if (!deck.length) { toast("섞을 카드가 없습니다."); return; }
+    ttsStop();
+    var ids = deck.map(function (c) { return c.id; });
+    shuffle(ids);
+    F.order = ids;
+    F.i = 0;
+    F.flipped = false;
+    F.rev = {};
+    render();
+    toast("카드 " + ids.length + "장을 섞었습니다.");
+  }
+  function flashVulnToggle() {
+    var F = state.flash;
+    if (F.vuln) {
+      F.vuln = false; F.i = 0; F.flipped = false; render();
+      toast("취약 필터를 해제했습니다.");
+      return;
+    }
+    ttsStop();
+    var base = flashCards().filter(function (c) { return flashBasePass(c, F); });
+    var vuln = base.filter(function (c) {
+      var b = cardState(c.id);
+      return b === "conf" || b === "unk" || cardLinkedWrong(c);
+    });
+    if (!vuln.length) {
+      toast("취약 카드가 없습니다 — 먼저 카드를 평가하거나 문제를 풀어 보세요.");
+      return;
+    }
+    clearTodayMode(F);
+    F.vuln = true;
+    F.status = "all";
+    F.scope = "all"; F.subj = "all"; F.topic = ""; F.trap = 0; F.qid = "";
+    var ids = vuln.map(function (c) { return c.id; });
+    shuffle(ids);
+    F.order = ids;
+    F.i = 0; F.flipped = false; F.rev = {};
+    render();
+    toast("취약 카드 " + vuln.length + "장만 다시 돌립니다.");
+  }
+  function resetFlashFilters() {
+    ttsStop();
+    var nc = freshFlashState();
+    for (var k in nc) { if (nc.hasOwnProperty(k)) { state.flash[k] = nc[k]; } }
+    render();
+  }
+  function flashClearTopic() {
+    ttsStop();
+    var F = state.flash;
+    F.topic = ""; F.trap = 0; F.qid = ""; F.i = 0; F.flipped = false; F.rev = {};
+    clearTodayMode(F);
+    render();
+  }
+  function flashTodayClear() {
+    ttsStop();
+    var F = state.flash;
+    clearTodayMode(F);
+    F.i = 0; F.flipped = false; F.rev = {};
+    render();
+  }
+  function pickFiveCards() {
+    var cards = flashCards();
+    var due = [], weak = [], fresh = [];
+    var today = todayISO();
+    cards.forEach(function (c) {
+      var m = cardMeta(c.id);
+      if (m && m.dueAt && isoOf(new Date(m.dueAt)) <= today) { due.push(c); return; }
+      var b = cardState(c.id);
+      if (b === "conf" || b === "unk" || cardLinkedWrong(c)) { weak.push(c); return; }
+      if (!m) { fresh.push(c); }
+    });
+    due.sort(function (a, b) {
+      var ma = cardMeta(a.id), mb = cardMeta(b.id);
+      return (ma ? ma.dueAt : 0) - (mb ? mb.dueAt : 0);
+    });
+    shuffle(weak); shuffle(fresh);
+    var out = [], seen = {};
+    function add(list) {
+      for (var i = 0; i < list.length && out.length < 5; i++) {
+        if (!seen[list[i].id]) { seen[list[i].id] = 1; out.push(list[i]); }
+      }
+    }
+    add(due); add(weak); add(fresh);
+    return out;
+  }
+  function startFlashToday(mode) {
+    ttsStop();
+    var F = state.flash;
+    var nc = freshFlashState();
+    for (var k in nc) { if (nc.hasOwnProperty(k)) { F[k] = nc[k]; } }
+    if (mode === "due") {
+      var due = flashCards().filter(function (c) { return cardDueToday(c); });
+      if (!due.length) {
+        state.bankTab = "flash";
+        go("bank");
+        toast("오늘 복습 도래 카드가 없습니다 — ‘오늘 5장 시작’으로 가볍게 시작해 보세요.");
+        return;
+      }
+      F.today = "due";
+      state.bankTab = "flash";
+      go("bank");
+      toast("오늘의 복습 " + due.length + "장을 시작합니다.");
+      return;
+    }
+    var five = pickFiveCards();
+    if (!five.length) { toast("시작할 카드가 없습니다."); return; }
+    F.today = "five";
+    F.fiveIds = five.map(function (c) { return c.id; });
+    state.bankTab = "flash";
+    go("bank");
+    toast("오늘 5장 미니 세트 — " + five.length + "장 시작합니다.");
+  }
+  function vizEntryHtml(ctx) {
+    var nCards = allOx().length + allEssay().length;
+    var tc = flashTodayCounts();
+    var h = '<div class="vizentry">';
+    h += '<button class="vizbtn" type="button" data-act="bank-tab" data-tab="flash"><span class="vi">🃏</span><span><b>플래시 카드</b><small>1차·2차 ' + nCards + '장 · 오늘 복습 ' + tc.due + '장</small></span></button>';
+    h += '<button class="vizbtn mm" type="button" data-act="bank-tab" data-tab="mind"><span class="vi">🗺️</span><span><b>마인드맵</b><small>쟁점 트리 · 약점 히트맵</small></span></button>';
+    h += "</div>";
+    if (ctx === "routine") {
+      h += '<div class="today-rev">';
+      h += '<div class="tr-main"><div class="tr-top"><b>오늘의 복습</b><span class="tr-badge' + (tc.due ? " hot" : "") + '">' + tc.due + '장</span></div>';
+      h += '<div class="mini">간격 반복(SRS) 도래 ' + tc.due + '장 · 미학습 ' + tc.fresh + '장</div></div>';
+      h += '<div class="tr-btns"><button class="btn sm primary" type="button" data-act="flash-today" data-mode="due">복습 시작</button><button class="btn sm ghost" type="button" data-act="flash-today" data-mode="five">오늘 5장 시작</button></div>';
+      h += "</div>";
+    }
+    return h;
+  }
+
+  /* ---------- 마인드맵 데이터 ---------- */
+  var MM_HEAT = {
+    weak: { c: "#d6453d", bg: "#fdecea", name: "취약" },
+    warn: { c: "#e07b1a", bg: "#fff2e2", name: "취약" },
+    learn: { c: "#2f6bed", bg: "#e9f0ff", name: "학습 중" },
+    good: { c: "#0f8a63", bg: "#e4f6ee", name: "익숙" },
+    none: { c: "#9aa3b8", bg: "#f1f4f9", name: "미학습" }
+  };
+  var MM_W = { root: 122, div: 122, subj: 146, topic: 196, leaf: 186 };
+
+  function mindTree() {
+    var nodes = {};
+    var root = { id: "root", label: "행정사 시험", kind: "root", children: [] };
+    nodes[root.id] = root;
+
+    var oxDiv = { id: "d:ox", label: "1차", sub: "객관식 O/X", kind: "div", div: "ox", children: [], parent: "root" };
+    nodes[oxDiv.id] = oxDiv;
+    var allOxItems = allOx();
+    OXSUBJ.forEach(function (s) {
+      var items = allOxItems.filter(function (x) { return x.s === s.k; });
+      if (!items.length) { return; }
+      var subj = { id: "s:ox:" + s.k, label: s.name, kind: "subj", div: "ox", subj: s.k, subjName: s.name, children: [], parent: oxDiv.id };
+      var topics = [], tmap = {};
+      items.forEach(function (it) {
+        var t = topicOf(it);
+        if (!tmap[t]) { tmap[t] = { name: t, items: [] }; topics.push(tmap[t]); }
+        tmap[t].items.push(it);
+      });
+      subj.itemCount = items.length;
+      subj.topicCount = topics.length;
+      topics.forEach(function (tp, idx) {
+        var tid = "t:ox:" + s.k + ":" + idx;
+        var trapSet = [], trapItems = {};
+        tp.items.forEach(function (it) {
+          (it.tp || []).forEach(function (n) {
+            if (trapSet.indexOf(n) < 0) { trapSet.push(n); trapItems[n] = []; }
+            trapItems[n].push(it);
+          });
+        });
+        trapSet.sort(function (a, b) { return a - b; });
+        var tnode = { id: tid, label: tp.name, kind: "topic", div: "ox", subj: s.k, subjName: s.name, topic: tp.name, items: tp.items, children: [], parent: subj.id };
+        nodes[tid] = tnode;
+        trapSet.forEach(function (n) {
+          var lid = "l:" + tid + ":tp" + n;
+          var leaf = {
+            id: lid, label: (TRAPS[n - 1] ? TRAPS[n - 1].name : ("함정 " + n)), kind: "leaf", leafKind: "trap",
+            div: "ox", subj: s.k, subjName: s.name, topic: tp.name, trap: n, items: trapItems[n], children: [], parent: tid
+          };
+          nodes[lid] = leaf;
+          tnode.children.push(leaf);
+        });
+        subj.children.push(tnode);
+      });
+      nodes[subj.id] = subj;
+      oxDiv.children.push(subj);
+    });
+    if (oxDiv.children.length) { root.children.push(oxDiv); }
+
+    var esDiv = { id: "d:es", label: "2차", sub: "주관식 서술", kind: "div", div: "es", children: [], parent: "root" };
+    nodes[esDiv.id] = esDiv;
+    var allE = allEssay();
+    ESUBJ.forEach(function (s) {
+      var qs = allE.filter(function (q) { return q.subj === s.id; });
+      if (!qs.length) { return; }
+      var subj = { id: "s:es:" + s.id, label: s.name, kind: "subj", div: "es", subj: s.id, subjName: s.name, children: [], parent: esDiv.id };
+      subj.qCount = qs.length;
+      nodes[subj.id] = subj;
+      qs.forEach(function (q) {
+        var tid = "t:es:" + q.id;
+        var tnode = { id: tid, label: q.topic, kind: "topic", div: "es", subj: q.subj, subjName: s.name, qid: q.id, topic: q.topic, points: q.points, qtype: q.type, children: [], parent: subj.id };
+        nodes[tid] = tnode;
+        (q.rubric || []).forEach(function (r, ri) {
+          var lid = "l:" + tid + ":r" + ri;
+          var leaf = {
+            id: lid, label: r.name, kind: "leaf", leafKind: "rubric",
+            div: "es", subj: q.subj, subjName: s.name, qid: q.id, ridx: ri, rub: r, topic: q.topic, children: [], parent: tid
+          };
+          nodes[lid] = leaf;
+          tnode.children.push(leaf);
+        });
+        subj.children.push(tnode);
+      });
+      esDiv.children.push(subj);
+    });
+    if (esDiv.children.length) { root.children.push(esDiv); }
+
+    return { root: root, nodes: nodes };
+  }
+
+  /* ---------- 약점 히트맵 집계 ---------- */
+  function emptyHeat() {
+    return { cls: "none", score: null, coverage: 0, total: 0, done: 0, accN: 0, fcN: 0, know: 0, conf: 0, unk: 0 };
+  }
+  function heatClassify(score, coverage, fcN, know, conf, unk) {
+    if (score === null || score === undefined) { return "none"; }
+    if (score < 55 || (fcN > 0 && unk >= 1 && unk >= (know + conf))) { return "weak"; }
+    if (score < 70) { return "warn"; }
+    if (coverage < 0.6 || score < 85 || (fcN > 0 && conf > know)) { return "learn"; }
+    return "good";
+  }
+  function heatOfUnits(units) {
+    var T = units.length;
+    if (!T) { return emptyHeat(); }
+    var byQ = null;
+    var D = 0, accSum = 0, accN = 0, fcN = 0, fcSum = 0, know = 0, conf = 0, unk = 0;
+    for (var i = 0; i < T; i++) {
+      var u = units[i];
+      var has = false;
+      if (u[0] === "ox") {
+        var r = store.ox.rec[u[1]];
+        if (r) {
+          var att = (r.c || 0) + (r.w || 0);
+          if (att > 0) { has = true; accSum += ((r.c || 0) / att * 100); accN++; }
+        }
+        var s1 = cardState("ox:" + u[1]);
+        if (s1) {
+          has = true; fcN++;
+          if (s1 === "know") { know++; fcSum += 90; } else if (s1 === "conf") { conf++; fcSum += 50; } else { unk++; fcSum += 15; }
+        }
+      } else {
+        if (!byQ) { byQ = essayByQ(); }
+        var b = byQ[u[1]];
+        if (b && b.count) { has = true; accSum += b.rate; accN++; }
+        var s2 = cardState("es:" + u[1]);
+        if (s2) {
+          has = true; fcN++;
+          if (s2 === "know") { know++; fcSum += 90; } else if (s2 === "conf") { conf++; fcSum += 50; } else { unk++; fcSum += 15; }
+        }
+      }
+      if (has) { D++; }
+    }
+    var coverage = D / T;
+    var score = null;
+    if (accN > 0 && fcN > 0) { score = (accSum / accN) * 0.65 + (fcSum / fcN) * 0.35; }
+    else if (accN > 0) { score = accSum / accN; }
+    else if (fcN > 0) { score = fcSum / fcN; }
+    var cls = heatClassify(score, coverage, fcN, know, conf, unk);
+    return {
+      cls: cls, score: score === null ? null : Math.round(score), coverage: coverage,
+      total: T, done: D, accN: accN, fcN: fcN, know: know, conf: conf, unk: unk
+    };
+  }
+  function heatOfRubric(qid, ridx) {
+    var q = essayById(qid);
+    var rub = q && q.rubric ? q.rubric[ridx] : null;
+    if (!rub) { return emptyHeat(); }
+    var sum = 0, n = 0;
+    for (var i = 0; i < store.essay.attempts.length; i++) {
+      var a = store.essay.attempts[i];
+      if (a.qid !== qid) { continue; }
+      var its = a.items || [];
+      for (var j = 0; j < its.length; j++) {
+        if (its[j].name === rub.name) { sum += (its[j].ratio || 0) * 100; n++; }
+      }
+    }
+    var acc = n ? sum / n : null;
+    var s = cardState("es:" + qid);
+    var fcN = s ? 1 : 0;
+    var fcSum = s === "know" ? 90 : (s === "conf" ? 50 : (s === "unk" ? 15 : 0));
+    var know = s === "know" ? 1 : 0, conf = s === "conf" ? 1 : 0, unk = s === "unk" ? 1 : 0;
+    var score = null;
+    if (acc !== null && fcN) { score = acc * 0.7 + fcSum * 0.3; }
+    else if (acc !== null) { score = acc; }
+    else if (fcN) { score = fcSum; }
+    var cls = heatClassify(score, (n || fcN) ? 1 : 0, fcN, know, conf, unk);
+    return {
+      cls: cls, score: score === null ? null : Math.round(score), coverage: (n || fcN) ? 1 : 0,
+      total: 1, done: (n || fcN) ? 1 : 0, accN: n, fcN: fcN, know: know, conf: conf, unk: unk
+    };
+  }
+  function mindCollect(node, arrOx, arrQ) {
+    if (node.kind === "topic" && node.div === "ox") {
+      node.items.forEach(function (it) { arrOx.push(it); });
+      return;
+    }
+    if (node.kind === "topic" && node.div === "es") {
+      if (node.qid && arrQ.indexOf(node.qid) < 0) { arrQ.push(node.qid); }
+      return;
+    }
+    if (node.kind === "leaf" && node.leafKind === "trap") {
+      (node.items || []).forEach(function (it) { arrOx.push(it); });
+      return;
+    }
+    if (node.kind === "leaf" && node.leafKind === "rubric") {
+      if (node.qid && arrQ.indexOf(node.qid) < 0) { arrQ.push(node.qid); }
+      return;
+    }
+    (node.children || []).forEach(function (ch) { mindCollect(ch, arrOx, arrQ); });
+  }
+  function mindUnitsOf(node) {
+    if (node.kind === "leaf" && node.leafKind === "rubric") { return []; }
+    var oxs = [], qs = [];
+    mindCollect(node, oxs, qs);
+    var out = [];
+    oxs.forEach(function (it) { out.push(["ox", it.id]); });
+    qs.forEach(function (qid) { out.push(["es", qid]); });
+    return out;
+  }
+  function mindHeatOf(node) {
+    if (node.kind === "leaf" && node.leafKind === "rubric") { return heatOfRubric(node.qid, node.ridx); }
+    return heatOfUnits(mindUnitsOf(node));
+  }
+  function mindCollectOxItems(node) {
+    var oxs = [], qs = [];
+    mindCollect(node, oxs, qs);
+    return oxs;
+  }
+  function mindCollectQids(node) {
+    var oxs = [], qs = [];
+    mindCollect(node, oxs, qs);
+    return qs;
+  }
+  function essayAvgOf(qids) {
+    var sum = 0, n = 0;
+    for (var i = 0; i < store.essay.attempts.length; i++) {
+      var a = store.essay.attempts[i];
+      if (qids.indexOf(a.qid) >= 0) { sum += a.rate; n++; }
+    }
+    return { avg: n ? Math.round(sum / n) : 0, n: n };
+  }
+
+  /* ---------- 마인드맵 레이아웃·렌더 ---------- */
+  function mindDisplayRoot(tree) {
+    var M = state.mind;
+    if (M.chip && M.chip !== "all" && tree.nodes[M.chip] && tree.nodes[M.chip].kind === "subj") { return tree.nodes[M.chip]; }
+    return tree.root;
+  }
+  function mindKids(node, displayRoot) {
+    if (!node.children || !node.children.length) { return []; }
+    if (node.id === displayRoot.id) { return node.children; }
+    if (node.kind === "div") {
+      if (state.mind.open.hasOwnProperty(node.id)) { return state.mind.open[node.id] ? node.children : []; }
+      return node.children;
+    }
+    return state.mind.open[node.id] ? node.children : [];
+  }
+  function mindLabelLines(label, maxChars) {
+    var s = String(label || "");
+    if (s.length <= maxChars) { return [s]; }
+    var cut = maxChars;
+    var sp = s.lastIndexOf(" ", maxChars);
+    if (sp >= Math.floor(maxChars * 0.55)) { cut = sp; }
+    var first = s.slice(0, cut);
+    var rest = s.slice(cut).replace(/^\s+/, "");
+    if (rest.length > maxChars) {
+      var cut2 = maxChars - 1;
+      var sp2 = rest.lastIndexOf(" ", cut2);
+      if (sp2 >= Math.floor(maxChars * 0.55)) { cut2 = sp2; }
+      rest = rest.slice(0, cut2) + "…";
+    }
+    return [first, rest];
+  }
+  function mindNodeDim(n) {
+    var kind = n.kind;
+    var w = MM_W[kind] || 150;
+    var lines;
+    if (kind === "topic") { lines = mindLabelLines(n.label, 12); }
+    else if (kind === "leaf") { lines = mindLabelLines(n.label, 14); }
+    else { lines = [n.label]; }
+    var h;
+    if (kind === "root") { h = 54; }
+    else if (kind === "div") { h = 46; }
+    else if (kind === "subj") { h = 50; }
+    else if (kind === "topic") { h = lines.length > 1 ? 52 : 38; }
+    else { h = lines.length > 1 ? 50 : 36; }
+    return { w: w, h: h, lines: lines };
+  }
+  function mindSubText(n, heat) {
+    if (n.kind === "root") {
+      var oxN = 0, esN = 0;
+      (n.children || []).forEach(function (d) {
+        if (d.div === "ox") { (d.children || []).forEach(function (s) { oxN += s.itemCount || 0; }); }
+        else { (d.children || []).forEach(function (s) { esN += s.qCount || 0; }); }
+      });
+      return "1차 " + oxN + " · 2차 " + esN;
+    }
+    var pct = heat.score === null ? "–" : heat.score + "%";
+    if (n.kind === "div") { return pct + " · " + (n.div === "ox" ? "264선지" : "31문항"); }
+    if (n.kind === "subj") { return pct + " · " + (n.div === "ox" ? (n.topicCount || 0) + "주제" : (n.qCount || 0) + "문항"); }
+    return "";
+  }
+  function mindLayout(tree) {
+    var droot = mindDisplayRoot(tree);
+    var visible = [], links = [], maxW = {}, maxD = 0;
+    var cursor = 10, VGAP = 8;
+    (function walk(n, depth) {
+      var kids = mindKids(n, droot);
+      var d = mindNodeDim(n);
+      n._w = d.w; n._h = d.h; n._lines = d.lines; n._depth = depth; n._kids = kids;
+      if (depth > maxD) { maxD = depth; }
+      if (!maxW[depth] || d.w > maxW[depth]) { maxW[depth] = d.w; }
+      if (!kids.length) {
+        n._y = cursor + d.h / 2;
+        cursor += d.h + VGAP;
+      } else {
+        for (var i = 0; i < kids.length; i++) { walk(kids[i], depth + 1); }
+        n._y = (kids[0]._y + kids[kids.length - 1]._y) / 2;
+      }
+      visible.push(n);
+      if (kids.length) { for (var j = 0; j < kids.length; j++) { links.push({ p: n, c: kids[j] }); } }
+    })(droot, 0);
+    var colX = [10];
+    for (var dd = 1; dd <= maxD; dd++) { colX[dd] = colX[dd - 1] + (maxW[dd - 1] || 0) + 26; }
+    for (var v = 0; v < visible.length; v++) { visible[v]._x = colX[visible[v]._depth]; }
+    var treeW = colX[maxD] + (maxW[maxD] || 0) + 10;
+    var treeH = cursor + 10;
+    return { droot: droot, visible: visible, links: links, w: treeW, h: treeH };
+  }
+  function mindSvgHtml(tree) {
+    var lay = mindLayout(tree);
+    state.mind.bounds = { w: Math.ceil(lay.w), h: Math.ceil(lay.h), droot: lay.droot.id, rootY: lay.droot._y };
+    var sel = state.mind.sel;
+    var v = state.mind.view;
+    var h = '<svg id="mm-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="행정사 시험 마인드맵">';
+    h += '<g id="mm-view" transform="translate(' + Math.round(v.tx) + " " + Math.round(v.ty) + ") scale(" + (Math.round(v.s * 1000) / 1000) + ')">';
+    h += '<g class="mm-links">';
+    for (var i = 0; i < lay.links.length; i++) {
+      var L = lay.links[i], p = L.p, c = L.c;
+      var x1 = p._x + p._w, y1 = p._y, x2 = c._x, y2 = c._y;
+      var mid = (x1 + x2) / 2;
+      var hc = mindHeatOf(c);
+      var col = MM_HEAT[hc.cls].c;
+      var dpath = "M" + x1 + " " + y1 + " C" + mid + " " + y1 + " " + mid + " " + y2 + " " + x2 + " " + y2;
+      h += '<path class="mm-link" d="' + dpath + '" stroke="' + col + '" stroke-opacity="' + (hc.cls === "none" ? "0.4" : "0.68") + '"/>';
+    }
+    h += "</g>";
+    h += '<g class="mm-nodes">';
+    for (var j = 0; j < lay.visible.length; j++) {
+      var n = lay.visible[j];
+      var heat = mindHeatOf(n);
+      var col2 = MM_HEAT[heat.cls];
+      var isSel = sel === n.id;
+      var hasKids = n.children && n.children.length > 0 && n.id !== lay.droot.id;
+      var kidsShown = n._kids && n._kids.length > 0;
+      var w = n._w, hh = n._h;
+      h += '<g class="mm-node mm-k-' + n.kind + (isSel ? " sel" : "") + '" data-act="mind-node" data-id="' + esc(n.id) + '" transform="translate(' + n._x + " " + (n._y - hh / 2) + ')">';
+      h += '<rect x="0" y="0" width="' + w + '" height="' + hh + '" rx="' + ((n.kind === "root" || n.kind === "div") ? 14 : 11) + '" fill="' + col2.bg + '" stroke="' + (heat.cls === "none" ? "#d7deeb" : col2.c) + '" stroke-width="' + (isSel ? "2.6" : "1.2") + '"/>';
+      h += '<circle cx="14" cy="' + (hh / 2) + '" r="5" fill="' + col2.c + '"/>';
+      if (n.kind === "root" || n.kind === "div" || n.kind === "subj") {
+        var fsz = n.kind === "root" ? 13 : 12.5;
+        h += '<text class="mm-t" x="25" y="' + (hh / 2 - 3) + '" style="font-size:' + fsz + 'px">' + esc(n.label) + "</text>";
+        var sub = mindSubText(n, heat);
+        if (sub) { h += '<text class="mm-sub" x="25" y="' + (hh / 2 + 12) + '">' + esc(sub) + "</text>"; }
+      } else {
+        var lines = n._lines || [n.label];
+        if (lines.length === 1) {
+          h += '<text class="mm-t" x="25" y="' + (hh / 2 + 4) + '">' + esc(lines[0]) + "</text>";
+        } else {
+          h += '<text class="mm-t" x="25" y="' + (hh / 2 - 6) + '">' + esc(lines[0]) + "</text>";
+          h += '<text class="mm-t" x="25" y="' + (hh / 2 + 11) + '">' + esc(lines[1]) + "</text>";
+        }
+      }
+      if (hasKids) {
+        var tx = w - 15, ty = hh / 2;
+        h += '<g class="mm-tgl" data-act="mind-toggle" data-id="' + esc(n.id) + '">';
+        h += '<rect x="' + (w - 32) + '" y="' + (hh / 2 - 15) + '" width="30" height="30" fill="transparent" pointer-events="all"/>';
+        h += '<circle cx="' + tx + '" cy="' + ty + '" r="10"/>';
+        h += '<text x="' + tx + '" y="' + (ty + 4.5) + '" text-anchor="middle">' + (kidsShown ? "−" : "+") + "</text>";
+        h += "</g>";
+      }
+      h += "</g>";
+    }
+    h += "</g></g></svg>";
+    return h;
+  }
+  function mindChipsHtml(tree) {
+    var M = state.mind;
+    var h = '<div class="mm-chips" role="tablist" aria-label="과목 전환">';
+    var rh = mindHeatOf(tree.root);
+    h += '<button type="button" role="tab" class="mm-chip' + (M.chip === "all" ? " on" : "") + '" data-act="mind-chip" data-chip="all"><span class="dot" style="background:' + MM_HEAT[rh.cls].c + '"></span>전체 요약</button>';
+    for (var i = 0; i < tree.root.children.length; i++) {
+      var div = tree.root.children[i];
+      for (var j = 0; j < div.children.length; j++) {
+        var s = div.children[j];
+        var hh = mindHeatOf(s);
+        h += '<button type="button" role="tab" class="mm-chip' + (M.chip === s.id ? " on" : "") + '" data-act="mind-chip" data-chip="' + esc(s.id) + '"><span class="dot" style="background:' + MM_HEAT[hh.cls].c + '"></span>' + esc(s.label) + "</button>";
+      }
+    }
+    h += "</div>";
+    return h;
+  }
+  function mindRenderHtml() {
+    var tree = mindTree();
+    if (state.mind.sel && !tree.nodes[state.mind.sel]) { state.mind.sel = ""; }
+    var h = "";
+    h += mindChipsHtml(tree);
+    h += '<div class="mm-bar"><span class="mini">노드 탭 → 상세 · 빈 곳 드래그 → 이동 · 핀치/휠 → 확대</span>';
+    h += '<div class="mm-zoom">';
+    h += '<button type="button" class="mm-zbtn" data-act="mind-zoom" data-z="out" aria-label="축소">−</button>';
+    h += '<span class="mm-zlabel" id="mm-zoomlabel">' + Math.round(state.mind.view.s * 100) + "%</span>";
+    h += '<button type="button" class="mm-zbtn" data-act="mind-zoom" data-z="in" aria-label="확대">+</button>';
+    h += '<button type="button" class="mm-zbtn wide" data-act="mind-zoom" data-z="fit">화면 맞춤</button>';
+    h += "</div></div>";
+    h += '<div class="mm-vp" id="mm-vp">' + mindSvgHtml(tree) + "</div>";
+    h += '<div class="mm-legend">';
+    h += '<span><i style="background:' + MM_HEAT.weak.c + '"></i>취약</span>';
+    h += '<span><i style="background:' + MM_HEAT.warn.c + '"></i>취약(주의)</span>';
+    h += '<span><i style="background:' + MM_HEAT.learn.c + '"></i>학습 중</span>';
+    h += '<span><i style="background:' + MM_HEAT.good.c + '"></i>익숙</span>';
+    h += '<span><i style="background:' + MM_HEAT.none.c + '"></i>미학습</span>';
+    h += '<span class="mini">색 = 정답률 · 카드 평가</span>';
+    h += "</div>";
+    h += mindSheetHtml(tree);
+    return h;
+  }
+
+  function mindKindBadge(n) {
+    if (n.kind === "root") { return "전체"; }
+    if (n.kind === "div") { return n.div === "ox" ? "1차" : "2차"; }
+    if (n.kind === "subj") { return (n.div === "ox" ? "1차 · " : "2차 · ") + "과목"; }
+    if (n.kind === "topic") { return (n.div === "ox" ? "1차 · 대주제" : "2차 · 문항"); }
+    return n.leafKind === "trap" ? "1차 · 함정 유형" : "2차 · 채점 쟁점";
+  }
+  function mindFlashLabel(n) {
+    if (n.kind === "root") { return "🃏 전체 플래시 카드"; }
+    if (n.kind === "div") { return n.div === "ox" ? "🃏 1차 플래시 카드" : "🃏 2차 플래시 카드"; }
+    if (n.kind === "subj") { return "🃏 이 과목 플래시 카드"; }
+    return "🃏 이 쟁점 플래시 카드 풀기";
+  }
+  function mindSolveLabel(n) {
+    if (n.kind === "root" || n.kind === "div") { return n.div === "es" ? "📝 2차 문제 목록" : "⚡ 1차 실전 25문항"; }
+    if (n.kind === "subj") { return n.div === "ox" ? "⚡ 이 과목 25문항" : "📝 이 과목 2차 문제"; }
+    if (n.div === "es") { return "📝 이 문제 풀기"; }
+    return "⚡ 관련 문제 풀기";
+  }
+  function mindStatsHtml(cells) {
+    var h = '<div class="mm-stats">';
+    for (var i = 0; i < cells.length; i++) {
+      h += '<div class="mm-stat"><b>' + esc(String(cells[i][0])) + "</b><span>" + esc(String(cells[i][1])) + "</span></div>";
+    }
+    h += "</div>";
+    return h;
+  }
+  function mindCardCountsHtml(heat) {
+    var total = heat.total || 0;
+    var none = Math.max(0, total - (heat.know || 0) - (heat.conf || 0) - (heat.unk || 0));
+    var h = "";
+    h += '<span class="fc-kw st">알고 있음 ' + (heat.know || 0) + "</span>";
+    h += '<span class="fc-kw" style="background:#fff2e2;color:#8d5700">헷갈림 ' + (heat.conf || 0) + "</span>";
+    h += '<span class="fc-kw" style="background:#fdecea;color:#a92b25">모름 ' + (heat.unk || 0) + "</span>";
+    h += '<span class="fc-kw" style="background:#f2f5fb;color:#6b7590">미학습 ' + none + "</span>";
+    return h;
+  }
+  function mindSheetBody(n, heat) {
+    var h = "";
+    if (n.kind === "root" || n.kind === "div" || n.kind === "subj") {
+      var oxItems = mindCollectOxItems(n);
+      var qids = mindCollectQids(n);
+      var cells = [];
+      if (oxItems.length) {
+        var oa = oxAcc(oxItems);
+        cells.push([oxItems.length, "1차 선지"]);
+        cells.push([oa.attempts ? Math.round(oa.rate) + "%" : "–", "1차 정답률"]);
+      }
+      if (qids.length) {
+        var ea = essayAvgOf(qids);
+        cells.push([qids.length, "2차 문항"]);
+        cells.push([ea.n ? ea.avg + "%" : "–", "2차 평균"]);
+      }
+      var topics = 0;
+      if (n.kind === "subj") { topics = n.children.length; }
+      else { (n.children || []).forEach(function (d) { (d.children || []).forEach(function (s) { topics += s.children.length; }); }); }
+      cells.push([topics, "대주제"]);
+      cells.push([heat.score === null ? "–" : heat.score + "%", "종합 상태"]);
+      h += mindStatsHtml(cells.slice(0, 6));
+      h += '<div class="mm-sec"><span class="fc-lab">카드 평가</span><div class="fc-kws">' + mindCardCountsHtml(heat) + "</div></div>";
+      if (n.kind === "subj") {
+        var arr = n.children.map(function (t) {
+          var hh = mindHeatOf(t);
+          return { label: t.label, cls: hh.cls, score: hh.score };
+        });
+        arr.sort(function (a, b) {
+          var oa2 = a.score === null ? 999 : a.score, ob2 = b.score === null ? 999 : b.score;
+          return oa2 - ob2;
+        });
+        h += '<div class="mm-sec"><span class="fc-lab">대주제 미리보기 (취약 우선)</span><div class="fc-txt">';
+        for (var p = 0; p < arr.length && p < 4; p++) {
+          h += "· " + esc(arr[p].label) + " (" + MM_HEAT[arr[p].cls].name + (arr[p].score !== null ? " " + arr[p].score + "%" : "") + ")<br>";
+        }
+        h += "</div></div>";
+      }
+      return h;
+    }
+    if (n.kind === "topic" && n.div === "ox") {
+      var oa3 = oxAcc(n.items);
+      h += mindStatsHtml([[n.items.length, "1차 선지"], [oa3.attempts ? Math.round(oa3.rate) + "%" : "–", "정답률"], [oa3.attempts + "회", "누적 풀이"]]);
+      var trapCount = {}, trapOrder = [];
+      n.items.forEach(function (it) {
+        (it.tp || []).forEach(function (tn) {
+          if (trapCount[tn] === undefined) { trapCount[tn] = 0; trapOrder.push(tn); }
+          trapCount[tn]++;
+        });
+      });
+      h += '<div class="mm-sec"><span class="fc-lab">함정 요약</span><div class="fc-kws">';
+      for (var ti = 0; ti < trapOrder.length; ti++) {
+        var tn2 = trapOrder[ti], T0 = TRAPS[tn2 - 1];
+        h += '<span class="fc-b tp" style="font-weight:800">' + tn2 + ". " + esc(T0 ? T0.name : ("함정 " + tn2)) + " ×" + trapCount[tn2] + "</span>";
+      }
+      h += "</div></div>";
+      h += '<div class="mm-sec"><span class="fc-lab">대표 선지</span>';
+      for (var s1 = 0; s1 < n.items.length && s1 < 2; s1++) {
+        var st = oxStmt(n.items[s1]);
+        if (st.length > 78) { st = st.slice(0, 78) + "…"; }
+        h += '<div class="fc-txt" style="margin-top:3px">· ' + esc(st) + "</div>";
+      }
+      h += "</div>";
+      h += '<div class="mm-sec"><span class="fc-lab">카드 평가</span><div class="fc-kws">' + mindCardCountsHtml(heat) + "</div></div>";
+      return h;
+    }
+    if (n.kind === "leaf" && n.leafKind === "trap") {
+      var T = TRAPS[n.trap - 1] || { name: n.label, desc: "", key: "", how: "" };
+      var oa4 = oxAcc(n.items);
+      h += mindStatsHtml([[n.items.length, "1차 선지"], [oa4.attempts ? Math.round(oa4.rate) + "%" : "–", "정답률"], [oa4.attempts + "회", "누적 풀이"]]);
+      h += '<div class="mm-sec"><span class="fc-lab">함정 포인트 · ' + esc(T.name) + "</span>";
+      if (T.key) { h += '<div class="fc-txt"><b>' + esc(T.key) + "</b></div>"; }
+      if (T.desc) { h += '<div class="fc-txt" style="margin-top:3px">' + esc(T.desc) + "</div>"; }
+      if (T.how) { h += '<div class="fc-trapnote">' + esc(T.how) + "</div>"; }
+      h += "</div>";
+      h += '<div class="mm-sec"><span class="fc-lab">이 쟁점의 선지</span>';
+      for (var s2 = 0; s2 < n.items.length && s2 < 3; s2++) {
+        var st2 = oxStmt(n.items[s2]);
+        if (st2.length > 82) { st2 = st2.slice(0, 82) + "…"; }
+        h += '<div class="fc-txt" style="margin-top:3px">· ' + esc(st2) + " <b>(" + esc(n.items[s2].ans) + ")</b></div>";
+      }
+      h += "</div>";
+      h += '<div class="mm-sec"><span class="fc-lab">카드 평가</span><div class="fc-kws">' + mindCardCountsHtml(heat) + "</div></div>";
+      return h;
+    }
+    if (n.kind === "topic" && n.div === "es") {
+      var q = essayById(n.qid) || { rubric: [], subs: [], reviewPoints: [], points: n.points || 0 };
+      var bq = essayByQ()[n.qid];
+      h += mindStatsHtml([[q.points + "점", "배점"], [bq && bq.count ? bq.rate + "%" : "–", "평균 득점률"], [(bq ? bq.count : 0) + "건", "제출 답안"]]);
+      var kws = [], stats = [];
+      (q.rubric || []).forEach(function (r) {
+        (r.keywords || []).forEach(function (k) {
+          var v = firstVariant(k);
+          if (v && kws.indexOf(v) < 0 && kws.length < 14) { kws.push(v); }
+        });
+        if (r.statute) {
+          String(r.statute).split(",").forEach(function (x) {
+            x = x.replace(/^\s+|\s+$/g, "");
+            if (x && stats.indexOf(x) < 0) { stats.push(x); }
+          });
+        }
+      });
+      if (kws.length) {
+        h += '<div class="mm-sec"><span class="fc-lab">핵심 키워드 · 조문</span><div class="fc-kws">';
+        kws.forEach(function (k) { h += '<span class="fc-kw">' + esc(k) + "</span>"; });
+        stats.forEach(function (x) { h += '<span class="fc-kw st">' + esc(x) + "</span>"; });
+        h += "</div></div>";
+      }
+      if (q.reviewPoints && q.reviewPoints.length) {
+        h += '<div class="mm-sec"><span class="fc-lab">모범 포인트</span><ul class="fc-reviewlist">';
+        for (var rp = 0; rp < q.reviewPoints.length; rp++) { h += "<li>" + esc(q.reviewPoints[rp]) + "</li>"; }
+        h += "</ul></div>";
+      }
+      if (q.subs && q.subs.length) {
+        h += '<div class="mm-sec"><span class="fc-lab">소문항</span><ul class="fc-subqs">';
+        q.subs.forEach(function (sb) { h += "<li><b>" + esc(sb.n) + "</b><span>" + esc(sb.q) + "</span></li>"; });
+        h += "</ul></div>";
+      }
+      h += '<div class="mm-sec"><span class="fc-lab">카드 평가</span><div class="fc-kws">' + mindCardCountsHtml(heat) + "</div></div>";
+      return h;
+    }
+    if (n.kind === "leaf" && n.leafKind === "rubric") {
+      var q2 = essayById(n.qid);
+      var rub = n.rub || (q2 && q2.rubric ? q2.rubric[n.ridx] : null) || { name: n.label, keywords: [], statute: "", guide: "", weight: 0 };
+      h += mindStatsHtml([[heat.score === null ? "–" : heat.score + "%", "이 항목 정답률"], [(rub.keywords || []).length, "필수 키워드"], [rub.weight || 0, "배점 가중치"]]);
+      if (rub.keywords && rub.keywords.length) {
+        h += '<div class="mm-sec"><span class="fc-lab">필수 키워드</span><div class="fc-kws">';
+        rub.keywords.forEach(function (k) { h += '<span class="fc-kw">' + esc(String(k)) + "</span>"; });
+        h += "</div></div>";
+      }
+      if (rub.statute) { h += '<div class="mm-sec"><span class="fc-lab">조문</span><div class="fc-kws"><span class="fc-kw st">' + esc(rub.statute) + "</span></div></div>"; }
+      if (rub.guide) { h += '<div class="mm-sec"><span class="fc-lab">채점 가이드</span><div class="fc-txt">' + esc(rub.guide) + "</div></div>"; }
+      if (q2) { h += '<div class="mini" style="margin-top:8px">문항: ' + esc(q2.topic) + " · " + q2.points + "점</div>"; }
+      return h;
+    }
+    return h;
+  }
+  function mindSheetHtml(tree) {
+    var id = state.mind.sel;
+    if (!id || !tree.nodes[id]) { return ""; }
+    var n = tree.nodes[id];
+    var heat = mindHeatOf(n);
+    var c = MM_HEAT[heat.cls];
+    var h = '<div class="mm-sheet" id="mm-sheet" role="dialog" aria-label="쟁점 상세"><div class="mm-sheet-in">';
+    h += '<div class="mm-sheet-top"><div>';
+    h += '<span class="fc-b ' + (n.div === "es" ? "s2" : "s1") + '">' + esc(mindKindBadge(n)) + "</span> ";
+    h += '<span class="fc-b" style="background:' + c.bg + ";color:" + c.c + '">' + c.name + (heat.score !== null ? " " + heat.score + "%" : "") + "</span>";
+    h += "<h3>" + esc(n.label) + "</h3></div>";
+    h += '<button type="button" class="mm-x" data-act="mind-close" aria-label="상세 닫기">✕</button></div>';
+    h += mindSheetBody(n, heat);
+    h += '<div class="btnrow">';
+    h += '<button class="btn primary" type="button" data-act="mind-flash" data-id="' + esc(n.id) + '">' + esc(mindFlashLabel(n)) + "</button>";
+    h += '<button class="btn ghost" type="button" data-act="mind-solve" data-id="' + esc(n.id) + '">' + esc(mindSolveLabel(n)) + "</button>";
+    var droot = mindDisplayRoot(tree);
+    if (n.children && n.children.length && n.id !== droot.id) {
+      var shown = mindKids(n, droot).length > 0;
+      h += '<button class="btn ghost" type="button" data-act="mind-toggle" data-id="' + esc(n.id) + '">' + (shown ? "− 세부 쟁점 접기" : "+ 세부 쟁점 펼치기") + "</button>";
+    }
+    if (n.kind === "subj" && state.mind.chip !== n.id) {
+      h += '<button class="btn ghost" type="button" data-act="mind-chip" data-chip="' + esc(n.id) + '">과목 집중 보기</button>';
+    }
+    h += "</div></div></div>";
+    return h;
+  }
+
+  /* ---------- 마인드맵 동작 ---------- */
+  function applyMindTransform() {
+    var g = $("mm-view");
+    if (g) {
+      var v = state.mind.view;
+      g.setAttribute("transform", "translate(" + Math.round(v.tx) + " " + Math.round(v.ty) + ") scale(" + (Math.round(v.s * 1000) / 1000) + ")");
+    }
+    var lab = $("mm-zoomlabel");
+    if (lab) { lab.textContent = Math.round(state.mind.view.s * 100) + "%"; }
+  }
+  function mindAutoFit() {
+    var vp = $("mm-vp"), b = state.mind.bounds;
+    if (!vp || !b) { applyMindTransform(); return; }
+    var vw = vp.clientWidth || 0, vh = vp.clientHeight || 0;
+    if (!vw || !vh) { applyMindTransform(); return; }
+    var v = state.mind.view;
+    var s = Math.min(1.04, (vw - 8) / b.w);
+    if (s < 0.3) { s = 0.3; }
+    v.s = s;
+    if (b.h * s <= vh - 8) {
+      v.tx = Math.round((vw - b.w * s) / 2);
+      v.ty = Math.round((vh - b.h * s) / 2);
+    } else {
+      v.tx = Math.max(4, Math.round((vw - b.w * s) / 2));
+      var rootY = (typeof b.rootY === "number") ? b.rootY : 0;
+      v.ty = Math.round(vh * 0.34 - rootY * s);
+      if (v.ty > 10) { v.ty = 10; }
+    }
+    applyMindTransform();
+  }
+  function mindZoomBy(factor, cx, cy) {
+    var vp = $("mm-vp");
+    if (!vp) { return; }
+    var w = vp.clientWidth || 360, h = vp.clientHeight || 420;
+    if (cx === undefined || cx === null) { cx = w / 2; }
+    if (cy === undefined || cy === null) { cy = h / 2; }
+    var v = state.mind.view;
+    var s0 = v.s, s1 = Math.max(0.3, Math.min(2.6, s0 * factor));
+    if (s1 === s0) { return; }
+    v.tx = cx - (cx - v.tx) * (s1 / s0);
+    v.ty = cy - (cy - v.ty) * (s1 / s0);
+    v.s = s1;
+    applyMindTransform();
+  }
+  function afterMindRender() {
+    if (!state.mind._needFit) { applyMindTransform(); return; }
+    state.mind._needFit = false;
+    mindAutoFit();
+  }
+  function mindSetChip(chip) {
+    state.mind.chip = chip || "all";
+    state.mind.sel = "";
+    state.mind._needFit = true;
+    if (state.mind.chip === "all") { state.mind.open = {}; }
+    render();
+  }
+  function mindSelectNode(id) {
+    var tree = mindTree();
+    if (!tree.nodes[id]) { return; }
+    state.mind.sel = id;
+    render();
+  }
+  function mindToggleNode(id) {
+    var tree = mindTree();
+    var n = tree.nodes[id];
+    if (!n || !n.children || !n.children.length) { return; }
+    var droot = mindDisplayRoot(tree);
+    if (droot.id === id) { return; }
+    var shown = mindKids(n, droot).length > 0;
+    state.mind.open[id] = !shown;
+    render();
+  }
+  function mindFindNode(id) {
+    var tree = mindTree();
+    return tree.nodes[id] || null;
+  }
+  function mindOpenFlash(id) {
+    var n = mindFindNode(id);
+    if (!n) { return; }
+    ttsStop();
+    var F = state.flash;
+    var nc = freshFlashState();
+    for (var k in nc) { if (nc.hasOwnProperty(k)) { F[k] = nc[k]; } }
+    if (n.kind === "topic" || n.kind === "leaf") {
+      F.scope = n.div === "ox" ? "ox" : "es";
+      F.subj = n.subj;
+      F.topic = n.topic;
+      if (n.leafKind === "trap") { F.trap = n.trap; }
+      if (n.div === "es") { F.qid = n.qid; }
+    } else if (n.kind === "subj") {
+      F.scope = n.div === "ox" ? "ox" : "es";
+      F.subj = n.subj;
+    } else if (n.kind === "div") {
+      F.scope = n.div;
+    }
+    state.mind.sel = "";
+    state.bankTab = "flash";
+    go("bank");
+    var cnt = flashDeck().length;
+    toast(cnt ? ("플래시 카드 " + cnt + "장으로 필터했습니다.") : "조건에 맞는 카드가 없습니다.");
+  }
+  function mindSolve(id) {
+    var n = mindFindNode(id);
+    if (!n) { return; }
+    state.mind.sel = "";
+    if (n.div === "ox" || n.kind === "root") {
+      var pool;
+      if (n.kind === "topic") {
+        pool = allOx().filter(function (x) { return x.s === n.subj && topicOf(x) === n.topic; });
+      } else if (n.kind === "leaf") {
+        pool = (n.items || []).slice();
+      } else if (n.kind === "subj") {
+        pool = buildMixed(OX_COUNT, { subj: n.subj });
+      } else {
+        pool = buildMixed(OX_COUNT);
+      }
+      state.recordIso = "";
+      if (n.kind === "topic" || n.kind === "leaf") {
+        var lab = n.kind === "leaf" ? (n.topic + " · " + n.label) : (oxSubj(n.subj).name + " · " + n.topic);
+        startOx(pool, lab, 0, "free", "free");
+      } else {
+        startOx(pool, (n.kind === "subj" ? n.label + " 25문항" : "1차 실전 25문항 · 20분"), 0, "free", "timed");
+      }
+      return;
+    }
+    if (n.kind === "subj") {
+      state.efilter = { subj: n.subj, points: "all", type: "all" };
+      state.essay.report = null; state.essay.qid = null;
+      go("essay");
+      toast(n.label + " 2차 문제 목록입니다.");
+      return;
+    }
+    if (n.qid) {
+      state.recordIso = "";
+      startEssay(n.qid, "");
+      return;
+    }
+    go("essay");
+  }
+
+  /* ---------- 마인드맵 포인터/휠 (팬 · 핀치 · 휠 확대) ---------- */
+  var MM_PTR = {};
+  function mmPtrCount() {
+    var n = 0;
+    for (var k in MM_PTR) { if (MM_PTR.hasOwnProperty(k)) { n++; } }
+    return n;
+  }
+  function mmVpFrom(t) {
+    while (t && t !== document) {
+      if (t.getAttribute && String(t.getAttribute("class") || "").indexOf("mm-vp") >= 0) { return t; }
+      t = t.parentNode;
+    }
+    return null;
+  }
+  function mmDist(a, b) { var dx = a.x - b.x, dy = a.y - b.y; return Math.sqrt(dx * dx + dy * dy) || 1; }
+  function mmLocal(vp, x, y) {
+    var r = vp.getBoundingClientRect();
+    return { x: x - r.left, y: y - r.top };
+  }
+  function onMindPointerDown(ev) {
+    if (!(state.view === "bank" && state.bankTab === "mind")) { return; }
+    var vp = mmVpFrom(ev.target);
+    if (!vp) { return; }
+    MM_PTR[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    var n = mmPtrCount(), M = state.mind;
+    if (n === 1) {
+      M._drag = { x: ev.clientX, y: ev.clientY, tx: M.view.tx, ty: M.view.ty, moved: false };
+    } else if (n === 2) {
+      var ks = [];
+      for (var k in MM_PTR) { if (MM_PTR.hasOwnProperty(k)) { ks.push(MM_PTR[k]); } }
+      M._drag = null;
+      M._pinch = { d: mmDist(ks[0], ks[1]), s: M.view.s, cx: (ks[0].x + ks[1].x) / 2, cy: (ks[0].y + ks[1].y) / 2, tx: M.view.tx, ty: M.view.ty };
+    }
+    vp.classList.add("dragging");
+  }
+  function onMindPointerMove(ev) {
+    if (!(state.view === "bank" && state.bankTab === "mind")) { return; }
+    if (!MM_PTR[ev.pointerId]) { return; }
+    MM_PTR[ev.pointerId].x = ev.clientX; MM_PTR[ev.pointerId].y = ev.clientY;
+    var M = state.mind, v = M.view;
+    var vp = $("mm-vp");
+    if (!vp) { return; }
+    if (mmPtrCount() >= 2 && M._pinch) {
+      var ks = [];
+      for (var k in MM_PTR) { if (MM_PTR.hasOwnProperty(k)) { ks.push(MM_PTR[k]); } }
+      var p = M._pinch;
+      var d = mmDist(ks[0], ks[1]);
+      var mx = (ks[0].x + ks[1].x) / 2, my = (ks[0].y + ks[1].y) / 2;
+      var s1 = Math.max(0.3, Math.min(2.6, p.s * (d / p.d)));
+      var loc = mmLocal(vp, p.cx, p.cy), loc2 = mmLocal(vp, mx, my);
+      var ux = (loc.x - p.tx) / p.s, uy = (loc.y - p.ty) / p.s;
+      v.s = s1;
+      v.tx = loc2.x - ux * s1;
+      v.ty = loc2.y - uy * s1;
+      applyMindTransform();
+      return;
+    }
+    if (M._drag) {
+      var dx = ev.clientX - M._drag.x, dy = ev.clientY - M._drag.y;
+      if (!M._drag.moved && (Math.abs(dx) + Math.abs(dy) > 7)) { M._drag.moved = true; }
+      if (M._drag.moved) {
+        v.tx = M._drag.tx + dx; v.ty = M._drag.ty + dy;
+        applyMindTransform();
+      }
+    }
+  }
+  function onMindPointerUp(ev) {
+    if (MM_PTR[ev.pointerId]) { delete MM_PTR[ev.pointerId]; }
+    var M = state.mind;
+    if (mmPtrCount() === 0) {
+      var vp = $("mm-vp");
+      if (vp) { vp.classList.remove("dragging"); }
+      if (M._drag && M._drag.moved) { M._sup = Date.now(); }
+      M._drag = null; M._pinch = null;
+    } else if (mmPtrCount() === 1) {
+      var k = "";
+      for (k in MM_PTR) { if (MM_PTR.hasOwnProperty(k)) { break; } }
+      var pt = MM_PTR[k];
+      M._drag = { x: pt.x, y: pt.y, tx: M.view.tx, ty: M.view.ty, moved: true };
+      M._pinch = null;
+    }
+  }
+  function onMindWheel(ev) {
+    if (!(state.view === "bank" && state.bankTab === "mind")) { return; }
+    var vp = mmVpFrom(ev.target);
+    if (!vp) { return; }
+    if (ev.preventDefault) { ev.preventDefault(); }
+    var loc = mmLocal(vp, ev.clientX, ev.clientY);
+    mindZoomBy(ev.deltaY < 0 ? 1.12 : (1 / 1.12), loc.x, loc.y);
+  }
+
+  /* ---------- 보관함 서브탭 ---------- */
+  function bankTabsHtml() {
+    var t = state.bankTab || "list";
+    var h = '<div class="segmented bankseg" role="tablist" aria-label="보관함 보기">';
+    h += '<button type="button" role="tab" class="' + (t === "list" ? "on" : "") + '" data-act="bank-tab" data-tab="list">문항 목록</button>';
+    h += '<button type="button" role="tab" class="' + (t === "flash" ? "on" : "") + '" data-act="bank-tab" data-tab="flash">🃏 플래시 카드</button>';
+    h += '<button type="button" role="tab" class="' + (t === "mind" ? "on" : "") + '" data-act="bank-tab" data-tab="mind">🗺️ 마인드맵</button>';
+    h += "</div>";
+    return h;
+  }
+  function renderBank() {
+    var h = bankTabsHtml();
+    if (state.bankTab === "flash") { h += renderFlashHtml(); }
+    else if (state.bankTab === "mind") { h += mindRenderHtml(); }
+    else { h += bankListHtml(); }
+    var node = $("view-bank");
+    node.innerHTML = h;
+    if (state.bankTab === "flash") { fitFlipCard(); syncTtsUi(); }
+    else if (state.bankTab === "mind") { afterMindRender(); }
+  }
+
   /* ---------------- 초기화 ---------------- */
   function init() {
     var warn = $("js-warning");
@@ -3394,6 +5619,17 @@ var APP = (function () {
     document.addEventListener("input", onInput, false);
     document.addEventListener("change", onChange, false);
     document.addEventListener("keydown", onKey, false);
+    try {
+      document.addEventListener("pointerdown", onMindPointerDown, false);
+      document.addEventListener("pointermove", onMindPointerMove, false);
+      document.addEventListener("pointerup", onMindPointerUp, false);
+      document.addEventListener("pointercancel", onMindPointerUp, false);
+    } catch (e) { }
+    try { document.addEventListener("wheel", onMindWheel, { passive: false }); }
+    catch (e2) { document.addEventListener("wheel", onMindWheel, false); }
+    window.addEventListener("resize", function () {
+      if (state.view === "bank" && state.bankTab === "flash") { fitFlipCard(); }
+    }, false);
     var start = "routine";
     try {
       var h = String(window.location.hash || "").replace("#", "");
@@ -3421,6 +5657,13 @@ var APP = (function () {
     analyze: analyze, analyzeQ: analyzeQ, compare: compareAttempts,
     progress: progress, specOf: specOf, streak: streak, dailyEssay: dailyEssay,
     buildMixed: buildMixed, weakSummary: weakSummary,
+    flashCards: flashCards, flashDeck: flashDeck, cardState: cardState, setCardState: setCardState,
+    cardMeta: cardMeta, srsApply: srsApply, srsPreview: srsPreview, flashTodayCounts: flashTodayCounts,
+    startFlashToday: startFlashToday, essayOutlineItems: essayOutlineItems, essaySections: essaySections,
+    ttsSupported: ttsSupported,
+    _tts: { speak: ttsSpeakCurrent, stop: ttsStop, chain: ttsStartChain, sync: syncTtsUi,
+      setGaps: function (a, b) { state.tts.gapFront = a; state.tts.gapBack = b; } },
+    mindTree: mindTree, mindHeatOf: mindHeatOf, mindSetChip: mindSetChip,
     _state: state,
     _store: function () { return store; },
     _setStore: function (s) { store = s; }
