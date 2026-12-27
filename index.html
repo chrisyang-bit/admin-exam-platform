@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="행정사 1차 실전 25문항·20분, 2차 소문항 1)·2) 주관식·재풀이 비교 코칭을 담은 오프라인 올인원 수험 플랫폼">
-<title>행정사 올인원 수험 플랫폼 · v9.0</title>
+<title>행정사 올인원 수험 플랫폼 · v9.1</title>
 <meta name="apple-mobile-web-app-title" content="행정사 수험">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -1578,6 +1578,60 @@ body.eb-open{overflow:hidden}
 .pf-note{margin-top:7px;font-size:10px;font-weight:700;color:#6a5a9a;line-height:1.5}
 .pf-hide{display:inline-block;font-size:10px;font-weight:800;color:#0b6e4f;background:#e9f8f1;border:1px solid #a9e0c8;border-radius:999px;padding:2px 7px;white-space:nowrap;line-height:1.45}
 
+/* ================== v9.1 — 발문 O/X 판별 · 선택적 메모 안내 · 박스형 보기 O/X 메모 ================== */
+.polbar{margin:10px 0 0;padding:9px 10px;border:1px solid #d6e0f4;border-radius:13px;background:linear-gradient(180deg,#f7faff 0%,#fff 70%)}
+.polrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pollab{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#2a3a66;letter-spacing:-.2px;margin-right:2px}
+.polbtn{flex:1 1 120px;min-height:44px;padding:6px 8px;border-radius:11px;border:1.5px solid #d7dfef;background:#fff;font-size:12px;font-weight:900;color:#3a4866;line-height:1.35;cursor:pointer;word-break:keep-all}
+.polbtn:active:not(:disabled){transform:translateY(1px)}
+.polbtn:disabled{cursor:default;opacity:.95}
+.polbtn.pol-o.on{background:#e4f6ee;border-color:#19a578;color:#0b5c42;box-shadow:inset 0 0 0 1px #19a578}
+.polbtn.pol-x.on{background:#fdecea;border-color:#e0564d;color:#9a2721;box-shadow:inset 0 0 0 1px #e0564d}
+.polbadge{margin-top:7px;display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:900;line-height:1.4;border:1px solid transparent}
+.polbadge.o{background:#e4f6ee;color:#0b5c42;border-color:#a9e0c8}
+.polbadge.x{background:#fdecea;color:#9a2721;border-color:#f3c1bc}
+.polhint{margin-top:6px;font-size:10.5px;font-weight:700;color:#66759a;line-height:1.5}
+.memo-guide{margin:9px 2px 0;font-size:10.5px;font-weight:700;color:#5d6c8f;line-height:1.5;word-break:keep-all}
+.polwarn{margin:8px 0 0;background:#fff6e5;border:1px solid #f0d08a;border-radius:11px;padding:8px 10px;font-size:11.5px;font-weight:800;color:#8a5a00;line-height:1.5}
+.polwarn b{font-weight:900}
+.boxwrap{margin-top:10px;border:1.5px solid #cfd9ef;border-radius:14px;background:#f8faff;padding:9px 9px 8px}
+.boxhead{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin-bottom:4px}
+.boxlab{display:inline-flex;align-items:center;justify-content:center;min-width:38px;padding:2px 8px;border-radius:999px;background:#22335c;color:#fff;font-size:11px;font-weight:900;letter-spacing:.5px}
+.boxhint{font-size:10px;font-weight:700;color:#66759a;line-height:1.45;flex:1 1 150px;min-width:0}
+.brow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 7px;padding:8px 9px;border:1px solid #e1e8f5;border-radius:11px;background:#fff;margin-top:5px}
+.brow.row-o{border-color:#8fd3b8;background:#f2fbf7;box-shadow:inset 3px 0 0 #19a578}
+.brow.row-x{border-color:#e3e6ee;background:#f6f7fb;box-shadow:inset 3px 0 0 #b8c0d4}
+.brow.row-t{border-color:#efce86;background:#fffaef;box-shadow:inset 3px 0 0 #d99a1a}
+.bline{display:flex;align-items:flex-start;gap:6px;flex:1 1 100%;min-width:0}
+.blab{flex:0 0 auto;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#eef2fb;color:#2a3a66;font-size:11.5px;font-weight:900;margin-top:1px}
+.btext{flex:1;min-width:0;font-size:12.5px;line-height:1.6;color:#243047;word-break:keep-all;overflow-wrap:anywhere}
+.btruth{flex:0 0 auto;font-size:10px;font-weight:900;border-radius:999px;padding:2px 7px;border:1px solid #dfe5f1;background:#f2f5fb;color:#44506e;white-space:nowrap;line-height:1.35}
+.btruth.ok{background:#e4f6ee;color:#0b5c42;border-color:#a9e0c8}
+.btruth.no{background:#fdecea;color:#9a2721;border-color:#f3c1bc}
+.bmarks{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,44px);gap:5px;margin-left:28px}
+.bmk{width:44px;height:44px;min-height:44px;border-radius:11px;border:1.5px solid #dfe5f1;background:#fff;font-size:13px;font-weight:900;color:#7b86a0;display:grid;place-items:center;padding:0;line-height:1;cursor:pointer}
+.bmk:active:not(:disabled){transform:translateY(1px)}
+.bmk.bmk-o.on{background:#e4f6ee;border-color:#19a578;color:#0b6b4c}
+.bmk.bmk-x.on{background:#fdecea;border-color:#e0564d;color:#a92b25}
+.bmk.bmk-t.on{background:#fdf2dd;border-color:#d99a1a;color:#8d5700}
+.bmk:disabled{cursor:default;opacity:.95}
+.boxsum{margin-top:6px;font-size:11.5px;font-weight:800;color:#25407e;line-height:1.55;background:#fff;border:1px dashed #c7d4ee;border-radius:10px;padding:6px 9px;word-break:keep-all}
+.boxsum b{font-weight:900;color:#1f3a78}
+.boxsum .muted{color:#8a94ab;font-weight:700}
+.boxsum.ans{border-style:solid;border-color:#bfe6d4;color:#0b5c42}
+.boxsum.truth{border-color:#e0e6f2;color:#44506e}
+.polres{margin-top:8px;border-radius:12px;padding:8px 10px;font-size:11.5px;line-height:1.55;font-weight:700;border:1px solid #e0e6f2;background:#fafbfe;color:#3a4664}
+.polres.good{background:#f0fbf6;border-color:#b7e3d0;color:#0b5c42}
+.polres.warn{background:#fff7e6;border-color:#f0d08a;color:#8a5a00}
+.polres .pbadges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px}
+.polres .pl{margin-top:3px;word-break:keep-all}
+.polres .pl:first-child{margin-top:0}
+.polpill{display:inline-flex;align-items:center;border-radius:999px;padding:1px 8px;font-size:10px;font-weight:900;line-height:1.6;border:1px solid #d9e2f2;background:#f2f5fb;color:#44506e;white-space:nowrap}
+.polpill.good{background:#e4f6ee;border-color:#a9e0c8;color:#0b5c42}
+.polpill.warn{background:#fff3d6;border-color:#efd28c;color:#8a5a00}
+.polpill.no{background:#fdecea;border-color:#f3c1bc;color:#9a2721}
+@media (max-width:400px){ .bmarks{margin-left:0} .pollab{flex:1 1 100%} }
+
 </style>
 </head>
 <body>
@@ -1785,6 +1839,7 @@ var APP = (function () {
       modeKind: opt.kind || "past",
       answers: {}, graded: {},
       marks: {}, confs: {}, confExplicit: {},
+      stemPol: {}, boxMarks: {},
       done: false, timeUp: false,
       t: { start: Date.now(), acc: 0, pause: 0 },
       startISO: new Date().toISOString(),
@@ -1866,7 +1921,7 @@ var APP = (function () {
       if (ps.graded[q.id]) { return; }
       var ok = pastCorrect(q, choice);
       var metaI = pastAttemptMeta(ps, q, choice, ok, false);
-      ps.graded[q.id] = { choice: choice, ok: ok, unanswered: false, conf: metaI.conf, confAuto: metaI.confAuto, quad: metaI.quad, marks: metaI.marks, tri: metaI.tri, elim: metaI.elim };
+      ps.graded[q.id] = pastGradedRecord(choice, ok, false, metaI);
       recordPastStat(q, ok);
       recordPastMeta(q, metaI);
       ebOnPast(q, ok);
@@ -1935,13 +1990,16 @@ var APP = (function () {
       var ok, did, meta;
       if (g) {
         ok = !!g.ok; did = !g.unanswered;
-        meta = { conf: g.conf, confAuto: !!g.confAuto, quad: g.quad, marks: g.marks || {}, tri: g.tri || 0, elim: !!g.elim };
+        meta = { conf: g.conf, confAuto: !!g.confAuto, quad: g.quad, marks: g.marks || {}, tri: g.tri || 0, elim: !!g.elim,
+          stemPol: g.stemPol || "", stemActual: g.stemActual || pastStemActual(q), stemOk: (g.stemOk === undefined ? null : g.stemOk),
+          boxMarks: g.boxMarks || pastSanitizeBoxMarks(ps.boxMarks ? ps.boxMarks[q.id] : null, q),
+          memo: g.memo || null, boxMemo: g.boxMemo || null, conflict: !!g.conflict, pickedMark: g.pickedMark || "", polMatch: !!g.polMatch, memoPerfect: !!g.memoPerfect };
       } else {
         ok = choice ? pastCorrect(q, choice) : false; did = !!choice;
         meta = pastAttemptMeta(ps, q, choice, ok, !did);
         if (did) { recordPastStat(q, ok); ebOnPast(q, ok); }
         recordPastMeta(q, meta);
-        ps.graded[q.id] = { choice: choice, ok: ok, unanswered: !did, conf: meta.conf, confAuto: meta.confAuto, quad: meta.quad, marks: meta.marks, tri: meta.tri, elim: meta.elim };
+        ps.graded[q.id] = pastGradedRecord(choice, ok, !did, meta);
       }
       if (did) { answered++; } else { unanswered++; }
       if (ok) { correct++; }
@@ -1949,7 +2007,9 @@ var APP = (function () {
       if (quadCounts[meta.quad] !== undefined) { quadCounts[meta.quad]++; }
       if (meta.elim) { elimTotal++; }
       triTotal += (meta.tri || 0);
-      details.push({ id: q.id, choice: choice, ok: ok, unanswered: !did, conf: meta.conf, confAuto: !!meta.confAuto, quad: meta.quad, marks: meta.marks, tri: meta.tri || 0, elim: !!meta.elim });
+      details.push({ id: q.id, choice: choice, ok: ok, unanswered: !did, conf: meta.conf, confAuto: !!meta.confAuto, quad: meta.quad, marks: meta.marks, tri: meta.tri || 0, elim: !!meta.elim,
+        stemPol: meta.stemPol || "", stemActual: meta.stemActual || "", stemOk: (meta.stemOk === undefined ? null : meta.stemOk), boxMarks: meta.boxMarks || {},
+        memo: meta.memo || null, boxMemo: meta.boxMemo || null, conflict: !!meta.conflict, pickedMark: meta.pickedMark || "", polMatch: !!meta.polMatch, memoPerfect: !!meta.memoPerfect });
     });
     var total = ps.items.length;
     var score = total ? Math.round(correct / total * 1000) / 10 : 0;
@@ -1995,7 +2055,7 @@ var APP = (function () {
   function pastRestart() {
     var ps = state.pastSess;
     if (!ps) { return; }
-    ps.i = 0; ps.answers = {}; ps.graded = {}; ps.marks = {}; ps.confs = {}; ps.confExplicit = {};
+    ps.i = 0; ps.answers = {}; ps.graded = {}; ps.marks = {}; ps.confs = {}; ps.confExplicit = {}; ps.stemPol = {}; ps.boxMarks = {};
     ps.done = false; ps.timeUp = false; ps.result = null;
     ps.t = { start: Date.now(), acc: 0, pause: 0 };
     ps.date = todayISO(); ps.startISO = new Date().toISOString();
@@ -2119,13 +2179,14 @@ var APP = (function () {
     h += '<div class="fbhead ' + (ok ? "ok" : "no") + '"><span class="dot">' + (ok ? "✓" : "✕") + '</span>' + (ok ? "정답입니다" : "오답입니다");
     h += '<span class="anssmall">정답 ' + pastAnsList(q).map(function (n) { return PAST_CHOICE_MARK[n - 1]; }).join("·") + ' · 내 답 ' + PAST_CHOICE_MARK[g.choice - 1] + '</span></div>';
     h += '<div class="fbbody">';
-    if (g.elim) { h += '<div class="elimwarn">⚠ 정답 선지에 X 표시 — ‘정답 선지 X 소거 실수’로 기록됩니다.</div>'; }
+    if (g.elim) { h += '<div class="elimwarn">' + (g.stemActual === "X" ? "⚠ ‘옳지 않은 것’을 찾는 문제의 정답 선지에 O 메모 — 반대 방향 메모 실수로 기록됩니다." : "⚠ 정답 선지에 X 표시 — ‘정답 선지 X 소거 실수’로 기록됩니다.") + '</div>'; }
     if (g.conf) {
       var qdg = g.quad ? QUAD_BY_K[g.quad] : null;
       h += '<div class="fbmeta"><span class="cbadge ' + g.conf + '">' + (CONF_BY_K[g.conf] ? CONF_BY_K[g.conf].name : g.conf) + (g.confAuto ? '<i>자동</i>' : '') + '</span>';
       if (qdg) { h += '<span class="qbadge ' + qdg.k + '" style="color:' + qdg.color + ';background:' + qdg.bg + ';border-color:' + qdg.border + '">' + qdg.name + '</span>'; }
       h += '</div>';
     }
+    h += pastConsistencyHtml(q, g);
     if (isMulti) {
       h += '<div class="mubadge big">' + pastMultiBadge(q) + '</div>';
       h += '<p class="munote">' + esc(pastMultiNote(q)) + '</p>';
@@ -2176,8 +2237,16 @@ var APP = (function () {
     h += '<div class="qmeta"><span class="pill">' + esc(sb.name) + '</span><span class="pill s">' + esc(pastYearLabel(q.year)) + '</span><span class="lbl">' + q.num + '번</span>';
     if (ps.instant && g && isMulti) { h += '<span class="mubadge">' + pastMultiBadge(q) + '</span>'; }
     h += '</div>';
-    h += '<p class="statement past-qtext">' + esc(q.q) + '</p>';
+    var boxQ = pastBoxOf(q);
+    h += '<p class="statement past-qtext">' + esc(boxQ && boxQ.stem ? boxQ.stem : q.q) + '</p>';
+    h += pastStemBarHtml(ps, q, g);
+    if (boxQ) {
+      var boxMarksCur = g ? (g.boxMarks || {}) : ((ps.boxMarks && ps.boxMarks[q.id]) || {});
+      h += pastBoxHtml(q, boxMarksCur, { interactive: !g, graded: !!g, truth: g ? pastBoxTruth(q) : null });
+    }
+    h += '<div class="memo-guide">선지 O·X·△는 메모용입니다 (일부만 표시하거나 생략해도 최종 정답만으로 채점돼요)</div>';
     h += '<div class="choices">' + pastChoiceRowsHtml(ps, q, g, picked) + '</div>';
+    h += pastPreSubmitWarnHtml(ps, q, g, picked);
     h += pastConfBarHtml(ps, q, g);
     h += '</div>';
 
@@ -2233,7 +2302,12 @@ var APP = (function () {
         var isAns = pastAnsList(q).indexOf(ci) >= 0;
         h += '<div class="pchl' + (isAns ? " ok" : "") + (d.choice === ci && !isAns ? " no" : "") + '"><span class="cnum">' + PAST_CHOICE_MARK[ci - 1] + '</span><span>' + esc(q.choices[ci - 1] || "") + '</span>' + (isAns ? '<em>정답</em>' : (d.choice === ci ? '<em class="mine">내 답</em>' : '')) + '</div>';
       }
-      h += '</div><p class="explain">Q-Net 공개 최종정답 기준입니다. 별도 해설은 수록하지 않았습니다.</p></div>';
+      h += '</div>';
+      if (pastBoxOf(q)) {
+        h += '<div style="margin-top:8px">' + pastBoxHtml(q, d.boxMarks || {}, { interactive: false, graded: true, truth: pastBoxTruth(q) }) + '</div>';
+      }
+      h += pastConsistencyHtml(q, d);
+      h += '<p class="explain">Q-Net 공개 최종정답 기준입니다. 별도 해설은 수록하지 않았습니다.</p></div>';
     }
     h += '</div>';
     return h;
@@ -2485,12 +2559,14 @@ var APP = (function () {
     return n;
   }
   function pastHasTriangle(marks) { return pastTriCount(marks) > 0; }
-  /* 정답 선지 X 소거 실수: 단일정답은 정답 선지에 X, 복수정답은 인정 정답 전부에 X */
-  function pastElimCorrect(q, marks) {
+  /* 정답 선지 반대 방향 메모 실수: 발문이 ‘옳은 것’을 찾으면 정답 선지 X 표시, ‘옳지 않은 것’을 찾으면 정답 선지 O 표시 */
+  function pastElimCorrect(q, marks, actualOpt) {
     var ans = pastAnsList(q);
-    if (!ans.length) { return false; }
+    if (!ans.length || !marks) { return false; }
+    var actual = (actualOpt === undefined || actualOpt === null) ? pastStemActual(q) : actualOpt;
+    var bad = (actual === "X") ? "O" : "X";
     for (var i = 0; i < ans.length; i++) {
-      if (!marks || marks[String(ans[i])] !== "X") { return false; }
+      if (marks[String(ans[i])] !== bad) { return false; }
     }
     return true;
   }
@@ -2513,12 +2589,239 @@ var APP = (function () {
     else { c = answered ? "sure" : "unknown"; }
     return { conf: c, confAuto: true, marks: marks };
   }
+  function pastGradedRecord(choice, ok, unanswered, m) {
+    return { choice: choice, ok: ok, unanswered: !!unanswered, conf: m.conf, confAuto: m.confAuto, quad: m.quad, marks: m.marks, tri: m.tri, elim: m.elim,
+      stemPol: m.stemPol || "", stemActual: m.stemActual || "", stemOk: (m.stemOk === undefined ? null : m.stemOk), boxMarks: m.boxMarks || {},
+      memo: m.memo || null, boxMemo: m.boxMemo || null, conflict: !!m.conflict, pickedMark: m.pickedMark || "",
+      polMatch: !!m.polMatch, memoPerfect: !!m.memoPerfect };
+  }
   function pastAttemptMeta(ps, q, choice, ok, unanswered) {
     var r = pastResolveConf(ps, q, !unanswered);
     var tri = pastTriCount(r.marks);
-    var elim = pastElimCorrect(q, r.marks);
+    var ex = pastPolExtrasOf(ps, q, choice, ok, r.marks);
+    var elim = pastElimCorrect(q, r.marks, ex.stemActual);
     var quad = pastQuadOf(!!ok, !!unanswered, r.conf, tri > 0);
-    return { conf: r.conf, confAuto: r.confAuto, marks: r.marks, tri: tri, elim: elim, quad: quad };
+    var out = { conf: r.conf, confAuto: r.confAuto, marks: r.marks, tri: tri, elim: elim, quad: quad };
+    for (var k in ex) { if (ex.hasOwnProperty(k)) { out[k] = ex[k]; } }
+    return out;
+  }
+
+  /* ---------- v9.1: 발문 O/X 판별 · 선택적 메모 정합성 · 박스형(ㄱ·ㄴ·ㄷ 조합) 보기 O/X ---------- */
+  var PAST_BOX_LABELS = "ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ";
+  var PAST_BOX_CACHE = {};
+  var PAST_STEM_CACHE = {};
+  var PAST_INTENT_NEG = [/옳지\s*않/g, /옳지\s*못/g, /틀린/g, /아닌/g, /아니한/g, /아니되는/g, /아니된/g, /아니될/g, /아니며/g, /아니고/g, /아니었/g,
+    /해당하지\s*않/g, /해당되지\s*않/g, /적절하지\s*않/g, /적절하지\s*못/g, /적절치\s*않/g, /바르지\s*않/g, /바르지\s*못/g, /잘못/g,
+    /거리가\s*먼/g, /관계없는/g, /관계가\s*없는/g, /무관한/g, /어긋나는/g, /위반한\s*것/g, /반하는\s*것/g,
+    /않은\s*(?:것|하나|자|부분|경우)/g, /않는\s*(?:것|하나|자|부분|경우)/g, /없는\s*(?:것|하나|자|부분|경우)/g, /못하는\s*(?:것|하나|자|부분|경우)/g,
+    /않되/g, /되지\s*않/g, /아니라/g, /있지\s*않/g, /하고\s*있지\s*않/g, /않고\s*있/g,
+    /다른\s*(?:것은|하나는|하나를|것을|것)/g, /소속을\s*달리하는/g, /차이가\s*나는/g];
+  var PAST_INTENT_POS = [/옳은/g, /옳게/g, /바른/g, /바르게/g, /맞는/g, /맞게/g, /알맞은/g, /타당한/g, /타당하게/g, /적절한/g, /적합한/g, /해당하는/g, /해당되는/g, /부합하는/g, /옳다고/g, /맞다고/g];
+  var PAST_INTENT_WEAK = [/고른/g, /묶은/g, /연결한/g, /짝지은/g, /짝지어진/g, /배열한/g, /나열한/g];
+
+  function pastIsComboChoice(c) {
+    var t = String(c || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+    if (!t) { return false; }
+    return /^[ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ\s,·、ㆍ]+$/.test(t);
+  }
+  function pastComboLabels(text) {
+    var out = [], seen = {}, s = String(text || "");
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (PAST_BOX_LABELS.indexOf(ch) >= 0 && !seen[ch]) { seen[ch] = 1; out.push(ch); }
+    }
+    return out;
+  }
+  function pastBoxOf(q) {
+    if (!q) { return null; }
+    if (PAST_BOX_CACHE.hasOwnProperty(q.id)) { return PAST_BOX_CACHE[q.id]; }
+    var res = pastParseBox(q);
+    PAST_BOX_CACHE[q.id] = res;
+    return res;
+  }
+  function pastParseBox(q) {
+    var chs = q.choices || [];
+    if (chs.length < 2) { return null; }
+    for (var ci = 0; ci < chs.length; ci++) { if (!pastIsComboChoice(chs[ci])) { return null; } }
+    var txt = String(q.q || "");
+    var items = [], pos = 0, stem = "", li, lab, rx, m, labAt;
+    function trimT(s) { return String(s || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, ""); }
+    /* 1) ㄱ. ㄴ. … 마침표 형식 */
+    for (li = 0; li < PAST_BOX_LABELS.length; li++) {
+      lab = PAST_BOX_LABELS.charAt(li);
+      rx = new RegExp(lab + "\\s*[.．]\\s*", "g");
+      rx.lastIndex = pos;
+      m = rx.exec(txt);
+      if (!m) { break; }
+      if (!items.length) { stem = txt.slice(0, m.index); }
+      else { items[items.length - 1].text = txt.slice(pos, m.index); }
+      items.push({ label: lab, text: "" });
+      pos = rx.lastIndex;
+    }
+    if (items.length) { items[items.length - 1].text = txt.slice(pos); }
+    /* 2) 표의 ‘ㄱ: … | ㄴ: …’ 형식 */
+    if (items.length < 2 && /ㄱ\s*[:：]/.test(txt)) {
+      items = []; pos = 0; stem = "";
+      for (li = 0; li < PAST_BOX_LABELS.length; li++) {
+        lab = PAST_BOX_LABELS.charAt(li);
+        rx = new RegExp(lab + "\\s*[:：]\\s*", "g");
+        rx.lastIndex = pos;
+        m = rx.exec(txt);
+        if (!m) { break; }
+        if (!items.length) { stem = txt.slice(0, m.index); }
+        else { items[items.length - 1].text = txt.slice(pos, m.index).replace(/[|│]+/g, " "); }
+        items.push({ label: lab, text: "" });
+        pos = rx.lastIndex;
+      }
+      if (items.length) { items[items.length - 1].text = txt.slice(pos).replace(/[|│]+/g, " "); }
+    }
+    /* 3) 표의 ‘ㄱ … ㄴ …’ (마침표·콜론 없음) 형식 */
+    if (items.length < 2) {
+      items = []; pos = 0; stem = "";
+      for (li = 0; li < PAST_BOX_LABELS.length; li++) {
+        lab = PAST_BOX_LABELS.charAt(li);
+        rx = new RegExp("(?:^|[\\s|│])" + lab + "\\s+", "g");
+        rx.lastIndex = pos;
+        m = rx.exec(txt);
+        if (!m) { break; }
+        labAt = m.index + m[0].indexOf(lab);
+        if (!items.length) { stem = txt.slice(0, labAt); }
+        else { items[items.length - 1].text = txt.slice(pos, labAt); }
+        items.push({ label: lab, text: "" });
+        pos = m.index + m[0].length;
+      }
+      if (items.length) { items[items.length - 1].text = txt.slice(pos).replace(/[|│]+/g, " "); }
+    }
+    if (items.length < 2) { return null; }
+    var used = {}, okItems = [];
+    for (var i2 = 0; i2 < items.length; i2++) {
+      var it = { label: items[i2].label, text: trimT(items[i2].text) };
+      if (!it.text) { return null; }
+      used[it.label] = 1; okItems.push(it);
+    }
+    var union = {};
+    for (var cj = 0; cj < chs.length; cj++) {
+      var ls = pastComboLabels(chs[cj]);
+      for (var lj = 0; lj < ls.length; lj++) { union[ls[lj]] = 1; }
+    }
+    for (var uk in union) { if (union.hasOwnProperty(uk) && !used[uk]) { return null; } }
+    stem = trimT(stem).replace(/<\s*보\s*기\s*>\s*$/, "").replace(/\s+$/, "");
+    return { stem: stem, items: okItems };
+  }
+  function pastStemHead(q) {
+    var box = pastBoxOf(q);
+    if (box && box.stem) { return box.stem; }
+    return String(q.q || "");
+  }
+  function pastStemActual(q) {
+    if (!q) { return ""; }
+    if (PAST_STEM_CACHE.hasOwnProperty(q.id)) { return PAST_STEM_CACHE[q.id]; }
+    var t = pastStemHead(q).replace(/\s+/g, " ");
+    var qp = t.lastIndexOf("?");
+    var win = qp >= 0 ? t.slice(0, qp + 1) : t;
+    var bestEnd = -1, bestVal = "", i, rx, m;
+    function scan(arr, val) {
+      for (var ai = 0; ai < arr.length; ai++) {
+        rx = arr[ai]; rx.lastIndex = 0;
+        while ((m = rx.exec(win)) !== null) {
+          if (m.index + m[0].length > bestEnd) { bestEnd = m.index + m[0].length; bestVal = val; }
+          if (m[0].length === 0) { rx.lastIndex++; }
+        }
+      }
+    }
+    scan(PAST_INTENT_NEG, "X");
+    scan(PAST_INTENT_POS, "O");
+    if (!bestVal) {
+      var wbest = -1;
+      for (i = 0; i < PAST_INTENT_WEAK.length; i++) {
+        rx = PAST_INTENT_WEAK[i]; rx.lastIndex = 0;
+        while ((m = rx.exec(win)) !== null) {
+          if (m.index + m[0].length > wbest) { wbest = m.index + m[0].length; bestVal = "O"; }
+          if (m[0].length === 0) { rx.lastIndex++; }
+        }
+      }
+    }
+    PAST_STEM_CACHE[q.id] = bestVal;
+    return bestVal;
+  }
+  function pastStemOpp(v) { return v === "O" ? "X" : (v === "X" ? "O" : ""); }
+  function pastStemWord(v) { return v === "X" ? "옳지 않은 것" : "옳은 것"; }
+  /* 공식 정답지 기준으로 단일정답 문항의 선지별 O/X 진실을 유추 */
+  function pastChoiceTruth(q) {
+    if (!q || q.answer_type !== "single") { return null; }
+    var ans = pastAnsList(q);
+    if (ans.length !== 1) { return null; }
+    var intent = pastStemActual(q);
+    if (intent !== "O" && intent !== "X") { return null; }
+    var out = {}, opp = pastStemOpp(intent);
+    for (var i = 1; i <= 5; i++) { out[String(i)] = (i === ans[0]) ? intent : opp; }
+    return out;
+  }
+  /* 박스형 문항: 정답 조합에 든 보기 = 발문이 찾는 방향(옳은 것/옳지 않은 것) */
+  function pastBoxTruth(q) {
+    var box = pastBoxOf(q);
+    if (!box || q.answer_type !== "single") { return null; }
+    var ans = pastAnsList(q);
+    if (ans.length !== 1) { return null; }
+    var intent = pastStemActual(q);
+    if (intent !== "O" && intent !== "X") { return null; }
+    var combo = pastComboLabels((q.choices || [])[ans[0] - 1] || "");
+    if (!combo.length) { return null; }
+    var inCombo = {}, out = {}, opp = pastStemOpp(intent);
+    for (var i = 0; i < combo.length; i++) { inCombo[combo[i]] = 1; }
+    for (var j = 0; j < box.items.length; j++) {
+      var lb = box.items[j].label;
+      out[lb] = inCombo[lb] ? intent : opp;
+    }
+    return out;
+  }
+  function pastSanitizeBoxMarks(m, q) {
+    var out = {};
+    if (!m || typeof m !== "object") { return out; }
+    var box = pastBoxOf(q);
+    if (!box) { return out; }
+    for (var i = 0; i < box.items.length; i++) {
+      var lb = box.items[i].label, v = m[lb];
+      if (v === "O" || v === "X" || v === "T") { out[lb] = v; }
+    }
+    return out;
+  }
+  function pastBoxMarkCount(m) {
+    var n = 0;
+    for (var k in m) { if (m.hasOwnProperty(k)) { n++; } }
+    return n;
+  }
+  /* 메모 정확도: O/X 방향 메모만 세고 △·미표시는 감점하지 않음 */
+  function pastMemoScore(truth, marks) {
+    if (!truth || !marks) { return null; }
+    var marked = 0, hits = 0, miss = [];
+    for (var k in marks) {
+      if (!marks.hasOwnProperty(k)) { continue; }
+      if (marks[k] !== "O" && marks[k] !== "X") { continue; }
+      marked++;
+      if (truth[k] === marks[k]) { hits++; }
+      else { miss.push({ k: k, mine: marks[k], truth: truth[k] || "" }); }
+    }
+    return { marked: marked, hits: hits, miss: miss };
+  }
+  function pastPolExtrasOf(ps, q, choice, ok, marksIn, boxIn) {
+    var marks = (marksIn !== undefined && marksIn !== null) ? marksIn : pastSanitizeMarks(ps && ps.marks ? ps.marks[q.id] : null);
+    var boxMarks = (boxIn !== undefined && boxIn !== null) ? boxIn : pastSanitizeBoxMarks(ps && ps.boxMarks ? ps.boxMarks[q.id] : null, q);
+    var stemPol = (ps && ps.stemPol && (ps.stemPol[q.id] === "O" || ps.stemPol[q.id] === "X")) ? ps.stemPol[q.id] : "";
+    var actual = pastStemActual(q);
+    var stemOk = (stemPol && actual) ? (stemPol === actual) : null;
+    var pickedMark = (choice >= 1 && choice <= 5) ? (marks[String(choice)] || "") : "";
+    var conflict = !!(stemPol && pickedMark && pickedMark !== "T" && pickedMark !== stemPol);
+    var memo = pastMemoScore(pastChoiceTruth(q), marks);
+    var boxMemo = pastMemoScore(pastBoxTruth(q), boxMarks);
+    var memoAllOk = (!memo || memo.marked === 0 || memo.hits === memo.marked) && (!boxMemo || boxMemo.marked === 0 || boxMemo.hits === boxMemo.marked);
+    var anyMemo = (memo && memo.marked > 0) || (boxMemo && boxMemo.marked > 0);
+    return {
+      stemPol: stemPol, stemActual: actual, stemOk: stemOk, boxMarks: boxMarks,
+      pickedMark: pickedMark, conflict: conflict, memo: memo, boxMemo: boxMemo,
+      polMatch: !!(ok && stemOk === true && !conflict),
+      memoPerfect: !!(ok && anyMemo && memoAllOk && stemOk !== false)
+    };
   }
 
   /* ---------- v6 저장소: pastExamStats 확장 ---------- */
@@ -2597,6 +2900,41 @@ var APP = (function () {
     renderPast();
     try { window.scrollTo(0, sy); } catch (e2) { }
   }
+  /* v9.1: 발문 O/X 판별 토글 (메모 — 채점 전 자유롭게 선택/해제) */
+  function pastStem(v) {
+    var ps = state.pastSess;
+    if (!ps || ps.done) { return; }
+    var q = ps.items[ps.i];
+    if (!q) { return; }
+    if (ps.graded && ps.graded[q.id]) { return; }
+    if (v !== "O" && v !== "X") { return; }
+    if (!ps.stemPol) { ps.stemPol = {}; }
+    if (ps.stemPol[q.id] === v) { delete ps.stemPol[q.id]; } else { ps.stemPol[q.id] = v; }
+    var sy = 0; try { sy = window.scrollY || 0; } catch (e1) { }
+    renderPast();
+    try { window.scrollTo(0, sy); } catch (e2) { }
+  }
+  /* v9.1: 박스형 보기(ㄱ·ㄴ·ㄷ…)별 O/X/△ 메모 토글 */
+  function pastBoxMark(label, mark) {
+    var ps = state.pastSess;
+    if (!ps || ps.done) { return; }
+    var q = ps.items[ps.i];
+    if (!q) { return; }
+    if (ps.graded && ps.graded[q.id]) { return; }
+    var box = pastBoxOf(q);
+    if (!box) { return; }
+    var okLab = false;
+    for (var i = 0; i < box.items.length; i++) { if (box.items[i].label === label) { okLab = true; break; } }
+    if (!okLab) { return; }
+    if (PAST_MARK_VALS.indexOf(mark) < 0) { return; }
+    if (!ps.boxMarks) { ps.boxMarks = {}; }
+    var m = pastSanitizeBoxMarks(ps.boxMarks[q.id], q);
+    if (m[label] === mark) { delete m[label]; } else { m[label] = mark; }
+    if (pastBoxMarkCount(m)) { ps.boxMarks[q.id] = m; } else { delete ps.boxMarks[q.id]; }
+    var sy = 0; try { sy = window.scrollY || 0; } catch (e1) { }
+    renderPast();
+    try { window.scrollTo(0, sy); } catch (e2) { }
+  }
   function pastConf(v) {
     var ps = state.pastSess;
     if (!ps || ps.done) { return; }
@@ -2617,6 +2955,172 @@ var APP = (function () {
   }
 
   /* ---------- v6 풀이 렌더: 선지별 O/X/△ + 확신도 바 ---------- */
+  /* v9.1: 발문 O/X 판별 바 */
+  function pastStemBarHtml(ps, q, g) {
+    var cur = g ? (g.stemPol || "") : ((ps.stemPol && ps.stemPol[q.id]) || "");
+    var actual = g ? (g.stemActual !== undefined ? g.stemActual : pastStemActual(q)) : pastStemActual(q);
+    var dis = g ? " disabled" : "";
+    var h = '<div class="polbar" role="group" aria-label="문제 판별: 옳은 것 찾기 또는 옳지 않은 것 찾기">';
+    h += '<div class="polrow"><span class="pollab">문제 판별</span>';
+    h += '<button type="button" class="polbtn pol-o' + (cur === "O" ? " on" : "") + '" data-act="past-stem" data-v="O" aria-pressed="' + (cur === "O" ? "true" : "false") + '"' + dis + '>O 옳은 것 찾기</button>';
+    h += '<button type="button" class="polbtn pol-x' + (cur === "X" ? " on" : "") + '" data-act="past-stem" data-v="X" aria-pressed="' + (cur === "X" ? "true" : "false") + '"' + dis + '>X 옳지 않은 것 찾기</button>';
+    h += '</div>';
+    if (cur === "O") { h += '<div class="polbadge o">선지에서 O인 것을 찾는 문제</div>'; }
+    else if (cur === "X") { h += '<div class="polbadge x">선지에서 X인 것을 찾는 문제</div>'; }
+    else if (g) { h += '<div class="polhint">문제 판별 미선택' + (actual ? ' — 발문 취지: ' + actual + '(' + pastStemWord(actual) + ')' : ' — 발문 취지 자동 판별이 어려운 문항이에요') + '</div>'; }
+    else { h += '<div class="polhint">발문이 ‘옳은 것’을 찾는지 ‘옳지 않은 것’을 찾는지 먼저 골라 보세요. (선택은 메모 — 안 골라도 채점됩니다)</div>'; }
+    h += '</div>';
+    return h;
+  }
+  /* v9.1: 박스형 보기(ㄱ·ㄴ·ㄷ…)별 O/X/△ 메모 + 현재 메모 조합 요약 */
+  function pastBoxHtml(q, marks, opts) {
+    opts = opts || {};
+    var box = pastBoxOf(q);
+    if (!box) { return ""; }
+    marks = pastSanitizeBoxMarks(marks, q);
+    var truth = opts.truth || null;
+    var dis = opts.interactive ? "" : " disabled";
+    var h = '<div class="boxwrap">';
+    h += '<div class="boxhead"><span class="boxlab">보기</span><span class="boxhint">' + (opts.graded ? '보기별 O/X 메모를 정답 조합과 비교합니다 (정오는 정답 조합 기준 유추)' : '각 보기 옆 O·X·△는 선택 메모 — 일부만 표시하거나 생략해도 됩니다') + '</span></div>';
+    for (var i = 0; i < box.items.length; i++) {
+      var it = box.items[i], mk = marks[it.label] || "";
+      var rowCls = "brow" + (mk === "O" ? " row-o" : (mk === "X" ? " row-x" : (mk === "T" ? " row-t" : "")));
+      h += '<div class="' + rowCls + '" data-l="' + esc(it.label) + '">';
+      h += '<div class="bline"><span class="blab">' + esc(it.label) + '</span><span class="btext">' + esc(it.text) + '</span>';
+      if (opts.graded && truth && truth[it.label]) {
+        var tv = truth[it.label];
+        var hit = (mk === "O" || mk === "X") ? (mk === tv) : null;
+        var tb = (hit === true ? ("정답 조합상 " + tv + " ✓") : (hit === false ? ("정답 조합상 " + tv + " ✗") : ("정답 조합상 " + tv)));
+        h += '<span class="btruth ' + (hit === false ? "no" : (hit === true ? "ok" : "")) + '">' + tb + '</span>';
+      }
+      h += '</div>';
+      h += '<div class="bmarks" role="group" aria-label="보기 ' + esc(it.label) + ' 메모">';
+      for (var mi = 0; mi < PAST_MARK_VALS.length; mi++) {
+        var mv = PAST_MARK_VALS[mi], on = (mk === mv);
+        var lc = mv === "O" ? "o" : (mv === "X" ? "x" : "t");
+        h += '<button type="button" class="bmk bmk-' + lc + (on ? " on" : "") + '" data-act="past-boxmark" data-l="' + esc(it.label) + '" data-m="' + mv + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="보기 ' + esc(it.label) + ' ' + (mv === "T" ? "삼각형(긴가민가)" : mv) + ' 메모"' + dis + '>' + PAST_MARK_LABEL[mv] + '</button>';
+      }
+      h += '</div></div>';
+    }
+    var parts = [];
+    for (var j = 0; j < box.items.length; j++) {
+      var lb = box.items[j].label;
+      if (marks[lb]) { parts.push(lb + "(" + PAST_MARK_LABEL[marks[lb]] + ")"); }
+    }
+    h += '<div class="boxsum"><b>' + (opts.graded ? '내 메모 조합' : '현재 메모 조합') + ':</b> ' + (parts.length ? parts.join(" · ") : '<span class="muted">아직 표시 없음 — 일부만 표시해도 돼요</span>') + '</div>';
+    if (opts.graded) {
+      var ans = pastAnsList(q);
+      if (ans.length === 1) {
+        var combo = pastComboLabels((q.choices || [])[ans[0] - 1] || "");
+        h += '<div class="boxsum ans"><b>정답 조합:</b> ' + (combo.length ? combo.join(", ") : "–") + ' (' + PAST_CHOICE_MARK[ans[0] - 1] + ')</div>';
+      } else if (ans.length > 1) {
+        var alist = [];
+        for (var ai = 0; ai < ans.length; ai++) { alist.push(PAST_CHOICE_MARK[ans[ai] - 1] + ' ' + pastComboLabels(q.choices[ans[ai] - 1] || "").join(", ")); }
+        h += '<div class="boxsum ans"><b>공식 정답:</b> ' + alist.join(" / ") + '</div>';
+      }
+      if (truth) {
+        var tparts = [];
+        for (var t = 0; t < box.items.length; t++) { var tl = box.items[t].label; tparts.push(tl + "(" + truth[tl] + ")"); }
+        h += '<div class="boxsum truth"><b>정답 조합 기준 정오(유추):</b> ' + tparts.join(" · ") + '</div>';
+      } else {
+        h += '<div class="boxsum truth"><b>정오 비교:</b> 복수정답이거나 발문 취지 자동 판별이 어려워 보기별 정오 비교를 생략합니다.</div>';
+      }
+    }
+    h += '</div>';
+    return h;
+  }
+  /* v9.1: 제출 전 주의 — 문제 판별과 고른 선지의 메모 방향이 엇갈릴 때만 작게 알림 (제출은 막지 않음) */
+  function pastPreSubmitWarnHtml(ps, q, g, picked) {
+    if (ps.instant || g || !picked) { return ""; }
+    var sp = (ps.stemPol && ps.stemPol[q.id]) || "";
+    if (!sp) { return ""; }
+    var marks = pastSanitizeMarks(ps.marks ? ps.marks[q.id] : null);
+    var pm = marks[String(picked)] || "";
+    if (!pm || pm === "T" || pm === sp) { return ""; }
+    return '<div class="polwarn" role="status">⚠ 문제는 <b>' + sp + '(' + pastStemWord(sp) + ')</b>를 찾는데, 고른 ' + PAST_CHOICE_MARK[picked - 1] + '은(는) <b>' + pm + '</b>로 메모했어요. 제출은 그대로 할 수 있어요.</div>';
+  }
+  function pastMemoMissText(score, labelFn) {
+    if (!score || !score.miss.length) { return ""; }
+    var arr = [];
+    for (var i = 0; i < score.miss.length; i++) {
+      var m = score.miss[i];
+      arr.push(labelFn(m.k) + " " + m.mine + "→" + m.truth);
+    }
+    return arr.join(", ");
+  }
+  function pastConsistencyHtml(q, d) {
+    if (!d) { return ""; }
+    var sp = d.stemPol || "";
+    var actual = d.stemActual || "";
+    var lines = [];
+    var cm = d.memo || null, bm = d.boxMemo || null;
+    var warn = (!d.ok) || !!d.conflict || (d.stemOk === false) || !!(cm && cm.hits < cm.marked) || !!(bm && bm.hits < bm.marked);
+    var good = !!d.ok && !warn && (!!d.polMatch || !!d.memoPerfect);
+    var h = '<div class="polres' + (good ? " good" : (warn ? " warn" : "")) + '">';
+    var badges = "";
+    if (d.ok && d.polMatch) { badges += '<span class="polpill good">🎯 판별·정답 일치</span>'; }
+    if (d.ok && d.memoPerfect) { badges += '<span class="polpill good">정답 · 메모도 정확!</span>'; }
+    if (d.ok && !d.polMatch && !d.memoPerfect) { badges += '<span class="polpill good">정답</span>'; }
+    if (!d.ok) { badges += '<span class="polpill no">오답 — 정답은 ' + esc(pastAnswerText(q)) + '</span>'; }
+    if (badges) { h += '<div class="pbadges">' + badges + '</div>'; }
+    if (sp) {
+      if (actual) {
+        if (sp === actual) { lines.push('<div class="pl">✓ 문제 판별 ' + sp + ' — 발문은 ' + actual + '(' + pastStemWord(actual) + ')를 요구해 일치해요.</div>'); }
+        else { lines.push('<div class="pl">⚠ 발문은 ' + actual + '(' + pastStemWord(actual) + ')를 요구했어요 — 문제 판별을 ' + sp + '로 선택했어요.</div>'); }
+      } else {
+        lines.push('<div class="pl">문제 판별 ' + sp + ' 선택 — 이 발문은 취지를 자동 판별하기 어려워 일치 여부를 확인하지 않았어요.</div>');
+      }
+    } else if (actual) {
+      lines.push('<div class="pl">발문은 ' + actual + '(' + pastStemWord(actual) + ')를 요구해요. 문제 판별을 먼저 선택하면 일치 여부를 확인해 드려요.</div>');
+    }
+    if (d.conflict) {
+      lines.push('<div class="pl">⚠ 문제는 ' + sp + '(' + pastStemWord(sp) + ')를 찾는데, 고른 ' + (d.choice ? PAST_CHOICE_MARK[d.choice - 1] : "선지") + '은(는) ' + (d.pickedMark || "?") + '로 메모했어요.</div>');
+    }
+    if (cm) {
+      if (cm.marked === 0) {
+        lines.push('<div class="pl">선지 메모 없음 — 메모를 생략해도 최종 정답만으로 정상 채점돼요.</div>');
+      } else if (cm.hits === cm.marked) {
+        lines.push('<div class="pl">메모 정확: ' + cm.hits + '/' + cm.marked + ' — 남긴 선지 메모가 모두 실제 취지와 맞아요.</div>');
+      } else {
+        lines.push('<div class="pl">메모 정확: ' + cm.hits + '/' + cm.marked + ' — ' + pastMemoMissText(cm, function (k) { return PAST_CHOICE_MARK[(parseInt(k, 10) || 1) - 1]; }) + ' 메모가 실제 취지와 달라요. (정답 판정은 공식 정답 기준 그대로)</div>');
+      }
+    } else {
+      var why = pastIsMulti(q) ? "복수정답·전항정답 문항" : "발문 취지 자동 판별이 어려운 문항";
+      lines.push('<div class="pl">' + why + '이라 선지 메모 정확도 자동 비교는 생략합니다. 정답 판정은 공식 정답 기준입니다.</div>');
+    }
+    if (pastBoxOf(q)) {
+      if (bm) {
+        if (bm.marked === 0) { lines.push('<div class="pl">보기 메모 없음 — 보기 O/X 메모를 생략해도 정상 채점돼요.</div>'); }
+        else if (bm.hits === bm.marked) { lines.push('<div class="pl">보기 메모 정확: ' + bm.hits + '/' + bm.marked + ' — 정답 조합 기준으로 모두 맞아요.</div>'); }
+        else { lines.push('<div class="pl">보기 메모 정확: ' + bm.hits + '/' + bm.marked + ' — ' + pastMemoMissText(bm, function (k) { return k; }) + ' (정답 조합 기준 유추)</div>'); }
+      } else {
+        lines.push('<div class="pl">보기 메모 정확도는 이 문항에서 자동 비교하지 않았어요.</div>');
+      }
+    }
+    h += lines.join("");
+    h += '</div>';
+    return h;
+  }
+  function pastPolPillsHtml(d) {
+    var h = "";
+    if (d.ok && d.polMatch) { h += '<span class="polpill good">🎯 판별·정답 일치</span>'; }
+    if (d.ok && d.memoPerfect) { h += '<span class="polpill good">메모도 정확</span>'; }
+    if (d.stemPol) {
+      var pc = d.stemOk === true ? "good" : (d.stemOk === false ? "no" : "");
+      h += '<span class="polpill ' + pc + '">문제 판별 ' + d.stemPol + (d.stemOk === true ? ' ✓' : (d.stemOk === false ? ' ✗' : '')) + '</span>';
+    }
+    if (d.memo && d.memo.marked > 0) {
+      var mc = d.memo.hits === d.memo.marked ? "good" : "warn";
+      h += '<span class="polpill ' + mc + '">메모 정확 ' + d.memo.hits + '/' + d.memo.marked + '</span>';
+    } else if (d.ok && d.memo && d.memo.marked === 0) {
+      h += '<span class="polpill">메모 생략 정답</span>';
+    }
+    if (d.boxMemo && d.boxMemo.marked > 0) {
+      var bc = d.boxMemo.hits === d.boxMemo.marked ? "good" : "warn";
+      h += '<span class="polpill ' + bc + '">보기 메모 ' + d.boxMemo.hits + '/' + d.boxMemo.marked + '</span>';
+    }
+    return h;
+  }
   function pastChoiceRowsHtml(ps, q, g, picked) {
     var marks = g ? (g.marks || {}) : pastSanitizeMarks(ps.marks ? ps.marks[q.id] : null);
     var h = "";
@@ -2636,7 +3140,7 @@ var APP = (function () {
       h += '<div class="' + rowCls + '" data-c="' + ci + '">';
       h += '<button class="' + cls + '" type="button" data-act="past-pick" data-c="' + ci + '"' + (g ? " disabled" : "") + '>';
       h += '<span class="cnum">' + PAST_CHOICE_MARK[ci - 1] + '</span><span class="ctext">' + esc(q.choices[ci - 1] || "") + '</span></button>';
-      h += '<div class="cmarks" role="group" aria-label="' + PAST_CHOICE_MARK[ci - 1] + ' 선지 소거 표시">';
+      h += '<div class="cmarks" role="group" aria-label="' + PAST_CHOICE_MARK[ci - 1] + ' 선지 O/X/△ 메모">';
       for (var mi = 0; mi < PAST_MARK_VALS.length; mi++) {
         var mv = PAST_MARK_VALS[mi];
         var on = (mk === mv);
@@ -2717,7 +3221,7 @@ var APP = (function () {
     });
     h += '</div>';
     h += '<div class="mbar">';
-    h += '<span class="mchip elim' + ((r.elimCorrectCount || 0) > 0 ? " on" : "") + '">정답 선지 X 소거 실수 <b>' + (r.elimCorrectCount || 0) + '회</b></span>';
+    h += '<span class="mchip elim' + ((r.elimCorrectCount || 0) > 0 ? " on" : "") + '">정답 선지 반대 방향 메모 <b>' + (r.elimCorrectCount || 0) + '회</b></span>';
     h += '<span class="mchip tri' + ((r.triTotal || 0) > 0 ? " on" : "") + '">△ 머뭇거린 선지 <b>' + (r.triTotal || 0) + '개</b></span>';
     h += '</div>';
     return h;
@@ -2729,7 +3233,8 @@ var APP = (function () {
     if (d.conf && CONF_BY_K[d.conf]) {
       h += '<span class="cbadge ' + d.conf + '">' + CONF_BY_K[d.conf].name + (d.confAuto ? '<i>자동</i>' : '') + '</span>';
     }
-    if (d.elim) { h += '<span class="ebadge">정답 선지 X 소거</span>'; }
+    if (d.elim) { h += '<span class="ebadge">' + (d.stemActual === "X" ? "정답 선지 반대 메모" : "정답 선지 X 소거") + '</span>'; }
+    h += pastPolPillsHtml(d);
     h += '</div>';
     var marks = d.marks || {};
     var pills = "";
@@ -2793,7 +3298,7 @@ var APP = (function () {
         h += '<div class="mgbar ' + d.k + '"><span class="mg-name" style="color:' + d.color + '">' + d.name + '</span><div class="bar"><i style="width:' + pct + '%;background:' + d.color + '"></i></div><span class="mg-v" style="color:' + d.color + '">' + n + '<small> · ' + pct + '%</small></span></div>';
       });
       h += '<div class="mbar">';
-      h += '<span class="mchip elim' + (m.elim > 0 ? " on" : "") + '">정답 선지 X 소거 실수 <b>' + m.elim + '회</b></span>';
+      h += '<span class="mchip elim' + (m.elim > 0 ? " on" : "") + '">정답 선지 반대 방향 메모 <b>' + m.elim + '회</b></span>';
       h += '<span class="mchip tri' + (m.hesitate > 0 ? " on" : "") + '">△ 머뭇거림 <b>' + m.hesitate + '개</b></span>';
       h += '</div>';
       if (m.subj.length) {
@@ -2854,7 +3359,7 @@ var APP = (function () {
   function pastWeakFixQueue() {
     var tierDefs = [
       ["miscon_err", "착각·오개념"], ["lucky_ok", "운 좋게 맞힘"], ["unknown_err", "완전 모름"],
-      ["wrong", "최근 오답"], ["elim", "정답 선지 X 소거 실수"], ["todo", "미풀이"], ["rest", "나머지"]
+      ["wrong", "최근 오답"], ["elim", "정답 선지 반대 방향 메모"], ["todo", "미풀이"], ["rest", "나머지"]
     ];
     var buckets = {};
     tierDefs.forEach(function (t) { buckets[t[0]] = []; });
@@ -2932,7 +3437,7 @@ var APP = (function () {
       if (c.n > 0) { parts.push('<span class="m5b-chip' + (c.k === "rest" ? " rest" : "") + '" title="풀 ' + c.avail + '문항">' + esc(c.name) + ' <b>' + c.n + '</b></span>'); }
     });
     h += '<div class="m5b-chips">' + (parts.length ? parts.join("") : '<span class="mini">출제 풀 준비 중</span>') + '</div>';
-    h += '<p class="mini" style="margin-top:6px">순서: 착각·오개념 → 운 좋게 맞힘 → 완전 모름 → 최근 오답 → 정답 선지 X 소거 실수 → 미풀이 → 나머지 · 과목 라운드로빈.</p>';
+    h += '<p class="mini" style="margin-top:6px">순서: 착각·오개념 → 운 좋게 맞힘 → 완전 모름 → 최근 오답 → 정답 선지 반대 방향 메모 → 미풀이 → 나머지 · 과목 라운드로빈.</p>';
     h += '</div>';
     return h;
   }
@@ -7138,6 +7643,8 @@ var APP = (function () {
 
     /* v6 — 선지별 O/X/△ 소거 마킹 · 확신도 · 메타인지 · 실전 5지선다 모의 */
     if (act === "past-mark") { pastMark(Number(el.getAttribute("data-c")), el.getAttribute("data-m")); return; }
+    if (act === "past-stem") { pastStem(el.getAttribute("data-v")); return; }
+    if (act === "past-boxmark") { pastBoxMark(el.getAttribute("data-l"), el.getAttribute("data-m")); return; }
     if (act === "past-conf") { pastConf(el.getAttribute("data-v")); return; }
     if (act === "past-qfilter") {
       var qf = el.getAttribute("data-q") || "all";
@@ -13771,6 +14278,8 @@ var APP = (function () {
     pastExamStats: function () { return store.pastExamStats || {}; },
     pastMetaSummary: pastMetaSummary, startMock5: startMock5, pastWeakFixQueue: pastWeakFixQueue,
     pastMark: pastMark, pastConf: pastConf, pastRetryWeak: pastRetryWeak,
+    pastStem: pastStem, pastBoxMark: pastBoxMark, pastStemActual: pastStemActual, pastBoxOf: pastBoxOf,
+    pastChoiceTruth: pastChoiceTruth, pastBoxTruth: pastBoxTruth, pastBoxHtml: pastBoxHtml, pastStemBarHtml: pastStemBarHtml,
     normPastStat: normPastStat, pastQuadOf: pastQuadOf, pastElimCorrect: pastElimCorrect,
     mnData: MN, mnPinnedHtml: mnPinnedHtml, mnDiagramSvg: mnDiagramSvg, mnCustomOutline: mnCustomOutline, mnCustomKeyword: mnCustomKeyword,
     mnSpeechOk: mnSpeechOk,
