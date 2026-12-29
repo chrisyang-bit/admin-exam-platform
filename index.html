@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="행정사 1차 실전 25문항·20분, 2차 소문항 1)·2) 주관식·재풀이 비교 코칭을 담은 오프라인 올인원 수험 플랫폼">
-<title>행정사 올인원 수험 플랫폼 · v9.1</title>
+<title>행정사 올인원 수험 플랫폼 · v9.2</title>
 <meta name="apple-mobile-web-app-title" content="행정사 수험">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -1632,6 +1632,39 @@ body.eb-open{overflow:hidden}
 .polpill.no{background:#fdecea;border-color:#f3c1bc;color:#9a2721}
 @media (max-width:400px){ .bmarks{margin-left:0} .pollab{flex:1 1 100%} }
 
+/* ================== v9.2 — ⚖️ 판례형 · 📜 조문형 · 🔀 혼합형 · 📘 이론 자동 분류 배지 ================== */
+.basis-badge{display:inline-flex;align-items:center;gap:2px;border-radius:999px;padding:1.5px 7px;font-size:10px;font-weight:800;line-height:1.5;white-space:nowrap;border:1px solid transparent;letter-spacing:-.1px;vertical-align:middle}
+.basis-badge.b-case{background:#efeaff;color:#5a37b0;border-color:#d6c8f5}
+.basis-badge.b-statute{background:#e9f0ff;color:#2151c0;border-color:#c9d9fb}
+.basis-badge.b-mixed{background:#e2f5f7;color:#0a6c78;border-color:#bfe4e9}
+.basis-badge.b-theory{background:#eceff7;color:#5a6784;border-color:#dbe1ee}
+.basis-badge.sm{font-size:9.5px;padding:1px 6px}
+.basis-shead{font-size:10.5px;font-weight:800;color:#3a4a6a;line-height:1.45;margin:0 1px}
+.basis-shead span{font-weight:600;color:#8a94ab}
+.basis-chiprow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px;min-width:0}
+.basis-chiprow .flab{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#8a94ab;letter-spacing:.2px;margin-right:1px}
+.basis-chip{display:inline-flex;align-items:center;gap:2px;border-radius:999px;border:1px solid #e2e8f4;background:#f2f5fb;color:#44506e;padding:5px 9px;min-height:32px;font-size:11px;font-weight:800;line-height:1.3;white-space:nowrap;cursor:pointer}
+.basis-chip .n{font-size:10px;opacity:.75;margin-left:2px;font-weight:700}
+.basis-chip.on{background:#22335c;border-color:#22335c;color:#fff}
+.basis-chip.k-case.on{background:#5a37b0;border-color:#5a37b0}
+.basis-chip.k-statute.on{background:#2151c0;border-color:#2151c0}
+.basis-chip.k-mixed.on{background:#0a6c78;border-color:#0a6c78}
+.basis-chip.k-theory.on{background:#5a6784;border-color:#5a6784}
+.basis-sum{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;min-width:0}
+.basis-sum .bsum{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 5px;max-width:100%;padding:4px 8px;border:1px solid #e4e9f3;border-radius:10px;background:#fafbfe;font-size:10px;font-weight:800;color:#44506e;line-height:1.45;min-width:0}
+.basis-sum .bsum>b{font-size:10.5px;font-weight:900;color:#2a3a66}
+.basis-sum .bsum i{font-style:normal;font-weight:800;white-space:nowrap}
+.basis-sum .bsum i.c-case{color:#5a37b0}
+.basis-sum .bsum i.c-statute{color:#2151c0}
+.basis-sum .bsum i.c-mixed{color:#0a6c78}
+.basis-sum .bsum i.c-theory{color:#5a6784}
+.basis-details{margin-top:8px}
+.basis-details>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;min-height:30px;font-size:10.5px;font-weight:800;color:#3a4a6a;line-height:1.5}
+.basis-details>summary::-webkit-details-marker{display:none}
+.basis-details>summary::before{content:"▸";font-size:10px;color:#8a94ab}
+.basis-details[open]>summary::before{content:"▾"}
+.basis-details>summary span{font-weight:600;color:#8a94ab}
+
 </style>
 </head>
 <body>
@@ -2236,6 +2269,7 @@ var APP = (function () {
     h += '<div class="card pastq" style="margin-top:10px">';
     h += '<div class="qmeta"><span class="pill">' + esc(sb.name) + '</span><span class="pill s">' + esc(pastYearLabel(q.year)) + '</span><span class="lbl">' + q.num + '번</span>';
     if (ps.instant && g && isMulti) { h += '<span class="mubadge">' + pastMultiBadge(q) + '</span>'; }
+    h += basisBadgeHtml(basisOf(q, "past"));
     h += '</div>';
     var boxQ = pastBoxOf(q);
     h += '<p class="statement past-qtext">' + esc(boxQ && boxQ.stem ? boxQ.stem : q.q) + '</p>';
@@ -2287,6 +2321,7 @@ var APP = (function () {
     h += '<div class="prr-top"><span class="prr-mark">' + (d.ok ? "✓" : "✕") + '</span>';
     h += '<span class="pill">' + esc(sb.name) + '</span><span class="mini">' + esc(pastYearLabel(q.year)) + ' · ' + q.num + '번</span>';
     if (isMulti) { h += '<span class="mubadge">' + pastMultiBadge(q) + '</span>'; }
+    h += basisBadgeHtml(basisOf(q, "past"));
     h += '<span class="prr-res ' + (d.ok ? "ok" : "no") + '">' + (d.unanswered ? "미응답" : (d.ok ? "정답" : "오답")) + '</span></div>';
     h += pastRowMetaHtml(d);
     h += '<div class="prr-q">' + esc(open ? q.q : truncateText(q.q, 140)) + '</div>';
@@ -2443,7 +2478,7 @@ var APP = (function () {
     return h;
   }
   function bankPastFilters() {
-    if (!state.bankPast) { state.bankPast = { year: "all", subj: "all", status: "all", q: "" }; }
+    if (!state.bankPast) { state.bankPast = { year: "all", subj: "all", status: "all", basis: "all", q: "" }; }
     return state.bankPast;
   }
   function bankPastFiltered() {
@@ -2458,6 +2493,8 @@ var APP = (function () {
       if (f.status === "wrong" && !lastWrong) { return false; }
       if (f.status === "correct" && !(done && !lastWrong)) { return false; }
       if (f.status === "todo" && done) { return false; }
+      var bfBasis = f.basis || "all";
+      if (bfBasis !== "all" && basisOf(q, "past").k !== bfBasis) { return false; }
       if (term) {
         var hay = (q.q + " " + (q.choices || []).join(" ")).toLowerCase();
         if (hay.indexOf(term) < 0) { return false; }
@@ -2481,6 +2518,7 @@ var APP = (function () {
       h += '<div class="customrow bp-row">';
       h += '<div class="cmain"><div class="bp-top"><span class="pill">' + esc(sb.name) + '</span><span class="mini">' + esc(pastYearLabel(q.year)) + ' · ' + q.num + '번</span>';
       if (pastIsMulti(q)) { h += '<span class="mubadge">' + pastMultiBadge(q) + '</span>'; }
+      h += basisBadgeHtml(basisOf(q, "past"));
       h += '<span class="bp-status ' + (status === "최근 오답" ? "no" : (status === "최근 정답" ? "ok" : "")) + '">' + status + (st && st.attempts ? ' ' + st.correct + '/' + st.attempts : '') + '</span></div>';
       h += '<div class="ctext bp-q">' + esc(truncateText(q.q, 90)) + '</div></div>';
       h += '<button class="btn sm ghost bp-go" type="button" data-act="bank-past-start" data-id="' + esc(q.id) + '">풀기</button>';
@@ -2510,7 +2548,10 @@ var APP = (function () {
     [{ k: "all", n: "전체" }, { k: "wrong", n: "최근 오답" }, { k: "correct", n: "최근 정답" }, { k: "todo", n: "미풀이" }].forEach(function (c) {
       h += '<button type="button" class="fc-chip' + (f.status === c.k ? " on" : "") + '" data-act="bank-past-f" data-k="status" data-v="' + c.k + '">' + c.n + '</button>';
     });
-    h += '</div></div>';
+    h += '</div>';
+    h += basisChipsHtml(pastBasisCounts(), f.basis || "all", "past");
+    h += '</div>';
+    h += '<div class="card basis-sumcard"><div class="basis-shead">과목별 분포 <span>문항 텍스트의 판례·조문 신호를 규칙으로 자동 분류 (AI 호출 0)</span></div>' + basisSummaryHtml(pastBasisBySubj()) + '</div>';
     h += '<div id="bp-list">' + bankPastListHtml() + '</div>';
     return h;
   }
@@ -3121,6 +3162,173 @@ var APP = (function () {
     }
     return h;
   }
+  /* ================== v9.2 — ⚖️ 판례형 · 📜 조문형 · 🔀 혼합형 · 📘 이론 자동 분류 (순수 규칙 · AI 호출 0) ================== */
+  var BASIS_DEFS = {
+    case: { k: "case", emoji: "⚖️", label: "판례형", cls: "b-case" },
+    statute: { k: "statute", emoji: "📜", label: "조문형", cls: "b-statute" },
+    mixed: { k: "mixed", emoji: "🔀", label: "혼합형", cls: "b-mixed" },
+    theory: { k: "theory", emoji: "📘", label: "이론", cls: "b-theory" }
+  };
+  var BASIS_ORDER = ["all", "case", "statute", "mixed", "theory"];
+  var BASIS_CASE_RES = [
+    /대법원/g, /헌법재판소|헌재/g, /판례/g, /판시|판결/g, /전원합의체/g,
+    /\d{2,4}\s*[다두도나마바라가헌]\s*\d+/g,
+    /(?:구합|구단|재두|재다|헌마|헌바|헌라|헌가)\s*\d+/g
+  ];
+  var BASIS_STAT_RES = [
+    /제\s*\d+\s*조(?:의\s*\d+)?/g, /제\s*\d+\s*항/g, /제\s*\d+\s*호/g, /§\s*\d+/g,
+    /시행령|시행규칙|법령/g, /규정/g,
+    /(?:헌법|민법|행정절차법|행정사법|행정심판법|비송사건절차법|행정기본법|행정소송법|민사소송법|국가배상법|행정대집행법)\s*제/g
+  ];
+  var BASIS_CACHE = {};
+
+  function basisTextOf(it) {
+    if (it == null) { return ""; }
+    if (typeof it === "string") { return it; }
+    var parts = [], i, j;
+    if (it.q) { parts.push(it.q); }
+    if (it.title) { parts.push(it.title); }
+    if (it.topic) { parts.push(it.topic); }
+    if (it.name) { parts.push(it.name); }
+    if (it.statute) { parts.push(it.statute); }
+    if (it.guide) { parts.push(it.guide); }
+    if (it.choices && it.choices.length) { parts.push(it.choices.join(" ")); }
+    if (it.keywords && it.keywords.length) { parts.push(it.keywords.join(" ")); }
+    if (it.modelAnswer) { parts.push(it.modelAnswer); }
+    if (it.reviewPoints && it.reviewPoints.length) { parts.push(it.reviewPoints.join(" ")); }
+    if (it.subs && it.subs.length) {
+      for (i = 0; i < it.subs.length; i++) { if (it.subs[i] && it.subs[i].q) { parts.push(it.subs[i].q); } }
+    }
+    if (it.rubric && it.rubric.length) {
+      for (j = 0; j < it.rubric.length; j++) {
+        var r = it.rubric[j];
+        if (!r) { continue; }
+        if (r.name) { parts.push(r.name); }
+        if (r.statute) { parts.push(r.statute); }
+        if (r.guide) { parts.push(r.guide); }
+        if (r.keywords && r.keywords.length) { parts.push(r.keywords.join(" ")); }
+      }
+    }
+    return parts.join(" ");
+  }
+  function basisMatchCount(res, text) {
+    var n = 0;
+    for (var i = 0; i < res.length; i++) {
+      var m = text.match(res[i]);
+      if (m) { n += m.length; }
+    }
+    return n;
+  }
+  /* 순수 규칙 분류 — 1차·2차 공통. 판례 신호와 조문 신호를 세어 4종으로 나눈다. */
+  function classifyBasis(item) {
+    var text = basisTextOf(item);
+    var caseN = basisMatchCount(BASIS_CASE_RES, text);
+    var statN = basisMatchCount(BASIS_STAT_RES, text);
+    var k = (caseN && statN) ? "mixed" : (caseN ? "case" : (statN ? "statute" : "theory"));
+    var d = BASIS_DEFS[k];
+    return {
+      k: k, emoji: d.emoji, label: d.label, cls: d.cls, caseN: caseN, statN: statN,
+      title: "판례 신호 " + caseN + "건 · 조문 신호 " + statN + "건" + (k === "theory" ? " (이론·학설·일반 개념)" : "")
+    };
+  }
+  function basisOf(item, kind) {
+    if (!item) { return null; }
+    if (item.id) {
+      var key = (kind || "x") + ":" + item.id;
+      if (BASIS_CACHE[key]) { return BASIS_CACHE[key]; }
+      var r = classifyBasis(item);
+      BASIS_CACHE[key] = r;
+      return r;
+    }
+    return classifyBasis(item);
+  }
+  function basisBadgeHtml(item, kind, extraCls) {
+    if (!item) { return ""; }
+    var b = (item.k && BASIS_DEFS[item.k]) ? item : basisOf(item, kind);
+    if (!b) { return ""; }
+    return '<span class="basis-badge ' + b.cls + (extraCls ? " " + extraCls : "") + '" data-basis="' + b.k + '" title="' + esc(b.title) + '">' + b.emoji + " " + esc(b.label) + "</span>";
+  }
+  function basisCountsList(list, kind) {
+    var c = { all: 0, case: 0, statute: 0, mixed: 0, theory: 0 };
+    for (var i = 0; i < list.length; i++) {
+      var b = basisOf(list[i], kind);
+      c.all++; c[b.k]++;
+    }
+    return c;
+  }
+  var _BASIS_PAST_COUNTS = null, _BASIS_PAST_BY_SUBJ = null;
+  function pastBasisCounts() {
+    if (!_BASIS_PAST_COUNTS) { _BASIS_PAST_COUNTS = basisCountsList(PAST, "past"); }
+    return _BASIS_PAST_COUNTS;
+  }
+  function essayBasisCounts() { return basisCountsList(allEssay(), "essay"); }
+  function pastBasisBySubj() {
+    if (!_BASIS_PAST_BY_SUBJ) {
+      var map = {}, order = [];
+      PAST_SUBJ.forEach(function (s) { map[s.k] = { k: s.k, name: s.short, all: 0, case: 0, statute: 0, mixed: 0, theory: 0 }; order.push(s.k); });
+      for (var i = 0; i < PAST.length; i++) {
+        var q = PAST[i], sk = pastSubj(q).k, b = basisOf(q, "past");
+        if (!map[sk]) { map[sk] = { k: sk, name: sk, all: 0, case: 0, statute: 0, mixed: 0, theory: 0 }; order.push(sk); }
+        map[sk].all++; map[sk][b.k]++;
+      }
+      _BASIS_PAST_BY_SUBJ = order.map(function (k) { return map[k]; });
+    }
+    return _BASIS_PAST_BY_SUBJ;
+  }
+  function essayBasisBySubj() {
+    var all = allEssay(), map = {}, out = [], i;
+    ESUBJ.forEach(function (s) { map[s.id] = { k: s.id, name: s.short, all: 0, case: 0, statute: 0, mixed: 0, theory: 0 }; });
+    for (i = 0; i < all.length; i++) {
+      var q = all[i];
+      var row = map[q.subj] || (map[q.subj] = { k: q.subj, name: "기타", all: 0, case: 0, statute: 0, mixed: 0, theory: 0 });
+      var b = basisOf(q, "essay");
+      row.all++; row[b.k]++;
+    }
+    ESUBJ.forEach(function (s) { out.push(map[s.id]); });
+    for (var k in map) {
+      if (!map.hasOwnProperty(k)) { continue; }
+      if (!ESUBJ.some(function (s) { return s.id === k; })) { out.push(map[k]); }
+    }
+    return out;
+  }
+  function essayBasisByDae() {
+    var all = allEssay(), map = {}, out = [], i;
+    for (i = 0; i < all.length; i++) {
+      var q = all[i], b = basisOf(q, "essay");
+      var t = tocOfQuestion(q.subj, q.id);
+      var key = q.subj + "|" + (t ? t.dae : "기타");
+      var row = map[key] || (map[key] = { k: key, name: (t ? t.dae : "기타"), all: 0, case: 0, statute: 0, mixed: 0, theory: 0 });
+      row.all++; row[b.k]++;
+    }
+    for (var kk in map) { if (map.hasOwnProperty(kk)) { out.push(map[kk]); } }
+    return out;
+  }
+  function basisSummaryHtml(rows) {
+    var h = '<div class="basis-sum">';
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      h += '<span class="bsum"><b>' + esc(r.name) + '</b>' +
+        '<i class="c-case" title="판례형">⚖️ ' + r.case + '</i>' +
+        '<i class="c-statute" title="조문형">📜 ' + r.statute + '</i>' +
+        '<i class="c-mixed" title="혼합형">🔀 ' + r.mixed + '</i>' +
+        '<i class="c-theory" title="이론">📘 ' + r.theory + '</i></span>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function basisChipsHtml(counts, cur, mode) {
+    var h = '<div class="basis-chiprow" role="group" aria-label="판례·조문·이론 분류 필터">';
+    h += '<span class="flab">분류</span>';
+    for (var i = 0; i < BASIS_ORDER.length; i++) {
+      var k = BASIS_ORDER[i], d = k === "all" ? null : BASIS_DEFS[k];
+      var lab = k === "all" ? "전체" : (d.emoji + " " + d.label);
+      var attrs = mode === "past" ? ' data-act="bank-past-f" data-k="basis" data-v="' + k + '"' : ' data-act="essay-filter" data-group="basis" data-value="' + k + '"';
+      h += '<button type="button" class="basis-chip' + (k === "all" ? "" : " k-" + k) + (cur === k ? " on" : "") + '"' + attrs + '>' + lab + '<span class="n">' + counts[k] + '</span></button>';
+    }
+    h += '</div>';
+    return h;
+  }
+
   function pastChoiceRowsHtml(ps, q, g, picked) {
     var marks = g ? (g.marks || {}) : pastSanitizeMarks(ps.marks ? ps.marks[q.id] : null);
     var h = "";
@@ -4803,7 +5011,7 @@ var APP = (function () {
       t: { start: 0, acc: 0, pause: 0 }, report: null, queue: [],
       showModel: false, showMine: false, showPrev: false, showIll: false, showCases: false, retry: false, prevId: ""
     },
-    efilter: { subj: "all", points: "all", type: "all" },
+    efilter: { subj: "all", points: "all", type: "all", basis: "all" },
     customOx: { ans: "O", traps: [], topic: "" },
     resetArmed: false,
     icsShown: false,
@@ -4814,7 +5022,7 @@ var APP = (function () {
     arc: { pane: "min", q: "", filter: "all", topic: "", page: 1, open: {}, jt: "all", jopen: {}, hl: true },
     flowGal: { filter: "all", open: {} },
     prac: { open: false, jt: "all", exp: {} },
-    bankPast: { year: "all", subj: "all", status: "all", q: "" },
+    bankPast: { year: "all", subj: "all", status: "all", basis: "all", q: "" },
     past: { year: PAST_YEARS.length ? PAST_YEARS[PAST_YEARS.length - 1] : 2025, subj: "all", range: "recent", instant: false, resFilter: "all", open: {}, showAll: false },
     pastSess: null,
     mockMode: "ox",
@@ -5795,7 +6003,7 @@ var APP = (function () {
         h += '<div class="dayqrow" data-act="essay-q" data-qid="' + esc(qq.id) + '">';
         h += '<span class="dq-n">' + (qi + 1) + "</span>";
         h += '<span class="dq-main"><b>' + esc(qq.topic) + "</b>";
-        h += '<span class="mini">' + esc(essaySubjName(qq.subj, true)) + " · " + qq.points + "점 · 제한 " + (LIMIT_SEC[qq.points] / 60) + "분 · 권장 " + GUIDE[qq.points][0] + "~" + GUIDE[qq.points][1] + "자</span></span>";
+        h += '<span class="mini">' + esc(essaySubjName(qq.subj, true)) + " · " + qq.points + "점 · 제한 " + (LIMIT_SEC[qq.points] / 60) + "분 · 권장 " + GUIDE[qq.points][0] + "~" + GUIDE[qq.points][1] + "자 " + basisBadgeHtml(basisOf(qq, "essay"), null, "sm") + "</span></span>";
         h += '<span class="dq-state">' + (done ? '<span class="pill g">완료</span>' : '<span class="pill">시작</span>') + "</span>";
         h += "</div>";
       }
@@ -5814,7 +6022,7 @@ var APP = (function () {
       h += '<div class="row" data-act="essay-q" data-qid="' + esc(q.id) + '">';
       h += '<span class="rnum" style="background:#eef4ff;color:#2b57b0">' + (i + 1) + "</span>";
       h += '<span class="rmain"><span class="rtitle">' + esc(q.topic) + "</span>";
-      h += '<span class="rsub">' + esc(essaySubjName(q.subj, true)) + " · " + q.points + "점 · " + esc(recs[i].reason) + "</span></span>";
+      h += '<span class="rsub">' + basisBadgeHtml(basisOf(q, "essay"), null, "sm") + " " + esc(essaySubjName(q.subj, true)) + " · " + q.points + "점 · " + esc(recs[i].reason) + "</span></span>";
       h += '<span class="chev">›</span></div>';
     }
     h += "</div>";
@@ -5837,6 +6045,12 @@ var APP = (function () {
     h += chip("type", "미기출", "미기출", all.filter(function (x) { return x.type === "미기출"; }).length);
     h += chip("type", "약술형", "약술형", all.filter(function (x) { return x.type === "약술형"; }).length);
     h += "</div></div>";
+
+    var ebCounts = essayBasisCounts();
+    var ebDaeRows = essayBasisByDae();
+    h += '<div class="card basis-sumcard"><div class="basis-shead">분류 필터 <span>문항 텍스트의 판례·조문 신호를 규칙으로 자동 분류 (AI 호출 0)</span></div>' + basisChipsHtml(ebCounts, state.efilter.basis || "all", "essay");
+    h += '<div class="basis-shead" style="margin-top:9px">과목별 분포</div>' + basisSummaryHtml(essayBasisBySubj());
+    h += '<details class="basis-details"><summary>목차별 분포 <span>' + ebDaeRows.length + '개 대목차 · 펼쳐 보기</span></summary>' + basisSummaryHtml(ebDaeRows) + '</details></div>';
 
     var list = filteredEssay();
     h += practiceSectionHtml();
@@ -5862,6 +6076,8 @@ var APP = (function () {
       if (state.efilter.subj !== "all" && q.subj !== state.efilter.subj) { return false; }
       if (state.efilter.points !== "all" && String(q.points) !== state.efilter.points) { return false; }
       if (state.efilter.type !== "all" && q.type !== state.efilter.type) { return false; }
+      var bfBasis = state.efilter.basis || "all";
+      if (bfBasis !== "all" && basisOf(q, "essay").k !== bfBasis) { return false; }
       return true;
     });
     out.sort(function (a, b) {
@@ -5886,6 +6102,7 @@ var APP = (function () {
     h += '<div class="qc-top"><span class="badge b-subj">' + esc(essaySubjName(q.subj, true)) + "</span>";
     h += '<span class="badge b-' + (q.points === 20 ? "20" : "10") + '">' + q.points + "점</span>";
     h += '<span class="badge ' + (q.type === "기출변형" ? "b-a" : "b-b") + '">' + esc(q.type) + "</span>";
+    h += basisBadgeHtml(basisOf(q, "essay"));
     if (q.custom) { h += '<span class="badge b-cus">내 문제</span>'; }
     if (mnHasPin(q.id)) { h += '<span class="badge mn-badge">★ 내 기억법</span>'; }
     if (findNote(q.id)) { h += '<span class="badge b-note">복습 필요</span>'; }
@@ -5921,7 +6138,8 @@ var APP = (function () {
 
     h += '<div class="card"><div class="qc-top"><span class="badge b-subj">' + esc(essaySubjName(q.subj, true)) + "</span>";
     h += '<span class="badge b-' + (q.points === 20 ? "20" : "10") + '">' + q.points + "점</span>";
-    h += '<span class="badge ' + (q.type === "기출변형" ? "b-a" : "b-b") + '">' + esc(q.type) + "</span></div>";
+    h += '<span class="badge ' + (q.type === "기출변형" ? "b-a" : "b-b") + '">' + esc(q.type) + "</span>";
+    h += basisBadgeHtml(basisOf(q, "essay")) + "</div>";
     h += '<p class="statement" style="font-size:14px;margin-top:8px">' + esc(q.title) + "</p>";
     h += '<div class="qc-meta"><span>주제: ' + esc(q.topic) + "</span><span>제한 " + (LIMIT_SEC[q.points] / 60) + "분</span><span>권장 " + g[0] + "~" + g[1] + "자(소문항당 " + Math.round(g[0] / 2) + "~" + Math.round(g[1] / 2) + "자)</span></div></div>";
 
@@ -5977,7 +6195,7 @@ var APP = (function () {
         h += '<ul class="hintul">';
         (sb.rub || []).forEach(function (idx) {
           var r = q.rubric[idx];
-          if (r) { h += "<li>" + esc(r.name) + ' <span class="mini">(' + r.weight + "점)</span></li>"; }
+          if (r) { h += "<li>" + esc(r.name) + " " + basisBadgeHtml(classifyBasis(r), null, "sm") + ' <span class="mini">(' + r.weight + "점)</span></li>"; }
         });
         h += "</ul></div>";
       });
@@ -6604,7 +6822,7 @@ var APP = (function () {
         h += '<div class="card note-card">';
         h += '<div class="note-top"><div class="note-t">' + esc(nt.topic || (nq ? nq.topic : "약점 주제")) + "</div>";
         h += '<span class="note-due' + (late ? " late" : "") + '">' + (nt.dueDate ? (late ? "복습 지남 " : "복습 ") + fmtDate(nt.dueDate) : "예약 없음") + "</span></div>";
-        h += '<div class="mini" style="margin-top:2px">' + esc(essaySubjName(nt.subj, true)) + " · " + (nt.points || 0) + "점 · " + (nt.stage || 0) + "회 복습</div>";
+        h += '<div class="mini" style="margin-top:2px">' + (nq ? basisBadgeHtml(basisOf(nq, "essay"), null, "sm") + " " : "") + esc(essaySubjName(nt.subj, true)) + " · " + (nt.points || 0) + "점 · " + (nt.stage || 0) + "회 복습</div>";
         if (nt.missing && nt.missing.length) {
           h += '<div class="kwrow"><span class="kwlabel">부족했던 핵심어</span>';
           for (var m = 0; m < nt.missing.length && m < 8; m++) { h += '<span class="kw miss">' + esc(nt.missing[m]) + "</span>"; }
@@ -6937,7 +7155,7 @@ var APP = (function () {
     state.oxView = "home";
     state.bankTab = "list";
     state.bankSub = "notes";
-    state.bankPast = { year: "all", subj: "all", status: "all", q: "" };
+    state.bankPast = { year: "all", subj: "all", status: "all", basis: "all", q: "" };
     state.past = { year: PAST_YEARS.length ? PAST_YEARS[PAST_YEARS.length - 1] : 2025, subj: "all", range: "recent", instant: false, resFilter: "all", open: {}, showAll: false };
     state.pastSess = null;
     state.mockMode = "ox";
@@ -7630,7 +7848,7 @@ var APP = (function () {
     if (act === "bank-past-f") {
       var bk = el.getAttribute("data-k"), bv = el.getAttribute("data-v");
       var bf = bankPastFilters();
-      if (bk === "year" || bk === "subj" || bk === "status") { bf[bk] = bv; }
+      if (bk === "year" || bk === "subj" || bk === "status" || bk === "basis") { bf[bk] = bv; }
       renderBank();
       return;
     }
@@ -9817,6 +10035,7 @@ var APP = (function () {
     h += '<div class="mm-sheet-top"><div>';
     h += '<span class="fc-b ' + (n.div === "es" ? "s2" : "s1") + '">' + esc(mindKindBadge(n)) + "</span> ";
     h += '<span class="fc-b" style="background:' + c.bg + ";color:" + c.c + '">' + c.name + (heat.score !== null ? " " + heat.score + "%" : "") + "</span>";
+    if (n.kind === "topic" && n.div === "es" && n.qid) { var eqB = essayById(n.qid); if (eqB) { h += '<div style="margin-top:4px">' + basisBadgeHtml(basisOf(eqB, "essay")) + "</div>"; } }
     h += "<h3>" + esc(n.label) + "</h3></div>";
     h += '<button type="button" class="mm-x" data-act="mind-close" aria-label="상세 닫기">✕</button></div>';
     h += mindSheetBody(n, heat);
@@ -10020,7 +10239,7 @@ var APP = (function () {
       return;
     }
     if (n.kind === "subj") {
-      state.efilter = { subj: n.subj, points: "all", type: "all" };
+      state.efilter = { subj: n.subj, points: "all", type: "all", basis: "all" };
       state.essay.report = null; state.essay.qid = null;
       go("essay");
       toast(n.label + " 2차 문제 목록입니다.");
@@ -14317,6 +14536,10 @@ var APP = (function () {
       allOxRaw: allOxRaw, allOx: allOx, ebHidden: pubEbHidden,
       data: PUB_FINAL, note: PUB_FINAL_SRC_NOTE
     },
+    classifyBasis: classifyBasis, basisOf: basisOf, basisBadgeHtml: basisBadgeHtml,
+    basisCountsPast: pastBasisCounts, basisCountsEssay: essayBasisCounts,
+    pastBasisBySubj: pastBasisBySubj, essayBasisBySubj: essayBasisBySubj, essayBasisByDae: essayBasisByDae,
+    basisTextOf: basisTextOf,
     _state: state,
     _store: function () { return store; },
     _setStore: function (s) { store = s; }
