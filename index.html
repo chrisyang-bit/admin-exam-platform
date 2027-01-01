@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="행정사 1차 실전 25문항·20분, 2차 소문항 1)·2) 주관식·재풀이 비교 코칭을 담은 오프라인 올인원 수험 플랫폼">
-<title>행정사 올인원 수험 플랫폼 · v9.3.2</title>
+<title>행정사 올인원 수험 플랫폼 · v9.3.3</title>
 <meta name="apple-mobile-web-app-title" content="행정사 수험">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -1491,10 +1491,11 @@ body.eb-open{overflow:hidden}
 .eb-kw{font-size:11px;font-weight:700;color:#234a9a;background:#eaf1ff;border:1px solid #c9dafd;border-radius:999px;padding:2px 7px;line-height:1.4}
 .eb-cond{font-size:12.5px;line-height:1.62;color:#2a2108;background:#fffaf0;border:1px solid #f1e2bb;border-radius:10px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere}
 .eb-case-text{font-size:13px;line-height:1.65;color:#22304f;overflow-wrap:anywhere}
+/* v9.3.3 — 1차 O/X 버튼 단일 표기(O / X) */
 /* v9.3.2 — 1차 O/X · 기출 5지선다 선택 버튼 · 정오 배지 · 보기(박스형) 목록 */
 .eb-oxpick{display:flex;gap:10px;margin-top:12px}
 .eb-oxbtn{flex:1 1 0;min-width:0;min-height:78px;border-radius:16px;border:2px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;padding:8px 6px}
-.eb-oxbtn b{font-size:22px;font-weight:900;letter-spacing:-.3px}
+.eb-oxbtn b{font-size:30px;font-weight:900;letter-spacing:0;line-height:1}
 .eb-oxbtn small{font-size:12px;font-weight:800;opacity:.85}
 .eb-oxbtn.o{background:#eaf9f0;border-color:#7fcca0;color:#0b6e4f}
 .eb-oxbtn.x{background:#fdeceb;border-color:#e89a94;color:#a52a24}
@@ -13094,8 +13095,8 @@ var APP = (function () {
   }
   function ebOxPickHtml() {
     return '<div class="eb-oxpick" id="eb-ox" role="group" aria-label="O 또는 X 선택">' +
-      '<button type="button" class="eb-oxbtn o" id="eb-ox-o" data-act="eb-pick-ox" data-v="O"><b>⭕ O</b><small>맞다</small></button>' +
-      '<button type="button" class="eb-oxbtn x" id="eb-ox-x" data-act="eb-pick-ox" data-v="X"><b>❌ X</b><small>틀리다</small></button>' +
+      '<button type="button" class="eb-oxbtn o" id="eb-ox-o" data-act="eb-pick-ox" data-v="O"><b>O</b><small>맞다</small></button>' +
+      '<button type="button" class="eb-oxbtn x" id="eb-ox-x" data-act="eb-pick-ox" data-v="X"><b>X</b><small>틀리다</small></button>' +
       '</div>';
   }
   function ebPastBoxListHtml(q) {
@@ -15318,7 +15319,7 @@ var APP = (function () {
       strokes: function (qid) { return ((penInkAll()[qid]) || []).slice(); },
       pending: function () { return penPending ? { qid: penPending.qid, ci: penPending.ci, kind: penPending.kind, picked: !!penPending.picked, deferred: !!penPending.deferred } : null; },
       status: function () { return penLastStatus; },
-      bar: penBarHtml, xWait: PEN_X_WAIT_MS, version: "9.3.2"
+      bar: penBarHtml, xWait: PEN_X_WAIT_MS, version: "9.3.3"
     },
     _state: state,
     _store: function () { return store; },
