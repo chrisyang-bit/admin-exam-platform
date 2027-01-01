@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="행정사 1차 실전 25문항·20분, 2차 소문항 1)·2) 주관식·재풀이 비교 코칭을 담은 오프라인 올인원 수험 플랫폼">
-<title>행정사 올인원 수험 플랫폼 · v9.3.1</title>
+<title>행정사 올인원 수험 플랫폼 · v9.3.2</title>
 <meta name="apple-mobile-web-app-title" content="행정사 수험">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -1454,7 +1454,7 @@ span.hl-kw{background:#E0E7FF;color:#1e2a6e;font-weight:700;padding:0 2px;border
 
 /* ---------- #eb-session 5분 복습 오버레이 ---------- */
 body.eb-open{overflow:hidden}
-.eb-overlay{position:fixed;inset:0;z-index:70;background:rgba(13,20,38,.62);display:flex;align-items:stretch;justify-content:center;overflow-y:auto;overscroll-behavior:contain}
+.eb-overlay{position:fixed;inset:0;z-index:70;background:rgba(13,20,38,.62);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain}
 .eb-overlay.hidden{display:none !important}
 .eb-modal{width:100%;max-width:620px;margin:0 auto;background:#f4f6fb;min-height:100%;display:flex;flex-direction:column;padding:0 0 calc(18px + env(safe-area-inset-bottom))}
 .eb-sbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:linear-gradient(135deg,#172340,#2c3f6b);color:#fff}
@@ -1479,7 +1479,7 @@ body.eb-open{overflow:hidden}
 .eb-topic{font-size:18px;font-weight:900;color:#1b2b55;line-height:1.4;letter-spacing:-.4px;overflow-wrap:anywhere}
 .eb-hintq{margin-top:8px;font-size:12.5px;color:#41527c;line-height:1.55;background:#f5f8ff;border:1px solid #e1e9f8;border-radius:10px;padding:7px 9px;overflow-wrap:anywhere}
 .eb-reveal{margin-top:12px;min-height:52px;font-size:15.5px;font-weight:900}
-.eb-answer{margin-top:10px;background:#fff;border:1px solid #d9e2f6;border-radius:14px;padding:12px 13px;box-shadow:0 2px 8px rgba(24,32,52,.05);max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.eb-answer{margin-top:10px;background:#fff;border:1px solid #d9e2f6;border-radius:14px;padding:12px 13px;box-shadow:0 2px 8px rgba(24,32,52,.05)}
 .eb-ans-main{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14.5px;font-weight:800;color:#182034;margin-bottom:6px;line-height:1.45}
 .eb-fix{font-size:13px;line-height:1.6;color:#22304f;background:#f7faff;border:1px solid #e3ebf8;border-radius:10px;padding:8px 9px;margin-top:6px;overflow-wrap:anywhere}
 .eb-trap{font-size:12px;line-height:1.55;color:#8a3b00;background:#fff7ea;border-left:3px solid #e09b00;border-radius:8px;padding:7px 9px;margin-top:6px;overflow-wrap:anywhere}
@@ -1491,7 +1491,41 @@ body.eb-open{overflow:hidden}
 .eb-kw{font-size:11px;font-weight:700;color:#234a9a;background:#eaf1ff;border:1px solid #c9dafd;border-radius:999px;padding:2px 7px;line-height:1.4}
 .eb-cond{font-size:12.5px;line-height:1.62;color:#2a2108;background:#fffaf0;border:1px solid #f1e2bb;border-radius:10px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere}
 .eb-case-text{font-size:13px;line-height:1.65;color:#22304f;overflow-wrap:anywhere}
-.eb-judge{display:flex;gap:7px;margin-top:12px}
+/* v9.3.2 — 1차 O/X · 기출 5지선다 선택 버튼 · 정오 배지 · 보기(박스형) 목록 */
+.eb-oxpick{display:flex;gap:10px;margin-top:12px}
+.eb-oxbtn{flex:1 1 0;min-width:0;min-height:78px;border-radius:16px;border:2px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;padding:8px 6px}
+.eb-oxbtn b{font-size:22px;font-weight:900;letter-spacing:-.3px}
+.eb-oxbtn small{font-size:12px;font-weight:800;opacity:.85}
+.eb-oxbtn.o{background:#eaf9f0;border-color:#7fcca0;color:#0b6e4f}
+.eb-oxbtn.x{background:#fdeceb;border-color:#e89a94;color:#a52a24}
+.eb-oxbtn:active{transform:translateY(1px)}
+.eb-boxlist{margin-top:8px;border:1px solid #e0e7f5;border-radius:12px;background:#f8faff;padding:8px 10px}
+.eb-boxrow{display:flex;gap:7px;padding:3px 0;font-size:12.5px;line-height:1.55;color:#26304d;overflow-wrap:anywhere}
+.eb-boxrow b{flex:0 0 auto;font-weight:900;color:#2f45b0}
+.eb-choices{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.eb-ch{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;background:#fff;border:1.5px solid #d9e2f6;border-radius:12px;padding:10px 11px;min-height:48px;font-size:13.5px;font-weight:600;line-height:1.5;color:#1f2a44;overflow-wrap:anywhere}
+.eb-ch .eb-chn{flex:0 0 auto;font-size:15px;font-weight:900;color:#2f45b0;line-height:1.4}
+.eb-ch .eb-cht{flex:1 1 auto;min-width:0}
+.eb-ch .eb-chtag{flex:0 0 auto;align-self:center;font-style:normal;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 6px;white-space:nowrap}
+.eb-ch.ok{background:#e9f8f1;border-color:#6cc59a;color:#0b5e44}
+.eb-ch.ok .eb-chn{color:#0b6e4f}
+.eb-ch.ok .eb-chtag{background:#0b6e4f;color:#fff}
+.eb-ch.no{background:#fdecea;border-color:#e79b95;color:#9b2a24}
+.eb-ch.no .eb-chn{color:#a52a24}
+.eb-ch.no .eb-chtag{background:#c9362f;color:#fff}
+.eb-ch[disabled]{opacity:1}
+.eb-verdict{margin-top:10px;border-radius:13px;padding:10px 12px;font-size:15px;font-weight:900;line-height:1.45;overflow-wrap:anywhere}
+.eb-verdict.ok{background:#e7f8ef;border:1.5px solid #7fcca0;color:#0b6e4f}
+.eb-verdict.no{background:#fdecea;border:1.5px solid #e89a94;color:#a52a24}
+.eb-verdict .eb-vsub{font-size:12.5px;font-weight:800}
+.eb-rechint{margin-top:8px;font-size:12px;font-weight:800;color:#41527c;line-height:1.5}
+.eb-reveal-sm{margin-top:9px;min-height:48px;font-size:12.5px;font-weight:800}
+.eb-judge .eb-j.rec{box-shadow:0 0 0 3px rgba(47,107,237,.38);transform:translateY(-1px)}
+.eb-judge .eb-j .eb-rec{display:block;font-size:9px;font-weight:900;letter-spacing:-.1px;opacity:.95}
+.mm-stmt{overflow-wrap:anywhere;line-height:1.6}
+.qci-tx .qci-line{display:block}
+.qci-tx .qci-line + .qci-line{margin-top:2px}
+.eb-judge{display:flex;gap:7px;margin-top:12px;position:sticky;bottom:0;z-index:5;background:#f4f6fb;padding:8px 0 calc(4px + env(safe-area-inset-bottom));box-shadow:0 -10px 12px -8px rgba(30,45,85,.16)}
 .eb-j{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:58px;border-radius:14px;font-size:13.5px;font-weight:900;border:1.5px solid;line-height:1.25;padding:4px 2px}
 .eb-j small{font-size:9px;font-weight:700;opacity:.8;white-space:nowrap}
 .eb-j.forgot{background:#fff1f0;border-color:#f1c3bf;color:#a52a24}
@@ -2540,7 +2574,7 @@ var APP = (function () {
       if (pastIsMulti(q)) { h += '<span class="mubadge">' + pastMultiBadge(q) + '</span>'; }
       h += basisBadgeHtml(basisOf(q, "past"));
       h += '<span class="bp-status ' + (status === "최근 오답" ? "no" : (status === "최근 정답" ? "ok" : "")) + '">' + status + (st && st.attempts ? ' ' + st.correct + '/' + st.attempts : '') + '</span></div>';
-      h += '<div class="ctext bp-q">' + esc(truncateText(q.q, 90)) + '</div></div>';
+      h += '<div class="ctext bp-q">' + esc(q.q) + '</div></div>';
       h += '<button class="btn sm ghost bp-go" type="button" data-act="bank-past-start" data-id="' + esc(q.id) + '">풀기</button>';
       h += '</div>';
     }
@@ -3547,7 +3581,7 @@ var APP = (function () {
           var icbg = qd ? qd.bg : "#fdf5e2";
           h += '<div class="row mc-row" data-act="past-solve-one" data-id="' + esc(rx.q.id) + '">';
           h += '<span class="rnum" style="background:' + icbg + ';color:' + icb + ';font-size:9.5px;width:auto;min-width:30px;border-radius:8px;padding:0 5px">' + esc(ic) + '</span>';
-          h += '<span class="rmain"><span class="rtitle" style="font-weight:600">' + esc(truncateText(rx.q.q, 46)) + '</span>';
+          h += '<span class="rmain"><span class="rtitle" style="font-weight:600">' + esc(rx.q.q) + '</span>';
           h += '<span class="rsub">' + esc(pastSubj(rx.q).short) + ' · ' + esc(pastYearLabel(rx.q.year)) + ' · ' + rx.q.num + '번' + (rx.tri ? ' · △' + rx.tri : '') + (rx.elim ? ' · X소거' : '') + '</span></span>';
           h += '<span class="chev">›</span></div>';
         }
@@ -4250,7 +4284,7 @@ var APP = (function () {
     if (r.longest) {
       var lq = oxById(r.longest.id);
       h += '<div class="mockline"><span class="ml-k">가장 오래 걸린 문항</span><span class="ml-v">' + r.longest.sec + "초 · " + esc(oxSubj(r.longest.subj).short) + " · " + esc(lq ? topicOf(lq) : "") + "</span>";
-      h += '<div class="ml-s">' + esc(truncateText(r.longest.stmt, 70)) + "</div></div>";
+      h += '<div class="ml-s">' + esc(r.longest.stmt) + "</div></div>";
     }
     h += "</div>";
 
@@ -4262,7 +4296,7 @@ var APP = (function () {
         for (var j = 0; j < r.perQ.length; j++) { if (r.perQ[j].i === it.id) { pq = r.perQ[j]; break; } }
         h += '<div class="row" data-act="stats-ox" data-id="' + esc(it.id) + '">';
         h += '<span class="rnum" style="background:#fdecea;color:#b02b25">✕</span>';
-        h += '<span class="rmain"><span class="rtitle" style="font-weight:600;font-size:12.5px">' + esc(truncateText(oxStmt(it), 56)) + "</span>";
+        h += '<span class="rmain"><span class="rtitle" style="font-weight:600;font-size:12.5px">' + esc(oxStmt(it)) + "</span>";
         h += '<span class="rsub">' + esc(oxSubj(it.s).short) + " · " + esc(topicOf(it)) + " · " + (pq ? pq.s : 0) + "초</span></span>";
         h += srcBadgeHtml(it) + pubScopeBadgeHtml(it) + '<span class="chev">›</span></div>';
       }
@@ -5358,7 +5392,7 @@ var APP = (function () {
     h += '<span class="pairab">호응</span>';
     if (rows.length === 1 && rows[0].k === "문장") { rows = []; }
     for (var i = 0; i < rows.length; i++) {
-      h += '<span class="pairchip"><i class="' + rows[i].c + '"></i>' + esc(rows[i].k) + " " + esc(rows[i].v.length > 22 ? rows[i].v.slice(0, 22) + "…" : rows[i].v) + "</span>";
+      h += '<span class="pairchip"><i class="' + rows[i].c + '"></i>' + esc(rows[i].k) + " " + esc(rows[i].v) + "</span>";
       if (i < rows.length - 1) { h += '<span class="pairarrow">↔</span>'; }
     }
     if (!rows.length) {
@@ -5755,7 +5789,7 @@ var APP = (function () {
       h += '<p class="emptynote">2회 이상 틀린 선지가 아직 없습니다.</p>';
     } else {
       rep.slice(0, 8).forEach(function (x) {
-        var t = oxStmt(x.it); if (t.length > 56) { t = t.slice(0, 56) + "…"; }
+        var t = oxStmt(x.it);
         h += '<div class="row" data-act="stats-ox" data-id="' + esc(x.it.id) + '">';
         h += '<span class="rnum" style="background:#fdecea;color:#b02b25">' + x.w + "</span>";
         h += '<span class="rmain"><span class="rtitle">' + esc(t) + "</span>";
@@ -6789,7 +6823,6 @@ var APP = (function () {
       var att = (r.c || 0) + (r.w || 0);
       var score = att ? (r.c || 0) / att : 0;
       var t = oxStmt(it);
-      if (t.length > 52) { t = t.slice(0, 52) + "…"; }
       out.push({ kind: "ox", id: it.id, label: t, detail: "1차 · " + oxSubj(it.s).name + " · " + topicOf(it) + " · " + r.w + "회 오답 / " + att + "회", score: score, badge: (r.w || 0) + "회" });
     }
     var byQ = essayByQ();
@@ -6818,7 +6851,6 @@ var APP = (function () {
         var it = wrong[i];
         var r = store.ox.rec[it.id] || { c: 0, w: 0, m: 0 };
         var t = oxStmt(it);
-        if (t.length > 60) { t = t.slice(0, 60) + "…"; }
         h += '<div class="customrow" data-act="bank-ox-start" data-id="' + esc(it.id) + '">';
         h += '<div class="cmain"><div class="ctext">' + esc(t) + "</div>";
         h += '<div class="cmeta"><span>' + esc(oxSubj(it.s).name) + " · " + esc(tocPathText(it.s, topicOf(it))) + " · " + esc(topicOf(it)) + "</span>";
@@ -7397,6 +7429,8 @@ var APP = (function () {
     if (act === "eb-add5") { ebAddRecommended(5); return; }
     if (act === "eb-preset") { ebSetPreset(); return; }
     if (act === "eb-reveal") { ebReveal(); return; }
+    if (act === "eb-pick-ox") { ebPick("ox", el.getAttribute("data-v")); return; }
+    if (act === "eb-pick-past") { ebPick("past", el.getAttribute("data-c")); return; }
     if (act === "eb-result") { ebResult(el.getAttribute("data-r")); return; }
     if (act === "eb-pause") { ebPauseToggle(); return; }
     if (act === "eb-finish") { ebFinish(); return; }
@@ -9968,11 +10002,11 @@ var APP = (function () {
         h += '<span class="fc-b tp" style="font-weight:800">' + tn2 + ". " + esc(T0 ? T0.name : ("함정 " + tn2)) + " ×" + trapCount[tn2] + "</span>";
       }
       h += "</div></div>";
-      h += '<div class="mm-sec"><span class="fc-lab">대표 선지</span>';
-      for (var s1 = 0; s1 < n.items.length && s1 < 2; s1++) {
+      /* v9.3.2 — 대표 선지: 항목 수·글자 수 제한 없이 전문 표시 */
+      h += '<div class="mm-sec"><span class="fc-lab">대표 선지 (전체 ' + n.items.length + '선지)</span>';
+      for (var s1 = 0; s1 < n.items.length; s1++) {
         var st = oxStmt(n.items[s1]);
-        if (st.length > 78) { st = st.slice(0, 78) + "…"; }
-        h += '<div class="fc-txt" style="margin-top:3px">' + srcBadgeHtml(n.items[s1]) + ' ' + pubScopeBadgeHtml(n.items[s1]) + ' · ' + esc(st) + "</div>";
+        h += '<div class="fc-txt mm-stmt" style="margin-top:3px">' + srcBadgeHtml(n.items[s1]) + ' ' + pubScopeBadgeHtml(n.items[s1]) + ' · ' + esc(st) + " <b>(" + esc(n.items[s1].ans) + ")</b></div>";
       }
       h += "</div>";
       h += '<div class="mm-sec"><span class="fc-lab">카드 평가</span><div class="fc-kws">' + mindCardCountsHtml(heat) + "</div></div>";
@@ -9988,11 +10022,11 @@ var APP = (function () {
       if (T.desc) { h += '<div class="fc-txt" style="margin-top:3px">' + esc(T.desc) + "</div>"; }
       if (T.how) { h += '<div class="fc-trapnote">' + esc(T.how) + "</div>"; }
       h += "</div>";
-      h += '<div class="mm-sec"><span class="fc-lab">이 쟁점의 선지</span>';
-      for (var s2 = 0; s2 < n.items.length && s2 < 3; s2++) {
+      /* v9.3.2 — 이 쟁점의 선지: 항목 수·글자 수 제한 없이 전문 표시 (… 절단 0) */
+      h += '<div class="mm-sec"><span class="fc-lab">이 쟁점의 선지 (전체 ' + n.items.length + '선지)</span>';
+      for (var s2 = 0; s2 < n.items.length; s2++) {
         var st2 = oxStmt(n.items[s2]);
-        if (st2.length > 82) { st2 = st2.slice(0, 82) + "…"; }
-        h += '<div class="fc-txt" style="margin-top:3px">· ' + pubScopeBadgeHtml(n.items[s2]) + ' ' + esc(st2) + " <b>(" + esc(n.items[s2].ans) + ")</b></div>";
+        h += '<div class="fc-txt mm-stmt" style="margin-top:3px">· ' + pubScopeBadgeHtml(n.items[s2]) + ' ' + esc(st2) + " <b>(" + esc(n.items[s2].ans) + ")</b></div>";
       }
       h += "</div>";
       h += '<div class="mm-sec"><span class="fc-lab">카드 평가</span><div class="fc-kws">' + mindCardCountsHtml(heat) + "</div></div>";
@@ -10006,7 +10040,7 @@ var APP = (function () {
       (q.rubric || []).forEach(function (r) {
         (r.keywords || []).forEach(function (k) {
           var v = firstVariant(k);
-          if (v && kws.indexOf(v) < 0 && kws.length < 14) { kws.push(v); }
+          if (v && kws.indexOf(v) < 0) { kws.push(v); }   /* v9.3.2 — 키워드 상한 제거 */
         });
         if (r.statute) {
           String(r.statute).split(",").forEach(function (x) {
@@ -12338,7 +12372,7 @@ var APP = (function () {
   function ebMaxStage() { return ebPreset().maxStage; }
   function ebFreshState() {
     return {
-      open: false, phase: "session", queue: [], i: 0, revealed: false,
+      open: false, phase: "session", queue: [], i: 0, revealed: false, pick: null,
       t: { start: 0, acc: 0, pause: 0 }, paused: false, timeUp: false,
       stats: { know: 0, fuzzy: 0, forgot: 0, grad: 0, reviewed: 0 }, startedAt: 0
     };
@@ -12768,18 +12802,20 @@ var APP = (function () {
     if (it.kind === "past") {
       var q = pastById(it.refId);
       if (!q) { return '<div class="eb-prompt"><div class="eb-stmt">문항을 찾을 수 없습니다.</div></div>'; }
-      var stem = String(q.q || "");
-      if (stem.length > 420) { stem = stem.slice(0, 420) + "…"; }
-      return '<div class="eb-prompt"><div class="eb-pt-label">' + esc(q.year + "년 제" + q.round + "회 " + pastSubj(q).name + " " + q.num + "번") + '</div><div class="eb-stmt">' + esc(stem) + '</div></div>';
+      var boxQ = pastBoxOf(q);
+      var stem = String(boxQ && boxQ.stem ? boxQ.stem : (q.q || ""));
+      return '<div class="eb-prompt"><div class="eb-pt-label">' + esc(q.year + "년 제" + q.round + "회 " + pastSubj(q).name + " " + q.num + "번") + '</div><div class="eb-stmt">' + esc(stem) + '</div>' + ebPastBoxListHtml(q) + '</div>';
     }
     if (it.kind === "essay") {
       var eq = essayById(it.refId);
       if (!eq) { return '<div class="eb-prompt"><div class="eb-stmt">문항을 찾을 수 없습니다.</div></div>'; }
-      var hint = "";
-      if (eq.subs && eq.subs.length) { hint = (eq.subs[0].n ? eq.subs[0].n + " " : "") + String(eq.subs[0].q || ""); }
-      else if (eq.reviewPoints && eq.reviewPoints.length) { hint = String(eq.reviewPoints[0]); }
-      if (hint.length > 240) { hint = hint.slice(0, 240) + "…"; }
-      return '<div class="eb-prompt"><div class="eb-pt-label">2차 약술 — 주제와 핵심 쟁점을 떠올려 보세요</div><div class="eb-topic">' + esc(eq.topic || eq.id) + '</div>' + (hint ? '<div class="eb-hintq">💬 ' + esc(hint) + '</div>' : '') + '</div>';
+      var subs = eq.subs || [], hint = "";
+      if (subs.length) {
+        hint = subs.map(function (x) { return esc((x.n ? x.n + " " : "") + String(x.q || "")); }).join("<br>");
+      } else if (eq.reviewPoints && eq.reviewPoints.length) {
+        hint = esc(String(eq.reviewPoints[0]));
+      }
+      return '<div class="eb-prompt"><div class="eb-pt-label">2차 약술 — 주제와 핵심 쟁점을 떠올려 보세요</div><div class="eb-topic">' + esc(eq.topic || eq.id) + '</div>' + (hint ? '<div class="eb-hintq">💬 ' + hint + '</div>' : '') + '</div>';
     }
     var cq = essayById(it.refId), mn = mnOf(it.refId);
     var title = cq ? (cq.topic || cq.id) : it.title;
@@ -12794,7 +12830,7 @@ var APP = (function () {
     (q.rubric || []).forEach(function (r) {
       (r.keywords || []).forEach(function (k) {
         var v = String(k).split("/")[0];
-        if (v && v.length >= 2 && out.indexOf(v) < 0 && out.length < 14) { out.push(v); }
+        if (v && v.length >= 2 && out.indexOf(v) < 0) { out.push(v); }
       });
     });
     return out;
@@ -12803,30 +12839,28 @@ var APP = (function () {
     var h = '<div class="eb-ans-main"><span class="pill">2차 약술</span> <b>' + esc(q.topic || q.id) + '</b></div>';
     var rp = q.reviewPoints || [], i;
     if (rp.length) {
-      h += '<div class="eb-sec-t">🔑 핵심 결론</div><ul class="eb-points">';
-      for (i = 0; i < rp.length && i < 3; i++) { h += '<li>' + esc(rp[i]) + '</li>'; }
+      h += '<div class="eb-sec-t">🔑 핵심 결론</div><ul class="eb-points" id="eb-points">';
+      for (i = 0; i < rp.length; i++) { h += '<li>' + esc(rp[i]) + '</li>'; }
       h += '</ul>';
     }
     var toks = ebEssayTokens(q);
     if (toks.length) {
-      h += '<div class="eb-sec-t">🧩 답안 키워드</div><div class="eb-kws">';
-      for (i = 0; i < toks.length && i < 12; i++) { h += '<span class="eb-kw">' + esc(toks[i]) + '</span>'; }
+      h += '<div class="eb-sec-t">🧩 답안 키워드</div><div class="eb-kws" id="eb-kws">';
+      for (i = 0; i < toks.length; i++) { h += '<span class="eb-kw">' + esc(toks[i]) + '</span>'; }
       h += '</div>';
     }
     var cd = q.condensed;
     if (cd && cd.mapped !== false && cd.subs && cd.subs.length) {
+      /* v9.3.2 — 축약본은 모든 주제를 전문 그대로 (잘림 없음) */
       h += '<div class="eb-sec-t">⚡ 시험장 축약본 핵심 (원문 ' + cd.subs.length + '주제)</div>';
-      var sb = cd.subs[0];
-      var txt = String(sb.condensed_text || "");
-      if (txt.length > 320) { txt = txt.slice(0, 320) + "…"; }
-      h += '<div class="eb-cond"><b>' + esc(sb.title || "") + '</b>\n' + esc(txt) + '</div>';
-      if (cd.subs.length > 1) {
-        h += '<div class="eb-note2">다른 주제: ' + esc(cd.subs.slice(1).map(function (x) { return x.title; }).join(" · ")) + '</div>';
+      for (i = 0; i < cd.subs.length; i++) {
+        var sb = cd.subs[i] || {};
+        h += '<div class="eb-cond"><b>' + esc(sb.title || "") + '</b>\n' + esc(String(sb.condensed_text || "")) + '</div>';
       }
-    } else if (q.modelAnswer) {
-      var ma = String(q.modelAnswer);
-      if (ma.length > 360) { ma = ma.slice(0, 360) + "…"; }
-      h += '<div class="eb-sec-t">📖 모범답안 요지</div><div class="eb-cond">' + esc(ma) + '</div>';
+    }
+    if (q.modelAnswer) {
+      /* v9.3.2 — 모범답안 요지는 한 글자도 자르지 않고 전문 표시 */
+      h += '<div class="eb-sec-t">📖 모범답안 요지</div><div class="eb-cond" id="eb-modelanswer">' + esc(String(q.modelAnswer)) + '</div>';
     }
     return h;
   }
@@ -12853,14 +12887,15 @@ var APP = (function () {
       for (i = 0; i < mn.stories.length; i++) { if (mn.stories[i].id === sid) { story = mn.stories[i]; break; } }
       if (!story) { story = mn.stories[0]; }
     }
-    var h = '<div class="eb-ans-main"><span class="pill p">기억법</span> <b>' + esc(story ? (story.title || (q ? q.topic : "")) : (q ? q.topic : "")) + '</b></div>';
+    /* v9.3.2 — 기억법 카드 제목은 원문 주제(q.topic) 전문 사용 (미리보기용 story.title 의 … 잘림 방지) */
+    var h = '<div class="eb-ans-main"><span class="pill p">기억법</span> <b>' + esc(q ? (q.topic || q.id) : (story ? (story.title || "") : it.title)) + '</b></div>';
     if (mn && mn.hook) { h += '<div class="eb-trap" style="background:#eef4ff;border-left-color:#2f6bed;color:#23407e"><b>한 줄 핵심</b> ' + esc(mn.hook) + '</div>'; }
     if (story && story.text) {
       var toks = q ? ebEssayTokens(q) : [];
       var hl = (typeof hlCardText === "function") ? hlCardText(story.text, false, toks, 8) : esc(story.text);
       h += '<div class="eb-case-text" style="margin-top:6px">' + hl + '</div>';
     } else if (q && q.modelAnswer) {
-      h += '<div class="eb-cond">' + esc(String(q.modelAnswer).slice(0, 360)) + '…</div>';
+      h += '<div class="eb-sec-t">📖 모범답안 요지</div><div class="eb-cond" id="eb-modelanswer">' + esc(String(q.modelAnswer)) + '</div>';
     }
     if (pin && pin.diagram && mn && mn.diagrams) {
       for (i = 0; i < mn.diagrams.length; i++) {
@@ -12883,9 +12918,10 @@ var APP = (function () {
     if (it.kind === "past") {
       var q = pastById(it.refId);
       if (!q) { return ""; }
-      var h2 = '<div class="eb-ans-main"><span class="pill p">정답 ' + esc(pastAnswerText(q)) + '</span></div>';
-      h2 += '<div class="eb-fix">' + esc(pastAnswerFullText(q)) + '</div>';
+      var h2 = '<div class="eb-ans-main"><span class="pill p">공식 최종정답 ' + esc(pastAnswerText(q)) + '</span></div>';
+      h2 += '<div class="eb-fix" id="eb-past-answer"><b>정답 선지 전문</b> ' + esc(pastAnswerFullText(q)) + '</div>';
       if (pastIsMulti(q)) { h2 += '<div class="eb-note2">' + esc(pastMultiNote(q)) + '</div>'; }
+      h2 += '<div class="eb-note2">해설 — Q-Net 공개 최종정답 기준이며 별도 해설 문장은 수록되어 있지 않습니다. 위 선지의 초록(정답)·빨강(내 선택) 표시로 정답 근거를 확인하세요.</div>';
       return h2;
     }
     if (it.kind === "essay") {
@@ -12925,13 +12961,27 @@ var APP = (function () {
     h += '<div class="eb-badge" id="eb-badge">' + esc(ebBadgeText(it)) + '</div>';
     h += ebPromptHtml(it);
     if (!E.revealed) {
-      h += '<button type="button" class="btn primary block eb-reveal" id="eb-reveal" data-act="eb-reveal">정답 · 핵심 떠올리기 확인</button>';
+      if (it.kind === "ox") {
+        h += ebOxPickHtml();
+        h += '<button type="button" class="btn ghost block eb-reveal eb-reveal-sm" id="eb-reveal" data-act="eb-reveal">정답만 바로 보기 · 핵심 떠올리기 확인</button>';
+      } else if (it.kind === "past") {
+        h += ebPastChoicesHtml(it, 0);
+        h += '<button type="button" class="btn ghost block eb-reveal eb-reveal-sm" id="eb-reveal" data-act="eb-reveal">정답만 바로 보기 · 핵심 떠올리기 확인</button>';
+      } else {
+        h += '<button type="button" class="btn primary block eb-reveal" id="eb-reveal" data-act="eb-reveal">정답 · 핵심 떠올리기 확인</button>';
+      }
     } else {
+      var pk = (it.kind === "ox" || it.kind === "past") ? E.pick : null;
+      if (pk) { h += ebVerdictHtml(it, pk); }
+      if (it.kind === "past") { h += ebPastChoicesHtml(it, pk || 0); }
       h += '<div class="eb-answer" id="eb-answer">' + ebAnswerHtml(it) + '</div>';
+      var rec = pk ? (ebPickCorrect(it, pk) ? "know" : "forgot") : "";
+      if (rec === "know") { h += '<div class="eb-rechint" id="eb-rechint">👉 맞혔어요 — <b>🟢 기억남</b>을 눌러 다음 주기로 넘어가 보세요.</div>'; }
+      else if (rec === "forgot") { h += '<div class="eb-rechint" id="eb-rechint">👉 틀렸어요 — <b>🔴 까먹음</b>으로 D+1에 다시 만나요.</div>'; }
       h += '<div class="eb-judge" id="eb-judge">';
-      h += '<button type="button" class="eb-j forgot" id="eb-forgot" data-act="eb-result" data-r="forgot">🔴 까먹음<small>D+1로 다시</small></button>';
+      h += '<button type="button" class="eb-j forgot' + (rec === "forgot" ? " rec" : "") + '" id="eb-forgot" data-act="eb-result" data-r="forgot">🔴 까먹음<small>D+1로 다시</small>' + (rec === "forgot" ? '<span class="eb-rec">추천</span>' : '') + '</button>';
       h += '<button type="button" class="eb-j fuzzy" id="eb-fuzzy" data-act="eb-result" data-r="fuzzy">🟡 가물가물<small>현재 회차 유지</small></button>';
-      h += '<button type="button" class="eb-j know" id="eb-know" data-act="eb-result" data-r="know">🟢 기억남<small>다음 주기로</small></button>';
+      h += '<button type="button" class="eb-j know' + (rec === "know" ? " rec" : "") + '" id="eb-know" data-act="eb-result" data-r="know">🟢 기억남<small>다음 주기로</small>' + (rec === "know" ? '<span class="eb-rec">추천</span>' : '') + '</button>';
       h += '</div>';
     }
     h += '</div></div>';
@@ -12976,7 +13026,7 @@ var APP = (function () {
     var q = due.slice(0, EB_SESSION_MAX);
     var qkeys = q.map(function (x) { return x.key; });
     state.eb = {
-      open: true, phase: "session", queue: qkeys, i: 0, revealed: false,
+      open: true, phase: "session", queue: qkeys, i: 0, revealed: false, pick: null,
       t: { start: Date.now(), acc: 0, pause: 0 }, paused: false, timeUp: false,
       stats: { know: 0, fuzzy: 0, forgot: 0, grad: 0, reviewed: 0 }, startedAt: Date.now()
     };
@@ -12988,8 +13038,94 @@ var APP = (function () {
   function ebReveal() {
     var E = ebState();
     if (!E.open || E.phase !== "session") { return; }
+    E.revealed = true; E.pick = null;
+    ebRenderSession();
+    ebScrollTop();
+  }
+  function ebScrollTop() {
+    var ov = $("eb-session");
+    if (ov) { try { ov.scrollTop = 0; } catch (e) { } }
+  }
+
+  /* ---------- v9.3.2 — 1차 O/X · 기출 5지선다 선택 → 탭 즉시 정답·해설 공개 ---------- */
+  function ebPick(kind, val) {
+    var E = ebState();
+    if (!E.open || E.phase !== "session" || E.revealed) { return; }
+    var it = ebSessionCur();
+    if (!it) { return; }
+    if (kind === "ox") {
+      if (it.kind !== "ox" || (val !== "O" && val !== "X")) { return; }
+    } else if (kind === "past") {
+      var c = parseInt(val, 10);
+      if (it.kind !== "past" || !(c >= 1 && c <= 5)) { return; }
+      val = c;
+    } else { return; }
+    E.pick = val;
     E.revealed = true;
     ebRenderSession();
+    ebScrollTop();
+  }
+  function ebPickCorrect(it, pick) {
+    if (!pick) { return null; }
+    if (it.kind === "ox") {
+      var o = oxById(it.refId);
+      return o ? (o.ans === pick) : null;
+    }
+    if (it.kind === "past") {
+      var q = pastById(it.refId);
+      return q ? pastCorrect(q, pick) : null;
+    }
+    return null;
+  }
+  function ebVerdictHtml(it, pick) {
+    var ok = ebPickCorrect(it, pick);
+    if (ok === null) { return ""; }
+    var mine = "", ans = "";
+    if (it.kind === "ox") {
+      var o = oxById(it.refId);
+      mine = String(pick); ans = o ? String(o.ans) : "";
+    } else {
+      var q = pastById(it.refId);
+      mine = PAST_CHOICE_MARK[pick - 1] || "";
+      ans = q ? pastAnsList(q).map(function (n) { return PAST_CHOICE_MARK[n - 1]; }).join("·") : "";
+    }
+    return '<div class="eb-verdict ' + (ok ? "ok" : "no") + '" id="eb-verdict" role="status">' + (ok ? "✅ 정답!" : "❌ 오답") +
+      ' <span class="eb-vsub">(내 선택: ' + esc(mine) + ' · 정답: ' + esc(ans) + ')</span></div>';
+  }
+  function ebOxPickHtml() {
+    return '<div class="eb-oxpick" id="eb-ox" role="group" aria-label="O 또는 X 선택">' +
+      '<button type="button" class="eb-oxbtn o" id="eb-ox-o" data-act="eb-pick-ox" data-v="O"><b>⭕ O</b><small>맞다</small></button>' +
+      '<button type="button" class="eb-oxbtn x" id="eb-ox-x" data-act="eb-pick-ox" data-v="X"><b>❌ X</b><small>틀리다</small></button>' +
+      '</div>';
+  }
+  function ebPastBoxListHtml(q) {
+    var box = pastBoxOf(q);
+    if (!box) { return ""; }
+    var h = '<div class="eb-boxlist" id="eb-boxlist" aria-label="보기">';
+    for (var i = 0; i < box.items.length; i++) {
+      h += '<div class="eb-boxrow" data-l="' + esc(box.items[i].label) + '"><b>' + esc(box.items[i].label) + '.</b><span>' + esc(box.items[i].text) + '</span></div>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function ebPastChoicesHtml(it, pick) {
+    var q = pastById(it.refId);
+    if (!q) { return ""; }
+    var chs = q.choices || [], ans = pastAnsList(q);
+    var h = '<div class="eb-choices" id="eb-choices" role="group" aria-label="선지 ①~⑤ 선택">';
+    for (var i = 0; i < 5; i++) {
+      var n = i + 1, txt = String(chs[i] || ""), isAns = ans.indexOf(n) >= 0;
+      var cls = "eb-ch", tag = "";
+      if (pick) {
+        if (isAns) { cls += " ok"; tag = '<em class="eb-chtag">정답</em>'; }
+        if (pick === n) { tag = '<em class="eb-chtag">' + (isAns ? "내 선택 · 정답" : "내 선택 · 오답") + '</em>'; }
+        if (pick === n && !isAns) { cls += " no"; }
+      }
+      h += '<button type="button" class="' + cls + '" id="eb-ch-' + n + '" data-act="eb-pick-past" data-c="' + n + '"' + (pick ? ' disabled' : '') + '>';
+      h += '<span class="eb-chn">' + PAST_CHOICE_MARK[i] + '</span><span class="eb-cht">' + esc(txt) + '</span>' + tag + '</button>';
+    }
+    h += '</div>';
+    return h;
   }
   function ebResult(v) {
     var E = ebState();
@@ -12998,7 +13134,7 @@ var APP = (function () {
     var key = E.queue[E.i];
     var it = ebGet(key);
     if (!it) {
-      if (E.i + 1 >= E.queue.length) { ebFinish(); } else { E.i++; E.revealed = false; ebRenderSession(); }
+      if (E.i + 1 >= E.queue.length) { ebFinish(); } else { E.i++; E.revealed = false; E.pick = null; ebRenderSession(); }
       return;
     }
     var wasGrad = ebIsGraduated(it);
@@ -13009,7 +13145,7 @@ var APP = (function () {
     save();
     if (state.view === "routine") { renderRoutine(); }
     if (E.i + 1 >= E.queue.length || E.timeUp) { ebFinish(); return; }
-    E.i++; E.revealed = false;
+    E.i++; E.revealed = false; E.pick = null;
     ebRenderSession();
   }
   function ebFinish() {
@@ -14479,9 +14615,10 @@ var APP = (function () {
     if (q.subj !== "jeolcha") { return ""; }
     var it = JXD.intents ? JXD.intents[q.id] : null;
     if (!it || !it.p || !it.p.length) { return ""; }
-    var first = it.p[0];
-    if (first.length > 62) { first = first.slice(0, 62) + "…"; }
-    var h = '<div class="qc-intent" data-intent-qid="' + esc(q.id) + '"><span class="qci-pill">🎯 출제 포인트</span><span class="qci-tx">' + esc(first) + "</span>" + covBadgeHtml(it.c) + "</div>";
+    /* v9.3.2 — 출제 포인트는 쟁점 전체를 전문 표시 */
+    var h = '<div class="qc-intent" data-intent-qid="' + esc(q.id) + '"><span class="qci-pill">🎯 출제 포인트</span><span class="qci-tx">';
+    for (var ii = 0; ii < it.p.length; ii++) { h += '<span class="qci-line">' + esc(String(it.p[ii])) + '</span>'; }
+    h += "</span>" + covBadgeHtml(it.c) + "</div>";
     return h;
   }
 
@@ -15159,7 +15296,7 @@ var APP = (function () {
       enroll: ebEnroll, dueList: ebDueList, dueCount: ebDueCount, graduatedCount: ebGraduatedCount,
       stageCounts: ebStageCounts, averageStage: ebAverageStage, upcoming: ebUpcomingCounts,
       estimate: ebEstMinutes, stats: ebStats, applyResult: ebApplyResult,
-      start: ebStartSession, reveal: ebReveal, result: ebResult, finish: ebFinish, close: ebClose,
+      start: ebStartSession, reveal: ebReveal, pick: ebPick, pickCorrect: ebPickCorrect, result: ebResult, finish: ebFinish, close: ebClose,
       addRecommended: ebAddRecommended, curveSvg: ebCurveSvg, homeCard: ebHomeCardHtml,
       session: function () { return ebState(); }
     },
@@ -15181,7 +15318,7 @@ var APP = (function () {
       strokes: function (qid) { return ((penInkAll()[qid]) || []).slice(); },
       pending: function () { return penPending ? { qid: penPending.qid, ci: penPending.ci, kind: penPending.kind, picked: !!penPending.picked, deferred: !!penPending.deferred } : null; },
       status: function () { return penLastStatus; },
-      bar: penBarHtml, xWait: PEN_X_WAIT_MS, version: "9.3.1"
+      bar: penBarHtml, xWait: PEN_X_WAIT_MS, version: "9.3.2"
     },
     _state: state,
     _store: function () { return store; },
